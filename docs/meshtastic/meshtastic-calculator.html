@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meshtastic Node ID Calculator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07110d;
+      --panel: #101d17;
+      --line: #294336;
+      --text: #eef8f1;
+      --muted: #9ab3a3;
+      --accent: #67e89a;
+      --danger: #ff8b8b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font: 16px/1.5 system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, #153426 0, transparent 45%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    main {
+      width: min(100%, 620px);
+      padding: clamp(24px, 5vw, 42px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: color-mix(in srgb, var(--panel) 94%, transparent);
+      box-shadow: 0 24px 80px #0008;
+    }
+
+    h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 5vw, 2.3rem); }
+    .intro { margin: 0 0 28px; color: var(--muted); }
+    label { display: block; margin-bottom: 8px; font-weight: 700; }
+
+    .input-row { display: flex; gap: 10px; }
+
+    input, button {
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      font: inherit;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 13px;
+      background: #08120e;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #67e89a22; }
+
+    button {
+      padding: 10px 18px;
+      cursor: pointer;
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #062312;
+      font-weight: 800;
+    }
+
+    button:hover { filter: brightness(1.08); }
+    .hint { margin: 8px 0 0; color: var(--muted); font-size: .875rem; }
+    .error { min-height: 24px; margin: 8px 0 0; color: var(--danger); }
+
+    .results {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .result {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #08120e;
+    }
+
+    .result span { color: var(--muted); }
+    output { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 800; }
+    #nodeId { color: var(--accent); font-size: 1.15rem; }
+
+    @media (max-width: 480px) {
+      .input-row { flex-direction: column; }
+      .result { align-items: flex-start; flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Meshtastic ID Calculator</h1>
+    <p class="intro">Convert a signed or unsigned 32-bit decimal integer to hexadecimal.</p>
+
+    <form id="calculator">
+      <label for="decimal">Decimal integer</label>
+      <div class="input-row">
+        <input id="decimal" name="decimal" value="" inputmode="numeric" autocomplete="off" spellcheck="false">
+        <button type="submit">Convert</button>
+      </div>
+      <p class="hint">Range: −2,147,483,648 through 4,294,967,295</p>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+
+    <section class="results" aria-live="polite">
+      <div class="result"><span>Meshtastic node ID</span><output id="nodeId">—</output></div>
+      <div class="result"><span>Hexadecimal</span><output id="hex">—</output></div>
+      <div class="result"><span>Unsigned 32-bit</span><output id="unsigned">—</output></div>
+      <div class="result"><span>Signed 32-bit</span><output id="signed">—</output></div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.querySelector('#calculator');
+    const input = document.querySelector('#decimal');
+    const error = document.querySelector('#error');
+    const UINT32 = 2n ** 32n;
+    const INT32_MIN = -(2n ** 31n);
+    const UINT32_MAX = UINT32 - 1n;
+
+    function convert() {
+      const raw = input.value.trim();
+
+      try {
+        if (!/^-?\d+$/.test(raw)) throw new Error('Enter a whole decimal number.');
+        const value = BigInt(raw);
+        if (value < INT32_MIN || value > UINT32_MAX) {
+          throw new Error('Number is outside the supported 32-bit range.');
+        }
+
+        const unsigned = value < 0n ? value + UINT32 : value;
+        const signed = unsigned >= 2n ** 31n ? unsigned - UINT32 : unsigned;
+        const digits = unsigned.toString(16).padStart(8, '0');
+
+        document.querySelector('#nodeId').value = `!${digits}`;
+        document.querySelector('#hex').value = `0x${digits.toUpperCase()}`;
+        document.querySelector('#unsigned').value = unsigned.toString();
+        document.querySelector('#signed').value = signed.toString();
+        error.textContent = '';
+      } catch (problem) {
+        error.textContent = problem.message;
+        document.querySelectorAll('output').forEach(output => output.value = '—');
+      }
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      convert();
+    });
+    input.addEventListener('input', convert);
+    convert();
+  </script>
+</body>
+</html>
