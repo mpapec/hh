@@ -129,13 +129,6 @@ td.num{font-variant-numeric:tabular-nums}
  <div class="wrap">
   <h1>Lyra Malfoy: who's who</h1>
   <p>All <span id="nch">174</span> chapters of <i>Lyra Malfoy</i> by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife.</p>
-  <div class="controls">
-   <div class="slider" id="sb">
-    <label for="ch" id="chlab">Up to chapter <b id="chnum">174</b></label>
-    <input id="ch" type="range" min="1" max="174" value="174" step="1">
-   </div>
-   <div id="chname"></div>
-  </div>
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="t-tree" aria-selected="true">Family tree</button>
    <button class="tab" role="tab" id="t-net" aria-selected="false">Network</button>
@@ -146,7 +139,14 @@ td.num{font-variant-numeric:tabular-nums}
 <main class="band" style="padding-top:0">
  <div class="wrap">
   <div id="net">
-   <div class="controls" style="margin-top:0">
+   <div class="controls" style="margin-top:16px">
+   <div class="slider" id="sb">
+    <label for="ch" id="chlab">Up to chapter <b id="chnum">174</b></label>
+    <input id="ch" type="range" min="1" max="174" value="174" step="1">
+   </div>
+   <div id="chname"></div>
+  </div>
+   <div class="controls" style="margin-top:16px">
     <div class="seg" id="focus" aria-label="Who to show">
      <button class="chip" data-f="chap" aria-pressed="true">This chapter</button>
      <button class="chip" data-f="main" aria-pressed="false">Main cast</button>
@@ -165,7 +165,7 @@ td.num{font-variant-numeric:tabular-nums}
    <p><button class="chip" id="dl-net">Open network as SVG</button></p>
   </div>
   <div id="tree">
-   <p class="notes" style="margin:0">Blood and marriage ties stated in the book up to the chosen chapter. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card.</p>
+   <p class="notes" style="margin:0">Blood and marriage ties stated anywhere in the book. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card.</p>
    <div class="stage"><div class="treebox"><svg id="tsvg" role="img" aria-label="Family tree"></svg></div><aside class="card" id="tcard" aria-live="polite"></aside></div>
    <p class="notes" id="anc"></p>
    <p><button class="chip" id="dl-tree">Open family tree as SVG</button></p>
@@ -243,7 +243,7 @@ function setOrder(o){ord=o;
 }
 const men = (id,n)=>cum[id][n-1]||0;
 D.people.forEach(p=>{p.ageN=parseFloat(String(p.age).replace(/[^\d.]/g,""))||(p.age==="adult"?40:-1); p.groupL=(G[p.group]||G.other).label;});
-const stageAt=(e,n)=>{let s=null;for(const st of e[2]) if(pos[st[0]]<=n&&(!s||pos[st[0]]>=pos[s[0]])) s=st; return s;};
+const stageAt=(e,n)=>{let s=null;for(const st of e[2]) if(pos[st[0]]<=n&&(!s||pos[st[0]]>pos[s[0]])) s=st; return s;};
 
 let N=NCH, sel="lyra", focus="chap", tab="tree";
 const on=Object.fromEntries(Object.keys(TYPES).map(k=>[k,true]));
@@ -260,7 +260,7 @@ $("key").innerHTML=Object.entries(G).filter(([k])=>usedGroups.includes(k)).map((
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Male</span>`+
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/></svg>Other / unknown</span>`+
  `<span>Bigger name = more mentions</span>`;
-const setTab=t=>{tab=t;$("t-net").setAttribute("aria-selected",t==="net");$("t-tree").setAttribute("aria-selected",t==="tree");$("net").style.display=t==="net"?"":"none";$("tree").style.display=t==="tree"?"block":"none";if(t==="tree")drawTree();else{fit();update();}};
+const setTab=t=>{tab=t;$("t-net").setAttribute("aria-selected",t==="net");$("t-tree").setAttribute("aria-selected",t==="tree");$("net").style.display=t==="net"?"":"none";$("tree").style.display=t==="tree"?"block":"none";N=t==="tree"?NCH:+$("ch").value;if(t==="tree")update();else{fit();update();}};
 $("t-net").onclick=()=>setTab("net"); $("t-tree").onclick=()=>setTab("tree");
 
 // graph

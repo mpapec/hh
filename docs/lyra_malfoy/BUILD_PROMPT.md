@@ -156,12 +156,11 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
 1. **Header**
    - Title "Lyra Malfoy: who's who".
    - One sentence: "All 174 chapters of *Lyra Malfoy* by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife."
-   - **One chapter slider** (1–174, starts at 174) labelled "Up to chapter **N**".
-   - A line below it: `ch N "Title" · <era name>`.
    - Two tabs, in this order: **Family tree** (selected, shown on load) and **Network**. They are big: each takes half the width (max 280px), 52px tall, 19px text, 10px gap, a 1px `--line` rule under the row. The selected tab has `--ink` text and a 4px `--accent` underline; the other has `--ink2` text and no fill or border.
 2. **Loader**, shown until the data arrives. It streams `data.json` with `fetch` + `body.getReader()` and computes progress from a hard-coded total byte size; update that number whenever `data.json` changes. It shows a progress bar and "Loading the book's data: X of Y KB, about N s left". Put this script before the d3 script tag so loading starts immediately, and expose the promise as `window.DATA_P`. On failure it shows "Couldn't load the data: …".
 3. **Family tree tab**
-   - **Note:** "Blood and marriage ties stated in the book up to the chosen chapter. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card."
+   - **Whole book:** the tree (and the table and cards while this tab is open) always uses all 174 chapters; there is no slider here.
+   - **Note:** "Blood and marriage ties stated anywhere in the book. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card."
    - **Layout:** a two-column grid, with the tree on the left (scrollable box, max 80vh) and the character card on the right (340px). It becomes one column below 900px wide.
    - **The tree** (`drawTree`) uses the family ties revealed so far:
      - **Families:** split the ties into connected components, one per family, and stack them vertically with a thin line between them. The family with the most-mentioned person comes first.
@@ -176,6 +175,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
    - **Tapping** a box (click, Enter or Space) selects that person, shows their card beside the tree and redraws the outline. On narrow screens it also scrolls to the card. It **does not** switch to the Network tab. Names in the card's relationship list do the same thing.
    - **Button:** "Open family tree as SVG".
 4. **Network tab**
+   - **Chapter slider, only in this tab, at its top:** one slider (1–174, starts at 174) labelled "Up to chapter **N**", with a line below it: `ch N "Title" · <era name>`. Switching to the tree sets N to 174; switching back restores the slider's value.
    - **First row:** a segmented control with three buttons, in this order:
      - **This chapter** (default)
      - **Main cast**
