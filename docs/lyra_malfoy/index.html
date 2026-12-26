@@ -128,13 +128,13 @@ td.num{font-variant-numeric:tabular-nums}
     <aside class="card" id="card" aria-live="polite"></aside>
    </div>
    <div class="key" id="key"></div>
-   <p><button class="chip" id="dl-net">Download network as SVG</button></p>
+   <p><button class="chip" id="dl-net">Open network as SVG</button></p>
   </div>
   <div id="tree">
    <p class="notes" style="margin:0">Blood and marriage ties stated in the book up to the chosen chapter. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to open their card in the network.</p>
    <div class="treebox"><svg id="tsvg" role="img" aria-label="Family tree"></svg></div>
    <p class="notes" id="anc"></p>
-   <p><button class="chip" id="dl-tree">Download family tree as SVG</button></p>
+   <p><button class="chip" id="dl-tree">Open family tree as SVG</button></p>
   </div>
   <div id="load">Loading the book's data…</div>
  </div>
@@ -389,8 +389,10 @@ function exportSvg(el,name,title){
  const bg=document.createElementNS(ns,"rect"); bg.setAttribute("x",x0);bg.setAttribute("y",y0-40);bg.setAttribute("width",w);bg.setAttribute("height",h+40);bg.setAttribute("fill",cs.getPropertyValue("--bg2").trim());
  const t=document.createElementNS(ns,"text"); t.setAttribute("x",x0+16);t.setAttribute("y",y0-14);t.setAttribute("fill",cs.getPropertyValue("--ink").trim());t.setAttribute("style","font:700 20px Georgia,serif");t.textContent=title;
  c.prepend(st,bg,t);
- const blob=new Blob([new XMLSerializer().serializeToString(c)],{type:"image/svg+xml"}), a=document.createElement("a");
- a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ const blob=new Blob([new XMLSerializer().serializeToString(c)],{type:"image/svg+xml"}), url=URL.createObjectURL(blob);
+ const w=window.open(url,"_blank");
+ if(!w){const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();}
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 $("dl-net").onclick=()=>exportSvg($("svg"),`lyra-malfoy-network-ch${N}.svg`,`Lyra Malfoy: who's who, chapters 1–${N}`);
 $("dl-tree").onclick=()=>exportSvg($("tsvg"),`lyra-malfoy-family-ch${N}.svg`,`Lyra Malfoy: family tree, chapters 1–${N}`);
