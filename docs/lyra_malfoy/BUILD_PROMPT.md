@@ -173,9 +173,8 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
    - **Tapping** a box (click, Enter or Space) selects that person, shows their card beside the tree and redraws the outline. On narrow screens it also scrolls to the card. It **does not** switch to the Network tab. Names in the card's relationship list do the same thing.
    - **Button:** "Open family tree as SVG".
 4. **Network tab**
-   - **First row:** a segmented control with four buttons, in this order:
+   - **First row:** a segmented control with three buttons, in this order:
      - **This chapter** (default)
-     - **Lyra & Harry**
      - **Main cast**
      - **Everyone**
    - Next to it, the checkbox **"+ family"**, **ticked by default**.
@@ -238,7 +237,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
   - **This chapter:** the people mentioned in chapter N itself.
     - **With "+ family":** their parents, spouses, children and siblings (not ancestors) are added, if revealed. They are drawn as relatives: a light fill (fill-opacity 0.2), a dashed outline "5 3" 2.5px in their **group colour**, and the name in `--ink`.
     - **Fewer than 3 people mentioned:** a note says "Chapter N mentions only A and B." (or "…mentions none of the listed characters.").
-  - **Lyra & Harry:** the people tied to Lyra or Harry (by enabled types), limited to the top 24 by mentions on wide screens (over 700px) or 14 on narrow ones. Only lines touching Lyra or Harry are drawn.
+  - **Lyra & Harry** (built but its button is hidden at the user's request; keep the code path): the people tied to Lyra or Harry (by enabled types), limited to the top 24 by mentions on wide screens (over 700px) or 14 on narrow ones. Only lines touching Lyra or Harry are drawn.
   - **Main cast:** the top 35 (wide) or 20 (narrow) by mentions, plus Lyra and Harry.
   - **Everyone:** all people revealed by chapter N.
   - **Default selection:** if the selected person isn't visible, select Lyra; if Lyra isn't visible either, the most-mentioned visible person.
