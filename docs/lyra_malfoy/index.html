@@ -43,12 +43,8 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
 .graph{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:12px;height:min(76vh,720px);min-height:460px;overflow:hidden}
 #svg{width:100%;height:100%;display:block;touch-action:none}
-.zbtn{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
-.zbtn .chip{width:44px;height:44px;padding:0;justify-content:center;font-size:20px;background:var(--bg)}
-.search{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
-.search label{color:var(--ink2);font-size:14px}
-.search input{flex:1 1 220px;max-width:360px;min-height:44px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:0 16px;font:inherit}
-.search input:focus{outline:2px solid var(--silver);outline-offset:1px}
+#zall{position:absolute;left:8px;top:8px;background:var(--bg)}
+#zall[hidden]{display:none}
 .node.gone,.link.gone{display:none}
 .hint{position:absolute;left:12px;bottom:8px;font-size:13px;color:var(--ink2);pointer-events:none}
 .pop{position:absolute;max-width:min(320px,90%);background:var(--bg);border:1px solid var(--silver);border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 6px 24px #0008;display:none}
@@ -134,7 +130,6 @@ td.num{font-variant-numeric:tabular-nums}
    </div>
    <div id="chname"></div>
   </div>
-  <div class="search"><label for="q">Find a character</label><input id="q" list="qlist" type="search" placeholder="Name or nickname, e.g. Malfoid" autocomplete="off"><datalist id="qlist"></datalist><span id="qmsg" class="rt" aria-live="polite"></span></div>
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="t-tree" aria-selected="true">Family tree</button>
    <button class="tab" role="tab" id="t-net" aria-selected="false">Network</button>
@@ -154,7 +149,7 @@ td.num{font-variant-numeric:tabular-nums}
     <div class="chips" id="types"></div>
    </div>
    <div class="stage">
-    <div class="graph"><svg id="svg" role="img" aria-label="Character relationship network"></svg><div class="pop" id="pop" role="dialog"></div><div class="zbtn"><button class="chip" id="zin" aria-label="Zoom in">+</button><button class="chip" id="zout" aria-label="Zoom out">−</button><button class="chip" id="zall" aria-label="Show everyone, reset zoom">⤢</button></div><div class="hint" id="hint">Tap a name: only their ties · tap empty space: everyone</div></div>
+    <div class="graph"><svg id="svg" role="img" aria-label="Character relationship network"></svg><div class="pop" id="pop" role="dialog"></div><button class="chip" id="zall" hidden>← Show everyone</button><div class="hint" id="hint">Tap a name to see only their ties · tap empty space to see everyone again</div></div>
     <aside class="card" id="card" aria-live="polite"></aside>
    </div>
    <div class="key" id="key"></div>
@@ -261,7 +256,7 @@ $("t-net").onclick=()=>setTab("net"); $("t-tree").onclick=()=>setTab("tree");
 // graph
 const svg=d3.select("#svg"), graphEl=document.querySelector(".graph");
 const gZ=svg.append("g"), gL=gZ.append("g"), gH=gZ.append("g"), gN=gZ.append("g");
-let iso=false, zk=1, curVis=[], curVl=[];
+let iso=false, curVis=[], curVl=[];
 // isolate: only the chosen person and their ties, laid out in a ring around them
 function isoLayout(nb){
  const W=graphEl.clientWidth,H=graphEl.clientHeight,c=nById[sel];
@@ -278,16 +273,9 @@ function isoLayout(nb){
 }
 function unIso(){if(!iso)return;iso=false;const c=nById[sel];if(c.id!=="lyra"&&c.id!=="harry"){c.fx=null;c.fy=null;}
  pin(); sim.force("r",null); sim.force("x").strength(.12); sim.force("y").strength(.12);
- sim.nodes(curVis); sim.force("link").links(curVl); sim.alpha(.6).restart(); highlight(); zTo(d3.zoomIdentity);}
-const zoom=d3.zoom().scaleExtent([.4,5])
- .filter(ev=>ev.type==="wheel"?ev.ctrlKey||zk>1:ev.type.startsWith("touch")?(ev.touches.length>1||zk>1.01):!ev.button)
- .on("zoom",ev=>{gZ.attr("transform",ev.transform);zk=ev.transform.k;svg.style("touch-action",zk>1.01?"none":"pan-y");});
-svg.call(zoom).on("dblclick.zoom",null); svg.style("touch-action","pan-y");
+ sim.nodes(curVis); sim.force("link").links(curVl); sim.alpha(.6).restart(); highlight(); $("zall").hidden=true;}
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-const zTo=t=>(reduce()?svg:svg.transition().duration(450)).call(zoom.transform,t);
-$("zin").onclick=()=>(reduce()?svg:svg.transition().duration(250)).call(zoom.scaleBy,1.5);
-$("zout").onclick=()=>(reduce()?svg:svg.transition().duration(250)).call(zoom.scaleBy,1/1.5);
-$("zall").onclick=()=>{unIso();zTo(d3.zoomIdentity);};
+$("zall").onclick=()=>unIso();
 const nodes=D.people.map(p=>({...p})), nById=Object.fromEntries(nodes.map(n=>[n.id,n]));
 const links=D.edges.filter(e=>nById[e[0]]&&nById[e[1]]).map(e=>({source:nById[e[0]],target:nById[e[1]],e}));
 const fs=d=>Math.round(Math.min(19,11+Math.sqrt(men(d.id,N))*0.27));
@@ -345,7 +333,7 @@ function update(){
  if(!vs.has(sel))sel="lyra";
  curVis=vis; curVl=vl; sim.force("r",null); sim.force("x").strength(.12); sim.force("y").strength(.12);
  sim.nodes(vis); sim.force("link").links(vl); sim.force("collide").radius(d=>rad(d)+5); sim.alpha(.6).restart();
- hidePop(); if(iso){iso=false;nodes.forEach(d=>{if(d.id!=="lyra"&&d.id!=="harry"){d.fx=null;d.fy=null;}});pin();} zTo(d3.zoomIdentity); highlight(); card(); table(); if(tab==="tree")drawTree();
+ hidePop(); if(iso){iso=false;nodes.forEach(d=>{if(d.id!=="lyra"&&d.id!=="harry"){d.fx=null;d.fy=null;}});pin();} $("zall").hidden=true; highlight(); card(); table(); if(tab==="tree")drawTree();
 }
 
 function pin(){const L=nById.lyra,H=nById.harry;L.fx=-((L.w||90)/2+10);L.fy=0;H.fx=(H.w||90)/2+10;H.fy=0;}
@@ -358,7 +346,7 @@ function highlight(){
  linkSel.classed("dim",l=>!iso&&off(l)).classed("gone",l=>iso&&off(l)); hitSel.style("display",l=>iso&&off(l)?"none":null);
  return nb;
 }
-function select(id){const was=iso;if(was){iso=false;pin();}sel=id;iso=true;const nb=highlight();card();hidePop();isoLayout(nb);zTo(d3.zoomIdentity);}
+function select(id){const was=iso;if(was){iso=false;pin();}sel=id;iso=true;const nb=highlight();card();hidePop();isoLayout(nb);$("zall").hidden=false;}
 
 const relHtml=(e,showNames)=>{const st=e[2].filter(s=>inN(s[0])).sort((a,b)=>pos[a[0]]-pos[b[0]]);return st.map(s=>`ch ${s[0]}: ${esc(TYPES[s[1]].label.toLowerCase())}, ${esc(s[2])}`).join("<br>");};
 function showPop(ev,l){
@@ -418,21 +406,6 @@ sim.on("tick",()=>{
  linkSel.attr("d",dd); hitSel.attr("d",dd);
  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
 });
-// search by name or nickname
-const qnames=[];D.people.forEach(p=>{[p.name,p.label,...(p.aka||[])].forEach(n=>{if(n&&!qnames.some(x=>x[0]===n))qnames.push([n,p.id]);});});
-$("qlist").innerHTML=qnames.map(([n,id])=>`<option value="${esc(n)}">${n!==byId[id].name?esc(byId[id].name):""}</option>`).join("");
-function find(v){v=v.trim().toLowerCase();if(!v)return null;
- const ex=qnames.find(([n])=>n.toLowerCase()===v);if(ex)return ex[1];
- const hits=qnames.filter(([n])=>n.toLowerCase().includes(v));hits.sort((a,b)=>men(b[1],NCH)-men(a[1],NCH));return hits[0]?.[1]||null;}
-function goFind(){const id=find($("q").value);if(!id){$("qmsg").textContent=$("q").value.trim()?"No one by that name":"";return;}
- const p=byId[id];
- if(fpos[id]>N){$("qmsg").textContent=`${p.name} hasn't appeared by this point in the book; move the slider right.`;return;}
- $("qmsg").textContent=p.name;
- if(tab==="tree"){treeSelect(id,true);return;}
- if(!nodeSel.data().some(d=>d.id===id)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=id;update();setTimeout(()=>select(id),reduce()?0:400);}else select(id);
- graphEl.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"center"});}
-$("q").addEventListener("change",goFind);
-$("q").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();goFind();}});
 function fit(){const w=graphEl.clientWidth,h=graphEl.clientHeight;if(!w)return;svg.attr("viewBox",`${-w/2} ${-h/2} ${w} ${h}`);pin();sim.alpha(.4).restart();}
 const ro=new ResizeObserver(fit); ro.observe(graphEl);
 $("ch").addEventListener("input",ev=>{if(ord!=="book")setOrder("book");N=+ev.target.value;update();});
