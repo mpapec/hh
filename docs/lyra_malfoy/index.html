@@ -194,7 +194,7 @@ td.num{font-variant-numeric:tabular-nums}
 <script>
 // start loading data right away, with real progress and time left
 window.DATA_P=(async()=>{
- const total=96433, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
+ const total=96613, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
  const r=await fetch("data.json"); if(!r.ok) throw new Error("HTTP "+r.status);
  const rd=r.body.getReader(), parts=[]; let got=0;
  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
@@ -469,6 +469,19 @@ function drawTree(){
     const pMin=Math.min(...pm),pMax=Math.max(...pm),cMin=Math.min(...cm),cMax=Math.max(...cm);
     if(pMax<cMin-0.5){shift(gen[ps[0]],ps,cMin-pMax);moved=true;}
     else if(pMin>cMax+0.5){shift(gen[cs[0]],cs,pMin-cMax);moved=true;}});
+   if(!moved)break;}
+  // then, where it fits, centre each couple over its child(ren), so the line drops from the gap between the two parents
+  const famOk=()=>Object.entries(gfam).every(([k,cs])=>{const pm=k.split("+").map(p=>X[p]),cm=cs.map(c=>X[c]);return Math.max(...pm)>=Math.min(...cm)-0.5&&Math.min(...pm)<=Math.max(...cm)+0.5;});
+  const rowOk=()=>lv.every(l=>{const r=[...rows[l]].sort((a,b)=>X[a]-X[b]);
+   if(r.length&&X[r[0]]<PAD-0.5)return false;
+   for(let k=1;k<r.length;k++)if(X[r[k]]-X[r[k-1]]<BW+GAP-0.5)return false;
+   return r.every(i=>sp[i].every(o=>gen[o]!==l||r.indexOf(o)<0||Math.abs(r.indexOf(o)-r.indexOf(i))===1));});
+  const tryMove=(ids,d)=>{const old=ids.map(i=>X[i]);ids.forEach(i=>X[i]+=d);if(rowOk()&&famOk())return true;ids.forEach((i,k)=>X[i]=old[k]);return false;};
+  for(let it=0;it<6;it++){let moved=false;
+   Object.entries(gfam).forEach(([k,cs])=>{const ps=k.split("+");const pc=d3.mean(ps,p=>X[p]),cc=d3.mean(cs,c=>X[c]),d=cc-pc;if(Math.abs(d)<1)return;
+    const cu=[...new Set(cs.flatMap(c=>[c,...sp[c].filter(o=>gen[o]===gen[c])]))];
+    const restOf=(l,ids)=>{const r=[...rows[l]].sort((a,b)=>X[a]-X[b]),from=Math.min(...ids.map(i=>r.indexOf(i)));return r.slice(from);};
+    if(tryMove(ps,d)||tryMove(cu,-d)||(d>0&&tryMove(restOf(gen[ps[0]],ps),d))||(d<0&&tryMove(restOf(gen[cs[0]],cu),-d)))moved=true;});
    if(!moved)break;}
   const w=d3.max(g,i=>X[i])+BW+PAD;maxW=Math.max(maxW,w);frames.push(y0);y0+=lv.length*VG+18;
  });

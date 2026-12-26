@@ -76,7 +76,7 @@ The agents disagree on the children's ids and parents. Step 4 fixes that from fa
 
 ### 4. Merge into data.json
 
-Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and run `python3 -I merge.py data.json`. Expected output: `7 chunks; 79 people; 173 edges; 51 family`. The script is the specification, but these are the rules it applies:
+Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and run `python3 -I merge.py data.json`. Expected output: `7 chunks; 79 people; 175 edges; 53 family`. The script is the specification, but these are the rules it applies:
 
 - **Ids:**
   - Merge duplicates:
@@ -105,6 +105,7 @@ Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and 
     - Viktor and all the children are in the Potters' household.
     - Kreacher, Winky, Dobby and Teddy are in Others.
   - **Everyone else** is bucketed by keywords in their group and species.
+- **Weasley parents:** the extraction gave Bill and George only Arthur as parent (the book never names their mother); add Molly as parent wherever Arthur is, as in the original series, so all four children hang from the couple. Expected merge output becomes `79 people; 175 edges; 53 family`.
 - **Siblings:** only this whitelist is kept: Bellatrix, Narcissa and Andromeda with one another; Regulus and Sirius; Ron with Ginny, George, Bill and Charlie; Aberforth and Dumbledore.
 - **Ancestors:** an "ancestor" tie is dropped when a chain of parents already covers it.
 - **Mentions per chapter:** regex over every name and alias, plus first names that aren't titles or surnames. Ambiguous tokens are resolved by chapter:
@@ -168,6 +169,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
      - **Order within a row:** by mentions, with spouses kept next to each other. Then 4 barycentric passes order each row by the mean position of the parents or children. Finally, 3 passes put children under their parents' mean x, without overlaps.
      - **Boxes:** 104×30 with a 12px gap and 78px between generations. The fill is the group colour. Female = pill shape (rx 15), male = square corners (rx 3). Show the full name, or the short label if it doesn't fit. The selected person gets a 3px `--ink` outline.
      - **Straight vertical lines (user preference, even if it moves parents away from children):** after the passes above, for each family compare the parents' span (from the leftmost to the rightmost parent centre) with the children's span. If they don't overlap, push the parents right (if they're left of the children) or the children right (otherwise), together with everyone to their right in that row. Repeat up to 12 times until nothing moves.
+     - **Centre couples over their children where it fits:** then, up to 6 rounds, for each family try to move the parents so their midpoint is over the children's centre. If that's not allowed, move the children (with their spouses) the other way; if that fails too, shift the parents' row from them rightwards, or the children's row. Accept a move only if no boxes overlap (gap ≥ 12px), spouses stay next to each other, and every family still has its parents over at least one child. Result: the line usually drops from the gap between the two parents.
      - **Lines:** spouses are joined by a 4px `--accent` line. The child line is 1.6px `--silver` and starts from the spouse line (or the bottom of a single parent) at an x inside both spans, so it's perfectly vertical. One child: a single straight line down to the child. Several children: a straight line down to a horizontal bar over the children, then short drops to each. Only if the spans still don't overlap, fall back to an elbow. Siblings without parents get a small bracket.
      - **Ancestor ties** are not drawn. List them below the tree as sentences: "**X** is named as a distant ancestor of A, B."
      - If no ties are revealed yet, show "No family ties revealed yet."

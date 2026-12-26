@@ -197,6 +197,10 @@ SIB = {("bellatrix", "narcissa"), ("andromeda", "narcissa"), ("andromeda", "bell
 family[("sibling", "andromeda", "bellatrix")] = min(family.get(("sibling", "andromeda", "bellatrix"), 999), family.get(("sibling", "andromeda", "narcissa"), 999))
 for k in list(family):
     if k[0] == "sibling" and (k[1], k[2]) not in SIB and (k[2], k[1]) not in SIB: del family[k]
+# Weasley children: the extraction gave some only Arthur as parent; Molly is their mother too (as in the original series)
+for k in list(family):
+    if k[0] == "parent" and k[1] == "arthur" and ("parent", "molly", k[2]) not in family:
+        family[("parent", "molly", k[2])] = family[k]
 pk = collections.defaultdict(set)
 for k in family:
     if k[0] == "parent": pk[k[1]].add(k[2])
