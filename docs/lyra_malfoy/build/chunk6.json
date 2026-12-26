@@ -1,0 +1,1486 @@
+{
+ "characters": [
+  {
+   "id": "hecate",
+   "name": "Hecate Malfoy-Potter",
+   "aliases": [
+    "Hecate",
+    "Lady Hecate",
+    "Mother Hecate",
+    "my goddess"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 132,
+     "text": "Hecate Malfoy-Potter is 6517 years old",
+     "age": "6517"
+    },
+    {
+     "ch": 129,
+     "text": "we’re now both visually your age, around 25",
+     "age": "looks ~25"
+    },
+    {
+     "ch": 139,
+     "text": "the ancient 25-year old nodded",
+     "age": "looks 25 / ancient"
+    }
+   ],
+   "fate": "Registers marriage to Calypso at the Ministry, gets Gringotts vault access, tells her life stories, blesses Hermione's wands, reveals she is Christ's grandmother.",
+   "role": "Ancient Greek Goddess of Magic adopted into the Malfoy-Potter family; Calypso's wife and the household's storyteller and teacher.",
+   "quote": {
+    "ch": 127,
+    "text": "Power, it’s just to be able to deal with fools who get ideas"
+   },
+   "first_ch": 127,
+   "mentions_note": "major"
+  },
+  {
+   "id": "calypso",
+   "name": "Calypso Malfoy-Potter",
+   "aliases": [
+    "Calypso",
+    "Lady Calypso"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 132,
+     "text": "Calypso Malfoy-Potter is 3210 years old",
+     "age": "3210"
+    },
+    {
+     "ch": 129,
+     "text": "we’re now both visually your age, around 25",
+     "age": "looks ~25"
+    }
+   ],
+   "fate": "Marries Hecate officially, sings her old lament, diagnoses Lyra's and Hermione's pregnancies, teaches Lucius and Narcissa meditation.",
+   "role": "Odyssey's sorceress, mother of the magical race and Hecate's former student, now her wife and a sister in the family.",
+   "quote": {
+    "ch": 134,
+    "text": "Also, I finally get to be a wife"
+   },
+   "first_ch": 128,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lyra",
+   "name": "Lyra Malfoy-Potter",
+   "aliases": [
+    "Lyra"
+   ],
+   "sex": "F",
+   "species": "human (now immortal)",
+   "group": "Malfoy family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 139,
+     "text": "keeping your panties on until your wedding night at hardly more than 18",
+     "age": "~18 at wedding"
+    },
+    {
+     "ch": 139,
+     "text": "You met at what, eleven?",
+     "age": "11 when met Harry"
+    },
+    {
+     "ch": 145,
+     "text": "We were fifteen to sixteen",
+     "age": "15–16 during the conflict"
+    },
+    {
+     "ch": 129,
+     "text": "we’re now both visually your age, around 25",
+     "age": "~25 now (Harry's age)"
+    }
+   ],
+   "fate": "Dresses the goddesses, has had three children, conceives again (a boy), recounts her school feud with Harry to the children.",
+   "role": "Harry's wife, Auror co-leader and head of the family; the fashion and money expert who adopts the goddesses as sisters.",
+   "quote": {
+    "ch": 128,
+    "text": "Clothes are not here just to hide your body, they are also here to show it off"
+   },
+   "first_ch": 128,
+   "mentions_note": "major"
+  },
+  {
+   "id": "harry",
+   "name": "Harry Potter",
+   "aliases": [
+    "Harry",
+    "daddy"
+   ],
+   "sex": "M",
+   "species": "human (now immortal)",
+   "group": "Aurors",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 129,
+     "text": "we’re now both visually your age, around 25",
+     "age": "~25"
+    }
+   ],
+   "fate": "Registers the goddesses at the Ministry and Gringotts, keeps Hecate's sanctuary private, teaches the children about kindness and authority.",
+   "role": "Lyra's husband, head of the family and Auror leader; protective 'brother' to the goddesses.",
+   "quote": {
+    "ch": 145,
+    "text": "It was the most formidable and brave thing I saw anyone do in my life"
+   },
+   "first_ch": 128,
+   "mentions_note": "major"
+  },
+  {
+   "id": "hermione",
+   "name": "Hermione Krum",
+   "aliases": [
+    "Hermione"
+   ],
+   "sex": "F",
+   "species": "human (now immortal)",
+   "group": "other",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Reflects on her mistaken crush on Ron, discovers Hecate is Christ's grandmother, becomes pregnant with a girl, makes two super-powerful Hecate wands.",
+   "role": "Wandmaker, Viktor's wife and Lyra's beloved friend; the family scholar who questions Hecate about history.",
+   "quote": {
+    "ch": 135,
+    "text": "I’m a nerd"
+   },
+   "first_ch": 129,
+   "mentions_note": "major"
+  },
+  {
+   "id": "viktor",
+   "name": "Viktor Krum",
+   "aliases": [
+    "Viktor",
+    "Victor"
+   ],
+   "sex": "M",
+   "species": "human (now immortal)",
+   "group": "other",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Hangs out with Harry, removes his beard magically, cheers Hecate's punishments of villains.",
+   "role": "Hermione's husband, Harry's friend and Hecate's enthusiastic 'bro'.",
+   "quote": {
+    "ch": 142,
+    "text": "I’m like, go girl, crush the motherfucker"
+   },
+   "first_ch": 128,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lucius",
+   "name": "Lucius Malfoy",
+   "aliases": [
+    "Lucius",
+    "grandpa"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 137,
+     "text": "The old couples looked at each other.",
+     "age": "old / grandparent"
+    }
+   ],
+   "fate": "Questions Hecate about power, babysits grandchildren, teaches Latin, learns meditation from Calypso.",
+   "role": "Lyra's father, now a contented grandparent and admirer of Hecate.",
+   "quote": {
+    "ch": 147,
+    "text": "She’s literally anti-Voldemort."
+   },
+   "first_ch": 127,
+   "mentions_note": "major"
+  },
+  {
+   "id": "narcissa",
+   "name": "Narcissa Malfoy",
+   "aliases": [
+    "Narcissa",
+    "grandma"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Babysits, teaches Latin, is shocked by Hecate's history, learns meditation from Calypso.",
+   "role": "Lyra's mother and grandparent in the household.",
+   "quote": {
+    "ch": 147,
+    "text": "But let’s be clear, she killed more evil people than we ate chickens"
+   },
+   "first_ch": 131,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "kingsley",
+   "name": "Kingsley Shacklebolt",
+   "aliases": [
+    "Kingsley",
+    "Minister Shacklebolt",
+    "the Minister"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Ministry",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Meets the goddesses, approves their security clearance and confirms them to the press.",
+   "role": "Minister of Magic and Harry's friend.",
+   "quote": {
+    "ch": 128,
+    "text": "Now, that’s an improvement over a tablecloth and medieval garb"
+   },
+   "first_ch": 128,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "molly",
+   "name": "Molly Weasley",
+   "aliases": [
+    "Molly"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Discusses the goddesses with Arthur; agrees to keep babysitting; uses Hecate's family map spell.",
+   "role": "Grandparent helping with the family's children.",
+   "quote": {
+    "ch": 132,
+    "text": "It’s like they are made of eternity"
+   },
+   "first_ch": 132,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "arthur",
+   "name": "Arthur Weasley",
+   "aliases": [
+    "Arthur"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Ministry",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Newly Head of Magical Law Enforcement; praises Hecate's calm; agrees to more babysitting.",
+   "role": "Molly's husband and grandparent helping with the children.",
+   "quote": {
+    "ch": 132,
+    "text": "She asks them to stop, and if they don’t, she kills them."
+   },
+   "first_ch": 132,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "james-child",
+   "name": "James (child of Harry and Lyra)",
+   "aliases": [
+    "James"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Puts frogs in Lily's shoe, helps teach Latin, is hurt when Lily says girls are better; Hecate reassures him.",
+   "role": "Harry and Lyra's young son, Lily's constant playmate.",
+   "quote": {
+    "ch": 148,
+    "text": "The orders are not for ordering people around, but for everybody being safe and well"
+   },
+   "first_ch": 131,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lily-child",
+   "name": "Lily (child of Hermione and Viktor)",
+   "aliases": [
+    "Lily"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Talks with Hecate about love and talents; tells James girls are better and is corrected by Hecate.",
+   "role": "Hermione and Viktor's little daughter, James's playmate (adults expect them to pair up).",
+   "quote": {
+    "ch": 131,
+    "text": "You don’t have to be able to do everything, you just have to love the people who can do the things you can’t"
+   },
+   "first_ch": 131,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "igor",
+   "name": "Igor",
+   "aliases": [
+    "Igor"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Learns Latin from Lucius and Narcissa; asks Harry about Calypso's age.",
+   "role": "One of the family's children.",
+   "quote": {
+    "ch": 148,
+    "text": "Is that more than a hundred?"
+   },
+   "first_ch": 131,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "lucia",
+   "name": "Lucia",
+   "aliases": [
+    "Lucia"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Learns Latin in her bedroom with Lucius and Narcissa; asks if Calypso knows Latin.",
+   "role": "One of the family's children.",
+   "quote": {
+    "ch": 148,
+    "text": "Does she know Latin?"
+   },
+   "first_ch": 131,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "albus",
+   "name": "Albus",
+   "aliases": [
+    "Albus"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Nursed, then weaned.",
+   "role": "Baby of the family (one of Lyra's and Hermione's latest).",
+   "quote": {
+    "ch": 137,
+    "text": "we finished weaning Albus and Mira recently"
+   },
+   "first_ch": 131,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "mira",
+   "name": "Mira",
+   "aliases": [
+    "Mira"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Nursed, then weaned.",
+   "role": "Baby of the family (one of Lyra's and Hermione's latest).",
+   "quote": {
+    "ch": 137,
+    "text": "we finished weaning Albus and Mira recently"
+   },
+   "first_ch": 131,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "ollivander",
+   "name": "Mr. Ollivander",
+   "aliases": [
+    "Ollivander"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 144,
+     "text": "the old man smiled",
+     "age": "old"
+    }
+   ],
+   "fate": "Tests Hermione's two Hecate-blessed wands and is frightened by their power.",
+   "role": "Old wandmaker who calls Hermione 'my daughter' and is glad 'our line' continues.",
+   "quote": {
+    "ch": 144,
+    "text": "I’m glad to know that our line is no longer at a risk of extinction"
+   },
+   "first_ch": 144,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "ron",
+   "name": "Ron Weasley",
+   "aliases": [
+    "Ron"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Only recalled.",
+   "role": "Hermione's former school crush, now seen as a mistake.",
+   "quote": {
+    "ch": 136,
+    "text": "He not only didn’t care; he actually bullied me and made fun of me publicly"
+   },
+   "first_ch": 136,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "voldemort",
+   "name": "Voldemort",
+   "aliases": [
+    "the bad man",
+    "the evil man"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Death Eaters",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Recalled as dead, killed by Harry.",
+   "role": "Past dark lord, dismissed by Hecate as a weak bully; once lived in the Malfoy home.",
+   "quote": {
+    "ch": 127,
+    "text": "To me, he’s just another weak bully"
+   },
+   "first_ch": 127,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "morgana",
+   "name": "Morgana le Fay",
+   "aliases": [
+    "Morgana"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Recalled.",
+   "role": "Ancient sorceress, one of Hecate's past lovers and a fair-trading friend.",
+   "quote": {
+    "ch": 139,
+    "text": "Couldn’t shut up about what a cunt Merlin was."
+   },
+   "first_ch": 139,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "circe",
+   "name": "Circe",
+   "aliases": [],
+   "sex": "F",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Turned into a pig by Hecate long ago.",
+   "role": "Nasty ancient sorceress Hecate punished.",
+   "quote": {
+    "ch": 139,
+    "text": "Turned her into a pig and left her on her island."
+   },
+   "first_ch": 139,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "yosef",
+   "name": "Yosef",
+   "aliases": [],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 142,
+     "text": "When he was twenty, he fell in love with a girl",
+     "age": "20 at marriage"
+    }
+   ],
+   "fate": "Recalled: rescued from his abusive father, adopted by Hecate, became a carpenter and married Maryam.",
+   "role": "Crippled beggar boy Hecate adopted; father of Christ.",
+   "quote": {
+    "ch": 142,
+    "text": "Yosef"
+   },
+   "first_ch": 141,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "maryam",
+   "name": "Maryam",
+   "aliases": [],
+   "sex": "F",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 142,
+     "text": "She was fourteen at the time",
+     "age": "14"
+    }
+   ],
+   "fate": "Recalled: married Yosef.",
+   "role": "Yosef's wife, mother of Christ.",
+   "quote": {
+    "ch": 142,
+    "text": "She was fourteen at the time, so more fiancée than wife"
+   },
+   "first_ch": 142,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "christ",
+   "name": "Christ",
+   "aliases": [
+    "Jesus"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Appears in visions; revealed as Hecate's grandson.",
+   "role": "Divine presence guiding the family's meditations; Hecate's grandson.",
+   "quote": {
+    "ch": 130,
+    "text": "I felt Christ’s presence, and from it I felt it’s ok to have four more pregnancies each"
+   },
+   "first_ch": 130,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "odysseus",
+   "name": "Odysseus",
+   "aliases": [],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Recalled.",
+   "role": "Calypso's ancient lover and father of some of her children.",
+   "quote": {
+    "ch": 129,
+    "text": "The first time I had sex with Odysseus, I wished I got pregnant"
+   },
+   "first_ch": 129,
+   "mentions_note": "cameo"
+  }
+ ],
+ "relationships": [
+  {
+   "a": "harry",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 128,
+     "type": "love",
+     "note": "Harry kisses his wife admiring her new outfit"
+    },
+    {
+     "ch": 145,
+     "type": "hostile",
+     "note": "Recall: Harry hated her at school, almost killed her"
+    },
+    {
+     "ch": 145,
+     "type": "love",
+     "note": "Recall: her 'kill me' confrontation earned his lasting respect"
+    },
+    {
+     "ch": 148,
+     "type": "love",
+     "note": "Tell children how they fell in love despite Voldemort"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "calypso",
+   "stages": [
+    {
+     "ch": 128,
+     "type": "love",
+     "note": "Register their unbreakable marital vow at the Ministry"
+    },
+    {
+     "ch": 135,
+     "type": "hostile",
+     "note": "Recall: Hecate cursed Calypso for stealing her lover"
+    },
+    {
+     "ch": 135,
+     "type": "mentor",
+     "note": "Recall: Hecate taught and befriended her cursed student"
+    },
+    {
+     "ch": 138,
+     "type": "love",
+     "note": "Hecate calls their first night her best ever"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 129,
+     "type": "family",
+     "note": "'You adopted us' — Hecate calls Harry bro"
+    },
+    {
+     "ch": 134,
+     "type": "family",
+     "note": "Harry gets her Gringotts access; calls her sister"
+    },
+    {
+     "ch": 148,
+     "type": "mentor",
+     "note": "Harry calls the goddesses their ancient teachers"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 128,
+     "type": "friend",
+     "note": "Lyra dresses Hecate in modern fashion"
+    },
+    {
+     "ch": 131,
+     "type": "family",
+     "note": "Hecate calls Lyra her smart, capable sister"
+    },
+    {
+     "ch": 139,
+     "type": "friend",
+     "note": "Lyra massages Hecate's feet; they joke about unicorns"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 128,
+     "type": "friend",
+     "note": "Lyra takes Calypso clothes shopping"
+    },
+    {
+     "ch": 129,
+     "type": "mentor",
+     "note": "Calypso explains magical childbirth enchantments to Lyra"
+    },
+    {
+     "ch": 144,
+     "type": "mentor",
+     "note": "Calypso confirms Lyra's pregnancy with a boy"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 134,
+     "type": "family",
+     "note": "Hermione calls Hecate her worshipped sister"
+    },
+    {
+     "ch": 140,
+     "type": "friend",
+     "note": "Hermione says God considers Hecate His hand"
+    },
+    {
+     "ch": 144,
+     "type": "mentor",
+     "note": "Hecate blesses Hermione's wands dedicated to her"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 135,
+     "type": "family",
+     "note": "Hermione weeps over Calypso's lament, embracing her sister"
+    },
+    {
+     "ch": 144,
+     "type": "mentor",
+     "note": "Calypso confirms Hermione's pregnancy with a girl"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 130,
+     "type": "love",
+     "note": "Remove body hair, retire upstairs together"
+    },
+    {
+     "ch": 136,
+     "type": "love",
+     "note": "Hermione calls Viktor her ideal, destined match"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "ron",
+   "stages": [
+    {
+     "ch": 136,
+     "type": "dated",
+     "note": "Hermione analyses her old crush on Ron as mistake"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 136,
+     "type": "friend",
+     "note": "Harry: you were always my best friend"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 133,
+     "type": "friend",
+     "note": "Tearful Hermione hugs Lyra"
+    },
+    {
+     "ch": 148,
+     "type": "hostile",
+     "note": "Recall: Lyra mocked Hermione's parentage at school"
+    },
+    {
+     "ch": 148,
+     "type": "friend",
+     "note": "Lyra regrets it, apologised later"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 128,
+     "type": "friend",
+     "note": "Play with magical card structures together"
+    },
+    {
+     "ch": 130,
+     "type": "friend",
+     "note": "Both magically stop beard growth"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 133,
+     "type": "friend",
+     "note": "Viktor calls Hecate 'sis', cheers her justice"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 137,
+     "type": "family",
+     "note": "Lucius happily babysits Lyra's children"
+    },
+    {
+     "ch": 148,
+     "type": "family",
+     "note": "Lyra: parents taught her wrong things but changed"
+    }
+   ]
+  },
+  {
+   "a": "narcissa",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 137,
+     "type": "family",
+     "note": "Narcissa praises Lyra's family wealth and children"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "narcissa",
+   "stages": [
+    {
+     "ch": 147,
+     "type": "love",
+     "note": "Married couple discuss Hecate over cheese and coffee"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "hecate",
+   "stages": [
+    {
+     "ch": 127,
+     "type": "mentor",
+     "note": "Lucius asks Hecate about power; calls her my lady"
+    },
+    {
+     "ch": 137,
+     "type": "mentor",
+     "note": "Lucius praises her peerless map spell"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "lucius",
+   "stages": [
+    {
+     "ch": 147,
+     "type": "mentor",
+     "note": "Calypso agrees to teach Lucius meditation"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "narcissa",
+   "stages": [
+    {
+     "ch": 147,
+     "type": "mentor",
+     "note": "Calypso showed Narcissa her age, cured her prudery"
+    },
+    {
+     "ch": 148,
+     "type": "mentor",
+     "note": "Calypso teaches Narcissa to meditate"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "voldemort",
+   "stages": [
+    {
+     "ch": 127,
+     "type": "hostile",
+     "note": "Lucius terrified when Voldemort held his family"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "voldemort",
+   "stages": [
+    {
+     "ch": 148,
+     "type": "hostile",
+     "note": "Voldemort lived in her home; she pretended loyalty"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "voldemort",
+   "stages": [
+    {
+     "ch": 148,
+     "type": "hostile",
+     "note": "Harry killed the man who killed his parents"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "voldemort",
+   "stages": [
+    {
+     "ch": 127,
+     "type": "hostile",
+     "note": "Hecate dismisses Voldemort as a weak bully"
+    }
+   ]
+  },
+  {
+   "a": "kingsley",
+   "b": "hecate",
+   "stages": [
+    {
+     "ch": 128,
+     "type": "friend",
+     "note": "Minister congratulates the goddesses on their marriage"
+    },
+    {
+     "ch": 132,
+     "type": "friend",
+     "note": "Approves their clearance, defends them to press"
+    }
+   ]
+  },
+  {
+   "a": "kingsley",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 128,
+     "type": "friend",
+     "note": "Harry shows off the goddesses to Kingsley"
+    }
+   ]
+  },
+  {
+   "a": "molly",
+   "b": "arthur",
+   "stages": [
+    {
+     "ch": 132,
+     "type": "love",
+     "note": "Spouses discuss the goddesses over breakfast"
+    }
+   ]
+  },
+  {
+   "a": "molly",
+   "b": "hecate",
+   "stages": [
+    {
+     "ch": 132,
+     "type": "friend",
+     "note": "Molly praises the goddesses' patience with children"
+    },
+    {
+     "ch": 137,
+     "type": "friend",
+     "note": "Hecate gives Molly a family-tracking map spell"
+    }
+   ]
+  },
+  {
+   "a": "arthur",
+   "b": "hecate",
+   "stages": [
+    {
+     "ch": 132,
+     "type": "friend",
+     "note": "Arthur admires Hecate's calm, her stories of travel"
+    }
+   ]
+  },
+  {
+   "a": "lily-child",
+   "b": "james-child",
+   "stages": [
+    {
+     "ch": 131,
+     "type": "friend",
+     "note": "Play constantly, fight; James puts frog in shoe"
+    },
+    {
+     "ch": 137,
+     "type": "friend",
+     "note": "Adults say they go together like hand and glove"
+    },
+    {
+     "ch": 149,
+     "type": "hostile",
+     "note": "Lily tells James girls are better; he cries"
+    },
+    {
+     "ch": 149,
+     "type": "friend",
+     "note": "Hecate reconciles them; both happy sexes are equal"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "lily-child",
+   "stages": [
+    {
+     "ch": 131,
+     "type": "mentor",
+     "note": "Hecate teaches Lily about love and talents"
+    },
+    {
+     "ch": 149,
+     "type": "mentor",
+     "note": "Hecate scolds Lily for saying girls are better"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "james-child",
+   "stages": [
+    {
+     "ch": 149,
+     "type": "mentor",
+     "note": "James comes crying to 'Mother Hecate' for comfort"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "james-child",
+   "stages": [
+    {
+     "ch": 148,
+     "type": "family",
+     "note": "Harry explains to his son why they wait"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "james-child",
+   "stages": [
+    {
+     "ch": 148,
+     "type": "family",
+     "note": "Lyra tells her son about her school mistakes"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "lily-child",
+   "stages": [
+    {
+     "ch": 135,
+     "type": "family",
+     "note": "Hermione explains Calypso's song to her daughter"
+    }
+   ]
+  },
+  {
+   "a": "viktor",
+   "b": "lily-child",
+   "stages": [
+    {
+     "ch": 131,
+     "type": "family",
+     "note": "Lily's daddy is flying brooms with Harry"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "james-child",
+   "stages": [
+    {
+     "ch": 148,
+     "type": "family",
+     "note": "James's grandpa, who once followed Voldemort"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 131,
+     "type": "mentor",
+     "note": "Lucius and Narcissa teach Igor and Lucia Latin"
+    }
+   ]
+  },
+  {
+   "a": "narcissa",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 131,
+     "type": "mentor",
+     "note": "Narcissa teaches Lucia Latin in her bedroom"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "ollivander",
+   "stages": [
+    {
+     "ch": 144,
+     "type": "family",
+     "note": "Ollivander calls Hermione 'my daughter', 'our line'"
+    },
+    {
+     "ch": 144,
+     "type": "mentor",
+     "note": "He tests her Hecate-blessed wands"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "morgana",
+   "stages": [
+    {
+     "ch": 139,
+     "type": "dated",
+     "note": "Hecate's past lover; Morgana made a move"
+    },
+    {
+     "ch": 146,
+     "type": "friend",
+     "note": "Exchanged knowledge fairly, parted as friends"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "circe",
+   "stages": [
+    {
+     "ch": 139,
+     "type": "hostile",
+     "note": "Hecate turned Circe into a pig"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "yosef",
+   "stages": [
+    {
+     "ch": 141,
+     "type": "mentor",
+     "note": "Hecate heals beggar boy's leg, stays the night"
+    },
+    {
+     "ch": 142,
+     "type": "family",
+     "note": "Hecate adopts Yosef as her son"
+    }
+   ]
+  },
+  {
+   "a": "yosef",
+   "b": "maryam",
+   "stages": [
+    {
+     "ch": 142,
+     "type": "love",
+     "note": "Yosef marries fourteen-year-old Maryam"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "christ",
+   "stages": [
+    {
+     "ch": 142,
+     "type": "family",
+     "note": "Hecate revealed as Christ's grandmother"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "odysseus",
+   "stages": [
+    {
+     "ch": 129,
+     "type": "dated",
+     "note": "Calypso recalls first sex with Odysseus"
+    }
+   ]
+  }
+ ],
+ "family": [
+  {
+   "kind": "spouse",
+   "a": "harry",
+   "b": "lyra",
+   "note": "Harry and Lyra are married",
+   "ch": 128
+  },
+  {
+   "kind": "spouse",
+   "a": "hecate",
+   "b": "calypso",
+   "note": "Hecate and Calypso married by unbreakable vow, registered",
+   "ch": 128
+  },
+  {
+   "kind": "spouse",
+   "a": "hermione",
+   "b": "viktor",
+   "note": "Hermione is Viktor's wife",
+   "ch": 130
+  },
+  {
+   "kind": "spouse",
+   "a": "lucius",
+   "b": "narcissa",
+   "note": "Lucius and Narcissa are married",
+   "ch": 147
+  },
+  {
+   "kind": "spouse",
+   "a": "molly",
+   "b": "arthur",
+   "note": "Molly and Arthur are married",
+   "ch": 132
+  },
+  {
+   "kind": "spouse",
+   "a": "yosef",
+   "b": "maryam",
+   "note": "Yosef married Maryam",
+   "ch": 142
+  },
+  {
+   "kind": "parent",
+   "a": "lucius",
+   "b": "lyra",
+   "note": "Lucius is Lyra's father (taught her wrong things)",
+   "ch": 148
+  },
+  {
+   "kind": "parent",
+   "a": "narcissa",
+   "b": "lyra",
+   "note": "Narcissa is Lyra's mother",
+   "ch": 148
+  },
+  {
+   "kind": "parent",
+   "a": "harry",
+   "b": "james-child",
+   "note": "Harry is James's daddy",
+   "ch": 148
+  },
+  {
+   "kind": "parent",
+   "a": "lyra",
+   "b": "james-child",
+   "note": "Lyra is James's mother",
+   "ch": 148
+  },
+  {
+   "kind": "parent",
+   "a": "hermione",
+   "b": "lily-child",
+   "note": "Hermione is Lily's mother",
+   "ch": 135
+  },
+  {
+   "kind": "parent",
+   "a": "viktor",
+   "b": "lily-child",
+   "note": "Viktor is Lily's daddy",
+   "ch": 131
+  },
+  {
+   "kind": "parent",
+   "a": "hecate",
+   "b": "yosef",
+   "note": "Hecate adopted Yosef as her son",
+   "ch": 142
+  },
+  {
+   "kind": "parent",
+   "a": "yosef",
+   "b": "christ",
+   "note": "Yosef is Christ's father",
+   "ch": 142
+  },
+  {
+   "kind": "ancestor",
+   "a": "hecate",
+   "b": "christ",
+   "note": "Hecate is Christ's (adoptive) grandmother",
+   "ch": 142
+  },
+  {
+   "kind": "ancestor",
+   "a": "calypso",
+   "b": "narcissa",
+   "note": "Calypso is grand-ancestress of all European pureblood families",
+   "ch": 147
+  },
+  {
+   "kind": "sibling",
+   "a": "hecate",
+   "b": "harry",
+   "note": "Hecate adopted as Harry's sister",
+   "ch": 134
+  },
+  {
+   "kind": "sibling",
+   "a": "hecate",
+   "b": "lyra",
+   "note": "Hecate calls Lyra her sister",
+   "ch": 131
+  },
+  {
+   "kind": "sibling",
+   "a": "hecate",
+   "b": "hermione",
+   "note": "Hermione calls Hecate her sister",
+   "ch": 134
+  }
+ ],
+ "story_time": [
+  {
+   "ch": 127,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 128,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 129,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 130,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 131,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 132,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 133,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 134,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 135,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 136,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 137,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 138,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 139,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 140,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 141,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 142,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 143,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 144,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 145,
+   "when": "years later (after the war); recalls school years"
+  },
+  {
+   "ch": 146,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 147,
+   "when": "years later (after the war)"
+  },
+  {
+   "ch": 148,
+   "when": "years later (after the war); recalls school years"
+  },
+  {
+   "ch": 149,
+   "when": "years later (after the war)"
+  }
+ ]
+}

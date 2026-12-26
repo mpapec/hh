@@ -1,0 +1,1590 @@
+{
+ "characters": [
+  {
+   "id": "lyra",
+   "name": "Lyra Malfoy-Potter",
+   "aliases": [
+    "Lyra",
+    "Young Mistress",
+    "Mistress of Fear",
+    "my goddess",
+    "boss"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy family / Aurors",
+   "house": "Slytherin",
+   "age_statements": [
+    {
+     "ch": 25,
+     "text": "she’s an adult woman and her husband is the only authority she needs",
+     "age": "adult"
+    },
+    {
+     "ch": 32,
+     "text": "Lyra is as old as Ron.",
+     "age": "same age as Ron"
+    },
+    {
+     "ch": 43,
+     "text": "I chose him when I was eleven.",
+     "age": "11 (in memory)"
+    },
+    {
+     "ch": 44,
+     "text": "I speak fluent Latin, thanks to my father teaching me since I was two",
+     "age": "2 (in memory)"
+    },
+    {
+     "ch": 45,
+     "text": "Since we were thirteen",
+     "age": "13 (in memory)"
+    }
+   ],
+   "fate": "Invents wandless magic and the anti-Dementor spell Exalto, wiping out all Dementors; co-heads the Auror office with Harry; pregnant again, kills Ron and four thugs to save Hermione; heals the Weasleys with Cordem Revelio; gives birth to a daughter (ch50).",
+   "role": "Harry's wife and Hermione's 'sister', the most powerful witch alive; a former Death Eater by necessity who now shapes post-war politics and heals people around her.",
+   "quote": {
+    "ch": 35,
+    "text": "Nobody hurts what is mine"
+   },
+   "first_ch": 22,
+   "mentions_note": "major"
+  },
+  {
+   "id": "harry",
+   "name": "Harry Malfoy-Potter",
+   "aliases": [
+    "Harry",
+    "Harry Potter",
+    "Master Harry",
+    "Mr. Malfoy-Potter"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Aurors",
+   "house": "Gryffindor",
+   "age_statements": [
+    {
+     "ch": 45,
+     "text": "Since we were thirteen",
+     "age": "13 (in memory)"
+    }
+   ],
+   "fate": "Co-heads the Auror office; learns wandless magic from Lyra; directs the operation that saves Hermione; negotiates a peace treaty with the Goblins; becomes a father again.",
+   "role": "Lyra's husband, who took the Malfoy name; joint head of the Auror office and the steady centre of the shared household at Grimmauld Place.",
+   "quote": {
+    "ch": 25,
+    "text": "I married well, what can I say"
+   },
+   "first_ch": 22,
+   "mentions_note": "major"
+  },
+  {
+   "id": "hermione",
+   "name": "Hermione Krum",
+   "aliases": [
+    "Hermione",
+    "Hermione Granger",
+    "Mistress Hermione",
+    "Lady Hermione",
+    "Mrs. Krum"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Ministry",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Pregnant again; lured into a trap by Ron and nearly killed, saved by Lyra; mourns Ron; learns wandless magic; gives birth to a son (ch50); accepts a job at the Auror office.",
+   "role": "Lyra's best friend and 'worshipper', Viktor's wife and head of the Department for the Regulation and Control of Magical Creatures; lives with Harry and Lyra.",
+   "quote": {
+    "ch": 24,
+    "text": "Thank you, my goddess"
+   },
+   "first_ch": 22,
+   "mentions_note": "major"
+  },
+  {
+   "id": "viktor",
+   "name": "Viktor Krum",
+   "aliases": [
+    "Viktor",
+    "Mr. Krum",
+    "Master Viktor"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Aurors",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Defends Lyra and Harry in a Daily Prophet interview; learns wandless magic from Lyra; interrogates the thugs who attacked the children; becomes a father again.",
+   "role": "Hermione's husband, an Auror and Harry's Quidditch rival and close friend; calls Lyra his 'sister of choice'.",
+   "quote": {
+    "ch": 28,
+    "text": "Every single bit of his troubles is self-inflicted"
+   },
+   "first_ch": 23,
+   "mentions_note": "major"
+  },
+  {
+   "id": "kreacher",
+   "name": "Kreacher",
+   "aliases": [
+    "the Elf",
+    "old Kreacher"
+   ],
+   "sex": "M",
+   "species": "house-elf",
+   "group": "Black family",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Refuses freedom and is made a family member; guards the children and alerts Lucius and Narcissa when thugs try to break in.",
+   "role": "The Black house-elf of 12 Grimmauld Place, now devoted to Harry, Lyra, Hermione and Viktor as family.",
+   "quote": {
+    "ch": 41,
+    "text": "Kreacher is very happy, happier than he had ever been in his long life"
+   },
+   "first_ch": 25,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "ron",
+   "name": "Ron Weasley",
+   "aliases": [
+    "Ron",
+    "Ronald Weasley",
+    "Weasley"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "Gryffindor",
+   "age_statements": [
+    {
+     "ch": 32,
+     "text": "Lyra is as old as Ron.",
+     "age": "same age as Lyra"
+    }
+   ],
+   "fate": "Slanders Harry, Hermione and Lyra in the Daily Prophet, is thrown out by his parents, joins Death Eater-adjacent thugs and tries to kill Hermione; killed by Lyra in Knockturn Alley (ch35) and buried (ch39).",
+   "role": "Harry's former friend and Hermione's former fiancé, who turns bitter and finally murderous.",
+   "quote": {
+    "ch": 35,
+    "text": "Time to die, bitch."
+   },
+   "first_ch": 26,
+   "mentions_note": "major"
+  },
+  {
+   "id": "ginny",
+   "name": "Ginny Weasley",
+   "aliases": [
+    "Ginny"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Furious at Ron, threatens to leave home; hopes to marry Dean Thomas; mourns Ron with guilt.",
+   "role": "Ron's sister and Harry's friend, who can't stand what Ron has become.",
+   "quote": {
+    "ch": 26,
+    "text": "No wonder you married her and not me"
+   },
+   "first_ch": 26,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "dean",
+   "name": "Dean Thomas",
+   "aliases": [
+    "Dean"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Ginny hopes to marry him soon.",
+   "role": "Ginny's serious boyfriend.",
+   "quote": null,
+   "first_ch": 26,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "arthur",
+   "name": "Arthur Weasley",
+   "aliases": [
+    "Arthur"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 31,
+     "text": "He was old enough to have seen all kinds of things",
+     "age": "adult/older"
+    }
+   ],
+   "fate": "Throws Ron out; apologises to Lyra, sees her heart through Cordem Revelio and is brought to tears; buries Ron and grieves; apologises to the Malfoys.",
+   "role": "Ron's father, whose eyes Lyra opens to his failings as a provider and to her own pain.",
+   "quote": {
+    "ch": 30,
+    "text": "I’m going to kill Ron"
+   },
+   "first_ch": 28,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "molly",
+   "name": "Molly Weasley",
+   "aliases": [
+    "Molly",
+    "Mom"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Throws Ron out with Arthur; faces Lyra's view that she kept her children infantile; mourns Ron; visits Hermione and later the Malfoys to apologise.",
+   "role": "Ron's mother; killed Bellatrix in the war, for which Lyra thanks her.",
+   "quote": {
+    "ch": 36,
+    "text": "I feel such peace here, as I haven’t felt in a long time."
+   },
+   "first_ch": 26,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "george",
+   "name": "George Weasley",
+   "aliases": [
+    "George"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Refuses to take Ron in, threatening him with instant pox powder.",
+   "role": "Ron's brother and joke-shop owner whose protective hats Lyra recommends.",
+   "quote": null,
+   "first_ch": 30,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "bill",
+   "name": "Bill Weasley",
+   "aliases": [
+    "Bill"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Witnesses Harry's treaty with the Goblins.",
+   "role": "Eldest Weasley son, present with Fleur at the Goblin treaty talks.",
+   "quote": {
+    "ch": 52,
+    "text": "I honestly never expected to see this day"
+   },
+   "first_ch": 32,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "fleur",
+   "name": "Fleur",
+   "aliases": [
+    "Fleur"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Attends the Goblin treaty talks.",
+   "role": "Bill's partner, offended by Molly; Lyra loves her and thinks her good-hearted and bright.",
+   "quote": null,
+   "first_ch": 32,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "andromeda",
+   "name": "Andromeda",
+   "aliases": [
+    "aunt Andromeda"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Black family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Brings news that Ron's parents evicted him.",
+   "role": "Lyra's aunt, a frequent visitor who gossips gleefully about Ron's downfall.",
+   "quote": {
+    "ch": 28,
+    "text": "He miscalculated horribly"
+   },
+   "first_ch": 27,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lucius",
+   "name": "Lucius Malfoy",
+   "aliases": [
+    "Lucius",
+    "Master Lucius",
+    "grandpa",
+    "Lord Malfoy"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "Slytherin",
+   "age_statements": [],
+   "fate": "Explains his change of heart and backs Harry and Lyra fully; teaches the children Latin; with Narcissa captures two thugs who tried to break in to kill the children.",
+   "role": "Lyra's loving father who taught her Latin from age two; once a Voldemort supporter, now redeemed and devoted to the family.",
+   "quote": {
+    "ch": 49,
+    "text": "Azkaban is too good for those two"
+   },
+   "first_ch": 25,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "narcissa",
+   "name": "Narcissa Malfoy",
+   "aliases": [
+    "Narcissa",
+    "Mistress Cissa",
+    "grandma",
+    "Lady Malfoy"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "Slytherin",
+   "age_statements": [],
+   "fate": "Tells how Charity Burbage's murder changed her; apologises to Kreacher and Harry; captures the would-be child killers with Lucius; treats Hermione as a daughter.",
+   "role": "Lyra's mother, redeemed former pureblood supremacist and now a caring grandmother.",
+   "quote": {
+    "ch": 41,
+    "text": "I am sorry we didn’t treat you better before"
+   },
+   "first_ch": 41,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "bellatrix",
+   "name": "Bellatrix Lestrange",
+   "aliases": [
+    "aunt Bella",
+    "Bella"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Death Eaters",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Dead; killed by Molly in the war (recalled).",
+   "role": "Lyra's aunt and Narcissa's sister, who tortured Hermione and the Longbottoms.",
+   "quote": null,
+   "first_ch": 34,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "voldemort",
+   "name": "Lord Voldemort",
+   "aliases": [
+    "Voldemort",
+    "the Dark Lord",
+    "Tom Riddle"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Death Eaters",
+   "house": "Slytherin",
+   "age_statements": [],
+   "fate": "Dead; killed in a duel with Harry (recalled); his soul is in limbo.",
+   "role": "The defeated dark lord who occupied Malfoy Manor; students feared Lyra was the next one.",
+   "quote": null,
+   "first_ch": 23,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "dumbledore",
+   "name": "Albus Dumbledore",
+   "aliases": [
+    "Dumbledore",
+    "Headmaster Dumbledore"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Hogwarts staff",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Dead (recalled); Lyra feels his presence when her Dark Mark vanishes.",
+   "role": "Former headmaster, now held up as a measure of Lyra's competence.",
+   "quote": null,
+   "first_ch": 22,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "snape",
+   "name": "Severus Snape",
+   "aliases": [
+    "Snape"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Hogwarts staff",
+   "house": "Slytherin",
+   "age_statements": [],
+   "fate": "Recalled as killing Dumbledore by agreement, with noble motives.",
+   "role": "Example in Lyra's theory that good intent protects the caster.",
+   "quote": null,
+   "first_ch": 48,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "lily",
+   "name": "Lily Evans",
+   "aliases": [
+    "Lily Evans"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Potter family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Dead; her portrait hangs at Grimmauld Place.",
+   "role": "Harry's mother, cited as a muggle-born 'generational talent' in the pureblood doctrine.",
+   "quote": null,
+   "first_ch": 23,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "charity",
+   "name": "Charity Burbage",
+   "aliases": [
+    "Charity Burbage"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Hogwarts staff",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Murdered by Voldemort in Malfoy Manor (recalled).",
+   "role": "Muggle Studies teacher whose murder turned Narcissa against Voldemort.",
+   "quote": null,
+   "first_ch": 41,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "shacklebolt",
+   "name": "Kingsley Shacklebolt",
+   "aliases": [
+    "Minister Shacklebolt"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Ministry",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Defends Lyra's power to the press.",
+   "role": "Minister for Magic.",
+   "quote": {
+    "ch": 37,
+    "text": "That should be a given."
+   },
+   "first_ch": 37,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "griphook",
+   "name": "Griphook",
+   "aliases": [
+    "the Goblin"
+   ],
+   "sex": "M",
+   "species": "goblin",
+   "group": "Goblins",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Agrees to a peace treaty: Goblins get equal rights and wands, renounce claims on sold artefacts.",
+   "role": "Goblin who once helped and betrayed Harry, now negotiates peace with him.",
+   "quote": {
+    "ch": 52,
+    "text": "You are indeed a very strange Wizard, Mr. Malfoy-Potter"
+   },
+   "first_ch": 52,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lily-krum",
+   "name": "Lily Krum",
+   "aliases": [
+    "Lily"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Krum family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 38,
+     "text": "two enthusiastic toddlers",
+     "age": "toddler"
+    }
+   ],
+   "fate": "Learns to count with Lyra's lights; witnesses her grandparents capture two thugs; told Lyra can still be 'mommy'.",
+   "role": "Hermione and Viktor's magical daughter, raised jointly by both couples.",
+   "quote": {
+    "ch": 49,
+    "text": "I love you too, mommy"
+   },
+   "first_ch": 23,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "james-mp",
+   "name": "James Malfoy-Potter",
+   "aliases": [
+    "James"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 38,
+     "text": "two enthusiastic toddlers",
+     "age": "toddler"
+    }
+   ],
+   "fate": "Plays with wandless lights; frightened by the attempted break-in.",
+   "role": "Lyra and Harry's magical son.",
+   "quote": {
+    "ch": 49,
+    "text": "Did those men want to hurt us?"
+   },
+   "first_ch": 23,
+   "mentions_note": "minor"
+  }
+ ],
+ "relationships": [
+  {
+   "a": "lyra",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 22,
+     "type": "love",
+     "note": "Married lovers; create Exalto together in bed"
+    },
+    {
+     "ch": 27,
+     "type": "love",
+     "note": "Lyra announces her second pregnancy"
+    },
+    {
+     "ch": 43,
+     "type": "love",
+     "note": "She chose him at eleven; proposal after the war"
+    },
+    {
+     "ch": 50,
+     "type": "love",
+     "note": "Lyra gives birth to their daughter"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 22,
+     "type": "friend",
+     "note": "Lyra casts Exalto on her; 'I love you so much'"
+    },
+    {
+     "ch": 35,
+     "type": "friend",
+     "note": "Lyra stops time and saves her from Ron's curse"
+    },
+    {
+     "ch": 50,
+     "type": "friend",
+     "note": "Call each other sisters; Lyra: 'My life is yours'"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 23,
+     "type": "love",
+     "note": "Married couple living at Grimmauld Place"
+    },
+    {
+     "ch": 27,
+     "type": "love",
+     "note": "Hermione pregnant again"
+    },
+    {
+     "ch": 50,
+     "type": "love",
+     "note": "Hermione gives birth to their son"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 25,
+     "type": "friend",
+     "note": "Sunday Seeker duels; Harry saves both wandlessly"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 29,
+     "type": "friend",
+     "note": "Viktor vows to duel anyone insulting her"
+    },
+    {
+     "ch": 37,
+     "type": "friend",
+     "note": "Viktor calls her his 'sister of choice'"
+    },
+    {
+     "ch": 38,
+     "type": "mentor",
+     "note": "Lyra teaches him wandless magic"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 27,
+     "type": "friend",
+     "note": "'I love both of you so much'"
+    },
+    {
+     "ch": 35,
+     "type": "friend",
+     "note": "She ignores his warning; he sends Lyra"
+    },
+    {
+     "ch": 45,
+     "type": "friend",
+     "note": "Hermione glad he keeps confidences"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "ron",
+   "stages": [
+    {
+     "ch": 26,
+     "type": "dated",
+     "note": "Former fiancée who left him"
+    },
+    {
+     "ch": 35,
+     "type": "hostile",
+     "note": "Ron lures her into a trap, tries to kill her"
+    },
+    {
+     "ch": 39,
+     "type": "hostile",
+     "note": "She grieves the good Ron, rejects the evil"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "ron",
+   "stages": [
+    {
+     "ch": 26,
+     "type": "hostile",
+     "note": "Ron slanders Harry in the Daily Prophet"
+    },
+    {
+     "ch": 27,
+     "type": "hostile",
+     "note": "Harry hurt: Ron betrayed him several times"
+    },
+    {
+     "ch": 46,
+     "type": "hostile",
+     "note": "Harry now sees him as ungrateful and entitled"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "ron",
+   "stages": [
+    {
+     "ch": 26,
+     "type": "hostile",
+     "note": "Ron calls her a deceiving Death Eater"
+    },
+    {
+     "ch": 35,
+     "type": "hostile",
+     "note": "Lyra kills him mid-killing-curse"
+    }
+   ]
+  },
+  {
+   "a": "ginny",
+   "b": "ron",
+   "stages": [
+    {
+     "ch": 26,
+     "type": "hostile",
+     "note": "Ginny wants to hex her brother, can't stand him"
+    },
+    {
+     "ch": 39,
+     "type": "family",
+     "note": "Ginny mourns him, guilty for hating him"
+    }
+   ]
+  },
+  {
+   "a": "ginny",
+   "b": "dean",
+   "stages": [
+    {
+     "ch": 26,
+     "type": "love",
+     "note": "Serious couple; she hopes to marry him"
+    }
+   ]
+  },
+  {
+   "a": "ginny",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 26,
+     "type": "friend",
+     "note": "Vents to Harry about Ron"
+    }
+   ]
+  },
+  {
+   "a": "arthur",
+   "b": "molly",
+   "stages": [
+    {
+     "ch": 32,
+     "type": "love",
+     "note": "Married; cry together over Lyra's revelations"
+    }
+   ]
+  },
+  {
+   "a": "arthur",
+   "b": "ron",
+   "stages": [
+    {
+     "ch": 28,
+     "type": "hostile",
+     "note": "Draw wands and evict him from the Burrow"
+    },
+    {
+     "ch": 39,
+     "type": "family",
+     "note": "Buries and grieves his son"
+    }
+   ]
+  },
+  {
+   "a": "molly",
+   "b": "ron",
+   "stages": [
+    {
+     "ch": 28,
+     "type": "hostile",
+     "note": "Evicts him with Arthur"
+    },
+    {
+     "ch": 32,
+     "type": "family",
+     "note": "Realises she kept him infantile"
+    },
+    {
+     "ch": 39,
+     "type": "family",
+     "note": "Crushed and wordless at his burial"
+    }
+   ]
+  },
+  {
+   "a": "george",
+   "b": "ron",
+   "stages": [
+    {
+     "ch": 30,
+     "type": "hostile",
+     "note": "Threatens Ron with pox powder, refuses him"
+    }
+   ]
+  },
+  {
+   "a": "arthur",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 30,
+     "type": "friend",
+     "note": "Apologises to her for Ron"
+    },
+    {
+     "ch": 31,
+     "type": "friend",
+     "note": "Cordem Revelio shows him her heart; he weeps"
+    },
+    {
+     "ch": 44,
+     "type": "friend",
+     "note": "She offers to love them in Ron's stead"
+    }
+   ]
+  },
+  {
+   "a": "molly",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 36,
+     "type": "friend",
+     "note": "Lyra tells her Ron's fall isn't her fault"
+    },
+    {
+     "ch": 44,
+     "type": "friend",
+     "note": "Lyra thanks Molly for killing Bellatrix"
+    }
+   ]
+  },
+  {
+   "a": "molly",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 36,
+     "type": "friend",
+     "note": "Molly apologises in tears for Ron's attack"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "narcissa",
+   "stages": [
+    {
+     "ch": 41,
+     "type": "love",
+     "note": "Married; change of heart together"
+    },
+    {
+     "ch": 50,
+     "type": "love",
+     "note": "'My father loves my mother more than his life'"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 25,
+     "type": "family",
+     "note": "Generous dowry; she won't live under his authority"
+    },
+    {
+     "ch": 41,
+     "type": "family",
+     "note": "Ashamed by her speech, now backs her fully"
+    },
+    {
+     "ch": 44,
+     "type": "family",
+     "note": "Read her Latin classics from age two"
+    }
+   ]
+  },
+  {
+   "a": "narcissa",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 41,
+     "type": "family",
+     "note": "Proud of how Lyra transformed family tradition"
+    },
+    {
+     "ch": 45,
+     "type": "mentor",
+     "note": "Will teach the children family lore"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 41,
+     "type": "friend",
+     "note": "Lucius forever in Harry's debt for ending Voldemort"
+    }
+   ]
+  },
+  {
+   "a": "narcissa",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 41,
+     "type": "friend",
+     "note": "Apologises for once thinking him insolent"
+    }
+   ]
+  },
+  {
+   "a": "narcissa",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 41,
+     "type": "friend",
+     "note": "Malfoys accept 'Lady Hermione' as pureblood"
+    },
+    {
+     "ch": 50,
+     "type": "family",
+     "note": "They see Hermione as their daughter"
+    }
+   ]
+  },
+  {
+   "a": "kreacher",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 25,
+     "type": "mentor",
+     "note": "Refuses freedom, proud to serve Master Harry"
+    }
+   ]
+  },
+  {
+   "a": "kreacher",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 30,
+     "type": "mentor",
+     "note": "Loyal elf to his 'Young Mistress'"
+    }
+   ]
+  },
+  {
+   "a": "kreacher",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 25,
+     "type": "mentor",
+     "note": "Once called her mudblood, now proud to serve"
+    }
+   ]
+  },
+  {
+   "a": "kreacher",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 25,
+     "type": "mentor",
+     "note": "Honoured to serve 'Master Viktor'"
+    }
+   ]
+  },
+  {
+   "a": "kreacher",
+   "b": "narcissa",
+   "stages": [
+    {
+     "ch": 41,
+     "type": "mentor",
+     "note": "Says Mistress Cissa was always kind to him"
+    }
+   ]
+  },
+  {
+   "a": "andromeda",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 28,
+     "type": "family",
+     "note": "Aunt bringing news of Ron's eviction"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "lily-krum",
+   "stages": [
+    {
+     "ch": 23,
+     "type": "family",
+     "note": "Her magical daughter"
+    },
+    {
+     "ch": 49,
+     "type": "family",
+     "note": "Lily told Hermione is her only mommy"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "lily-krum",
+   "stages": [
+    {
+     "ch": 38,
+     "type": "mentor",
+     "note": "Teaches her numbers with floating lights"
+    },
+    {
+     "ch": 49,
+     "type": "mentor",
+     "note": "Lily may still call Lyra 'mommy'"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "james-mp",
+   "stages": [
+    {
+     "ch": 23,
+     "type": "family",
+     "note": "Her obviously magical son"
+    },
+    {
+     "ch": 49,
+     "type": "family",
+     "note": "Comforts him after the attempted break-in"
+    }
+   ]
+  },
+  {
+   "a": "viktor",
+   "b": "lily-krum",
+   "stages": [
+    {
+     "ch": 38,
+     "type": "family",
+     "note": "Plays with her while learning wandless magic"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "james-mp",
+   "stages": [
+    {
+     "ch": 49,
+     "type": "family",
+     "note": "Grandpa reads to children, defends them"
+    }
+   ]
+  },
+  {
+   "a": "narcissa",
+   "b": "bellatrix",
+   "stages": [
+    {
+     "ch": 49,
+     "type": "family",
+     "note": "Gentle sister who became a vicious monster"
+    }
+   ]
+  },
+  {
+   "a": "molly",
+   "b": "bellatrix",
+   "stages": [
+    {
+     "ch": 44,
+     "type": "hostile",
+     "note": "Molly killed her in the war"
+    }
+   ]
+  },
+  {
+   "a": "bellatrix",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 43,
+     "type": "hostile",
+     "note": "Tortured Hermione at Malfoy Manor"
+    }
+   ]
+  },
+  {
+   "a": "bellatrix",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 44,
+     "type": "hostile",
+     "note": "Lyra considered killing 'aunt Bella' her own job"
+    }
+   ]
+  },
+  {
+   "a": "voldemort",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 29,
+     "type": "hostile",
+     "note": "Harry killed him in a duel"
+    }
+   ]
+  },
+  {
+   "a": "voldemort",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 29,
+     "type": "hostile",
+     "note": "Took Death Mark to save parents; three years' terror"
+    },
+    {
+     "ch": 51,
+     "type": "hostile",
+     "note": "Students feared she was the next Tom Riddle"
+    }
+   ]
+  },
+  {
+   "a": "voldemort",
+   "b": "lucius",
+   "stages": [
+    {
+     "ch": 41,
+     "type": "hostile",
+     "note": "Malfoys turned against him after Manor horrors"
+    }
+   ]
+  },
+  {
+   "a": "voldemort",
+   "b": "charity",
+   "stages": [
+    {
+     "ch": 41,
+     "type": "hostile",
+     "note": "Murdered her in the Malfoy drawing room"
+    }
+   ]
+  },
+  {
+   "a": "snape",
+   "b": "dumbledore",
+   "stages": [
+    {
+     "ch": 48,
+     "type": "friend",
+     "note": "Killed him by agreement, out of mercy"
+    }
+   ]
+  },
+  {
+   "a": "dumbledore",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 30,
+     "type": "mentor",
+     "note": "His presence names her Mistress of Fear"
+    }
+   ]
+  },
+  {
+   "a": "griphook",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 52,
+     "type": "hostile",
+     "note": "Recalls betraying Harry at Gringotts"
+    },
+    {
+     "ch": 52,
+     "type": "friend",
+     "note": "Agree a treaty of peace and equal rights"
+    }
+   ]
+  },
+  {
+   "a": "bill",
+   "b": "fleur",
+   "stages": [
+    {
+     "ch": 32,
+     "type": "love",
+     "note": "Molly didn't want Bill to marry Fleur"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "fleur",
+   "stages": [
+    {
+     "ch": 32,
+     "type": "friend",
+     "note": "Lyra loves her, thinks her bright and kind"
+    }
+   ]
+  },
+  {
+   "a": "molly",
+   "b": "fleur",
+   "stages": [
+    {
+     "ch": 32,
+     "type": "hostile",
+     "note": "Molly offended Fleur"
+    }
+   ]
+  },
+  {
+   "a": "shacklebolt",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 37,
+     "type": "mentor",
+     "note": "Minister publicly backs her as Auror head"
+    }
+   ]
+  }
+ ],
+ "family": [
+  {
+   "kind": "spouse",
+   "a": "lyra",
+   "b": "harry",
+   "note": "married; Harry took the Malfoy name",
+   "ch": 22
+  },
+  {
+   "kind": "spouse",
+   "a": "hermione",
+   "b": "viktor",
+   "note": "married",
+   "ch": 23
+  },
+  {
+   "kind": "spouse",
+   "a": "arthur",
+   "b": "molly",
+   "note": "married",
+   "ch": 32
+  },
+  {
+   "kind": "spouse",
+   "a": "lucius",
+   "b": "narcissa",
+   "note": "married",
+   "ch": 41
+  },
+  {
+   "kind": "parent",
+   "a": "lucius",
+   "b": "lyra",
+   "note": "a is parent of b (only daughter)",
+   "ch": 24
+  },
+  {
+   "kind": "parent",
+   "a": "narcissa",
+   "b": "lyra",
+   "note": "a is parent of b",
+   "ch": 41
+  },
+  {
+   "kind": "parent",
+   "a": "lyra",
+   "b": "james-mp",
+   "note": "a is parent of b",
+   "ch": 23
+  },
+  {
+   "kind": "parent",
+   "a": "harry",
+   "b": "james-mp",
+   "note": "a is parent of b",
+   "ch": 23
+  },
+  {
+   "kind": "parent",
+   "a": "hermione",
+   "b": "lily-krum",
+   "note": "a is parent of b",
+   "ch": 23
+  },
+  {
+   "kind": "parent",
+   "a": "viktor",
+   "b": "lily-krum",
+   "note": "a is parent of b",
+   "ch": 36
+  },
+  {
+   "kind": "parent",
+   "a": "lily",
+   "b": "harry",
+   "note": "a is parent of b",
+   "ch": 40
+  },
+  {
+   "kind": "parent",
+   "a": "arthur",
+   "b": "ron",
+   "note": "a is parent of b",
+   "ch": 28
+  },
+  {
+   "kind": "parent",
+   "a": "molly",
+   "b": "ron",
+   "note": "a is parent of b",
+   "ch": 28
+  },
+  {
+   "kind": "parent",
+   "a": "arthur",
+   "b": "ginny",
+   "note": "a is parent of b",
+   "ch": 30
+  },
+  {
+   "kind": "parent",
+   "a": "molly",
+   "b": "ginny",
+   "note": "a is parent of b",
+   "ch": 30
+  },
+  {
+   "kind": "parent",
+   "a": "arthur",
+   "b": "bill",
+   "note": "a is parent of b",
+   "ch": 32
+  },
+  {
+   "kind": "parent",
+   "a": "arthur",
+   "b": "george",
+   "note": "a is parent of b",
+   "ch": 32
+  },
+  {
+   "kind": "sibling",
+   "a": "ron",
+   "b": "ginny",
+   "note": "brother and sister",
+   "ch": 26
+  },
+  {
+   "kind": "sibling",
+   "a": "ron",
+   "b": "george",
+   "note": "brothers",
+   "ch": 30
+  },
+  {
+   "kind": "sibling",
+   "a": "narcissa",
+   "b": "bellatrix",
+   "note": "sisters",
+   "ch": 49
+  },
+  {
+   "kind": "ancestor",
+   "a": "lucius",
+   "b": "james-mp",
+   "note": "a is grandparent of b",
+   "ch": 49
+  },
+  {
+   "kind": "ancestor",
+   "a": "narcissa",
+   "b": "james-mp",
+   "note": "a is grandparent of b",
+   "ch": 49
+  }
+ ],
+ "story_time": [
+  {
+   "ch": 22,
+   "when": "after the war (married Aurors)"
+  },
+  {
+   "ch": 23,
+   "when": "after the war (with school memories)"
+  },
+  {
+   "ch": 24,
+   "when": "after the war"
+  },
+  {
+   "ch": 25,
+   "when": "after the war"
+  },
+  {
+   "ch": 26,
+   "when": "after the war"
+  },
+  {
+   "ch": 27,
+   "when": "after the war"
+  },
+  {
+   "ch": 28,
+   "when": "after the war"
+  },
+  {
+   "ch": 29,
+   "when": "after the war"
+  },
+  {
+   "ch": 30,
+   "when": "after the war"
+  },
+  {
+   "ch": 31,
+   "when": "after the war"
+  },
+  {
+   "ch": 32,
+   "when": "after the war"
+  },
+  {
+   "ch": 33,
+   "when": "after the war"
+  },
+  {
+   "ch": 34,
+   "when": "after the war"
+  },
+  {
+   "ch": 35,
+   "when": "after the war"
+  },
+  {
+   "ch": 36,
+   "when": "after the war"
+  },
+  {
+   "ch": 37,
+   "when": "after the war"
+  },
+  {
+   "ch": 38,
+   "when": "after the war"
+  },
+  {
+   "ch": 39,
+   "when": "after the war"
+  },
+  {
+   "ch": 40,
+   "when": "after the war"
+  },
+  {
+   "ch": 41,
+   "when": "after the war"
+  },
+  {
+   "ch": 42,
+   "when": "after the war (memories of the dark years)"
+  },
+  {
+   "ch": 43,
+   "when": "after the war (memories of the dark years)"
+  },
+  {
+   "ch": 44,
+   "when": "after the war"
+  },
+  {
+   "ch": 45,
+   "when": "after the war"
+  },
+  {
+   "ch": 46,
+   "when": "after the war (memories of 1st year)"
+  },
+  {
+   "ch": 47,
+   "when": "after the war"
+  },
+  {
+   "ch": 48,
+   "when": "after the war"
+  },
+  {
+   "ch": 49,
+   "when": "after the war (8 months pregnant)"
+  },
+  {
+   "ch": 50,
+   "when": "after the war (just after births)"
+  },
+  {
+   "ch": 51,
+   "when": "after the war"
+  },
+  {
+   "ch": 52,
+   "when": "after the war"
+  }
+ ]
+}

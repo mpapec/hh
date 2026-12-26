@@ -1,0 +1,1342 @@
+{
+ "characters": [
+  {
+   "id": "hecate",
+   "name": "Hecate",
+   "aliases": [
+    "Hex",
+    "Lady Hecate",
+    "Sister Agathe",
+    "haqqate",
+    "goddess"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy-Potter household (adopted family)",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 153,
+     "text": "Since I was forty, I was always aware that I have the fate of the world in my hands.",
+     "age": "40 when she became fully magical"
+    },
+    {
+     "ch": 155,
+     "text": "she used to look 40, and now she adjusted it to 25 to fit Calypso",
+     "age": "looks 25"
+    },
+    {
+     "ch": 166,
+     "text": "she was almost 4500 years old at the time already",
+     "age": "~4500 in Joseph's time"
+    },
+    {
+     "ch": 167,
+     "text": "raped at the age of twelve until she got pregnant",
+     "age": "12 when enslaved and raped"
+    },
+    {
+     "ch": 170,
+     "text": "she was only forty at the time",
+     "age": "40"
+    },
+    {
+     "ch": 171,
+     "text": "And I am indeed four thousand years old",
+     "age": "4000"
+    }
+   ],
+   "fate": "Married to Calypso; told by Vishnu she and Calypso will share one destined husband (Philemon) and become a God-triple; backstory shows her enslaved youth, self-made immortality, meeting Buddha, leaving her body and returning.",
+   "role": "The ancient self-made immortal witch-goddess adopted into the family, friend and 'sister' of Lord Vishnu; adoptive mother of St. Joseph and Calypso's teacher and wife.",
+   "quote": {
+    "ch": 153,
+    "text": "I once lost my shit for five seconds and created an immortal goddess"
+   },
+   "first_ch": 150,
+   "mentions_note": "major"
+  },
+  {
+   "id": "calypso",
+   "name": "Calypso",
+   "aliases": [
+    "Cal"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy-Potter household (adopted family)",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 155,
+     "text": "they have 3200 years of history together",
+     "age": "3200+ years"
+    },
+    {
+     "ch": 171,
+     "text": "Two hundred years, my goddess",
+     "age": "young woman, 200 years after the curse"
+    }
+   ],
+   "fate": "Married to Hecate; God apologises to her for engineering her suffering; promised a shared destined husband; flashbacks show her cursed, suicidal on Ogygia, then taught and loved by Hecate.",
+   "role": "Immortal telepath goddess, ancestress of magical Europe, who once stole Hecate's man Philemon and was cursed by her; now Hecate's wife.",
+   "quote": {
+    "ch": 156,
+    "text": "It would consist of becoming good enough for her to forgive me and love me"
+   },
+   "first_ch": 150,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lyra",
+   "name": "Lyra Malfoy",
+   "aliases": [
+    "Lyra",
+    "goddess"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 157,
+     "text": "your daughter overtook him at seventeen",
+     "age": "17 (past)"
+    },
+    {
+     "ch": 157,
+     "text": "at twenty five, she became an immortal goddess without even trying",
+     "age": "25 (past)"
+    }
+   ],
+   "fate": "Gives birth magically to baby Draco alongside Hermione; speculates the family may be bait to distract Satan.",
+   "role": "Harry's wife, now an immortal goddess; mother in a large household that has adopted Calypso and Hecate.",
+   "quote": {
+    "ch": 160,
+    "text": "Time flies, and yet we aren’t getting any older"
+   },
+   "first_ch": 152,
+   "mentions_note": "major"
+  },
+  {
+   "id": "harry",
+   "name": "Harry Potter",
+   "aliases": [
+    "Harry"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Malfoy-Potter household",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Discusses femininity, darkness and evil with Hecate and God's regard for her with Viktor.",
+   "role": "Lyra's husband, now an immortal; Hecate calls herself submitted to him and he calls her his 'ancient sister'.",
+   "quote": {
+    "ch": 152,
+    "text": "Honestly, you always looked like the Dark Lord, while Voldemort looked like a weirdo and a creep"
+   },
+   "first_ch": 152,
+   "mentions_note": "major"
+  },
+  {
+   "id": "hermione",
+   "name": "Hermione Granger",
+   "aliases": [
+    "Hermione"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy-Potter household",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Gives birth magically to Irina; revealed as an Ollivander descendant and famous wandmaker.",
+   "role": "Viktor's wife and Lyra's devoted friend ('you're still my goddess'), now immortal.",
+   "quote": {
+    "ch": 158,
+    "text": "You’re still my goddess, you know"
+   },
+   "first_ch": 151,
+   "mentions_note": "major"
+  },
+  {
+   "id": "viktor",
+   "name": "Viktor Krum",
+   "aliases": [
+    "Viktor",
+    "bro"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Malfoy-Potter household",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Witnesses Lord Vishnu's visit to Hecate and is awed by how God treats her.",
+   "role": "Hermione's husband, bound by an unbreakable marital vow; questions Hecate frankly and adores her as 'sis'.",
+   "quote": {
+    "ch": 163,
+    "text": "We don’t live in the world we thought we live in, bro"
+   },
+   "first_ch": 152,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lucius",
+   "name": "Lucius Malfoy",
+   "aliases": [
+    "Lucius"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 157,
+     "text": "You and Narcissa are in your early fifties.",
+     "age": "early 50s"
+    }
+   ],
+   "fate": "Teaches grandchildren poker, takes the goddesses shopping, asks Hecate for guidance; told he is not doomed and will learn wandless magic.",
+   "role": "Lyra's father, repentant former Death Eater growing in magic through meditation and love.",
+   "quote": {
+    "ch": 157,
+    "text": "Is it too late for me?"
+   },
+   "first_ch": 152,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "narcissa",
+   "name": "Narcissa Malfoy",
+   "aliases": [
+    "Narcissa",
+    "Cissa"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 157,
+     "text": "You and Narcissa are in your early fifties.",
+     "age": "early 50s"
+    }
+   ],
+   "fate": "Shops for clothes with Calypso and Hecate, happier than ever.",
+   "role": "Lyra's mother and Lucius's wife, the family's arbiter of style.",
+   "quote": {
+    "ch": 152,
+    "text": "That’s because my husband has class, while Voldemort was an upstart"
+   },
+   "first_ch": 152,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "andromeda",
+   "name": "Andromeda",
+   "aliases": [
+    "Andromeda"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Black family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Recounts seeing the goddesses shopping in Diagon Alley.",
+   "role": "Narcissa's sister ('Cissa'), visiting Lyra and Hermione.",
+   "quote": {
+    "ch": 155,
+    "text": "And I saw her shopping for clothes and thought she looks very pretty in fur"
+   },
+   "first_ch": 155,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "jamesjr",
+   "name": "James (Lyra and Harry's son)",
+   "aliases": [
+    "James"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy-Potter household",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 160,
+     "text": "four more years and James and Lily are going to school",
+     "age": "~7"
+    },
+    {
+     "ch": 165,
+     "text": "They are eight years old",
+     "age": "8"
+    }
+   ],
+   "fate": "Plays poker with Lily and Hecate, confesses fear of failing at magic; casts a corporeal Patronus at eight.",
+   "role": "One of the older children of the household, Lucius's grandchild, gifted at magic and helps teach younger kids.",
+   "quote": {
+    "ch": 152,
+    "text": "Isn’t this, like, for girls?"
+   },
+   "first_ch": 152,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lilyjr",
+   "name": "Lily (Lyra and Harry's daughter)",
+   "aliases": [
+    "Lily"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy-Potter household",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 160,
+     "text": "four more years and James and Lily are going to school",
+     "age": "~7"
+    },
+    {
+     "ch": 165,
+     "text": "They are eight years old",
+     "age": "8"
+    }
+   ],
+   "fate": "Plays poker with James and Hecate; admits fear she will have to marry James.",
+   "role": "One of the older children of the household, outspoken and magically precocious.",
+   "quote": {
+    "ch": 152,
+    "text": "I want to have a coat like that"
+   },
+   "first_ch": 152,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "igor",
+   "name": "Igor",
+   "aliases": [
+    "Igor"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy-Potter household",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Eats the poker chips; is taught quill writing by James and Lily.",
+   "role": "Younger child of the household.",
+   "quote": {
+    "ch": 152,
+    "text": "Igor and Lucia are eating their chips"
+   },
+   "first_ch": 152,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "lucia",
+   "name": "Lucia",
+   "aliases": [
+    "Lucia"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy-Potter household",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Eats the poker chips; is taught quill writing by James and Lily.",
+   "role": "Younger child of the household.",
+   "quote": {
+    "ch": 152,
+    "text": "Igor and Lucia are eating their chips"
+   },
+   "first_ch": 152,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "irina",
+   "name": "Irina",
+   "aliases": [
+    "Irina"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy-Potter household",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 160,
+     "text": "nursing newborn Irina",
+     "age": "newborn"
+    }
+   ],
+   "fate": "Born by painless magical delivery.",
+   "role": "Hermione's newborn daughter.",
+   "quote": {
+    "ch": 160,
+    "text": "nursing newborn Irina"
+   },
+   "first_ch": 160,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "draco",
+   "name": "Draco",
+   "aliases": [
+    "little Draco"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy-Potter household",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 160,
+     "text": "Lyra smiled, kissing little Draco",
+     "age": "newborn"
+    }
+   ],
+   "fate": "Born by painless magical delivery.",
+   "role": "Lyra's newborn son.",
+   "quote": {
+    "ch": 160,
+    "text": "kissing little Draco"
+   },
+   "first_ch": 160,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "kingsley",
+   "name": "Kingsley",
+   "aliases": [
+    "the Minister"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Ministry",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Hears Arthur's report on muggle smartphones and life with the family.",
+   "role": "Minister for Magic.",
+   "quote": {
+    "ch": 165,
+    "text": "By the time they get to Hogwarts, they’ll be teaching there"
+   },
+   "first_ch": 165,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "arthur",
+   "name": "Arthur Weasley",
+   "aliases": [
+    "Arthur"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Ministry",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Reports that muggle devices threaten enchantments; describes living with the family.",
+   "role": "Head of Magical Law Enforcement who practically lives with the household; descended from one of Calypso's daughters.",
+   "quote": {
+    "ch": 165,
+    "text": "It’s both amazing and depressing"
+   },
+   "first_ch": 165,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "philemon",
+   "name": "Philemon",
+   "aliases": [
+    "Phil",
+    "Pater Immediatus"
+   ],
+   "sex": "M",
+   "species": "other (angelic soul)",
+   "group": "Heaven",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 161,
+     "text": "I fell in love with a woman my age; I was 35 or something.",
+     "age": "~35 in Greek life"
+    }
+   ],
+   "fate": "In heaven, learns from Vishnu that he is the destined husband of both Hecate and Calypso, and accepts.",
+   "role": "An Angel who, in ancient Greece, lived with Hecate then fathered a child with Calypso; later a Cistercian abbot who still dreamt of both.",
+   "quote": {
+    "ch": 166,
+    "text": "I’m not ever letting them go again, if they will have me"
+   },
+   "first_ch": 161,
+   "mentions_note": "major"
+  },
+  {
+   "id": "padmasambhava",
+   "name": "Padmasambhava",
+   "aliases": [
+    "Paddy"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Heaven",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Shares coffee with Phil and hears his story.",
+   "role": "A God in a three-person union, Phil's confidant on loving two women.",
+   "quote": {
+    "ch": 161,
+    "text": "You were so lucky to have been born in a normal era"
+   },
+   "first_ch": 161,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "vishnu",
+   "name": "Lord Vishnu",
+   "aliases": [
+    "the Lord",
+    "God",
+    "Sri Bhagavan",
+    "the Father of Christ"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Heaven",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Visits Hecate and Viktor, promises one shared husband; apologises to Calypso; arranges Phil's destiny; meets Hecate in the afterlife.",
+   "role": "Person of God, Hecate's lifelong guide who calls her 'sister' and engineered Calypso's curse for a purpose.",
+   "quote": {
+    "ch": 173,
+    "text": "And I never leave my own behind"
+   },
+   "first_ch": 159,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lakshmi",
+   "name": "Lady Lakshmi",
+   "aliases": [
+    "Lakshmi",
+    "mother"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Heaven",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Tells Phil and others about Hecate and Joseph.",
+   "role": "Vishnu's wife and Christ's mother, a great admirer of Hecate.",
+   "quote": {
+    "ch": 166,
+    "text": "She was instantly everybody’s favourite person"
+   },
+   "first_ch": 166,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "magdalene",
+   "name": "Magdalene",
+   "aliases": [
+    "Magdalene"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Heaven",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Jokes with Phil that his betrayal stayed in the family.",
+   "role": "Christ's wife, who met Hecate at her wedding.",
+   "quote": {
+    "ch": 166,
+    "text": "With her wife, no less"
+   },
+   "first_ch": 164,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "christ",
+   "name": "Christ",
+   "aliases": [
+    "Jesus",
+    "grandson"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Heaven",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Speaks with Phil in heaven; Hecate wishes him happy birthday as her 'grandson'.",
+   "role": "Son of Vishnu, raised by Joseph on Hecate's teachings.",
+   "quote": {
+    "ch": 166,
+    "text": "You are all bound together by fate"
+   },
+   "first_ch": 151,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "joseph",
+   "name": "St. Joseph",
+   "aliases": [
+    "Joseph"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Holy family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 165,
+     "text": "Hecate found St. Joseph as a child beggar",
+     "age": "child"
+    }
+   ],
+   "fate": "Rescued from his abusive father by Hecate, adopted, taught and married off to Mary.",
+   "role": "Christ's earthly father and Hecate's adopted son.",
+   "quote": {
+    "ch": 166,
+    "text": "Joseph always spoke of her with highest regard"
+   },
+   "first_ch": 165,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "buddha",
+   "name": "Buddha",
+   "aliases": [
+    "Shakyamuni",
+    "Lord Buddha"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Teaches in Rajagriha; lets Hecate see his soul, showing her what she lacks.",
+   "role": "The awakened teacher whose crystallised soul drives Hecate to seek transcendence.",
+   "quote": {
+    "ch": 172,
+    "text": "Do not sell yourself short, goddess"
+   },
+   "first_ch": 151,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "azrael",
+   "name": "Azrael",
+   "aliases": [
+    "Judge of the Dead"
+   ],
+   "sex": "M",
+   "species": "other (angel)",
+   "group": "Heaven",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Receives Hecate after she sheds her body and calls others to see her.",
+   "role": "Judge of the Dead.",
+   "quote": {
+    "ch": 173,
+    "text": "My name is Azrael, by the way; I’m the Judge of the Dead."
+   },
+   "first_ch": 173,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "shiva",
+   "name": "Lord Shiva",
+   "aliases": [
+    "Shiva"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Heaven",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Inspects Hecate in the afterlife and summons Vishnu.",
+   "role": "Primordial Person of God, Vishnu's 'brother'.",
+   "quote": {
+    "ch": 173,
+    "text": "Four thousand years old immortal human. Self made, nonetheless."
+   },
+   "first_ch": 166,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "sextus",
+   "name": "Sextus",
+   "aliases": [
+    "Sexte"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Roman legionnaires",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Healed of a venereal disease by Hecate.",
+   "role": "Roman legionnaire at Nicopolis in Hecate's dream.",
+   "quote": {
+    "ch": 150,
+    "text": "You healed me! Just like that!"
+   },
+   "first_ch": 150,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "voldemort",
+   "name": "Voldemort",
+   "aliases": [
+    "Tom Riddle",
+    "the Dark Lord"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Death Eaters",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Discussed only: his evil curtailed his inherited power; Lyra surpassed him at seventeen.",
+   "role": "Past villain, analysed as waging war on God; carried Hecate's blood.",
+   "quote": {
+    "ch": 154,
+    "text": "That Voldemort of yours wanted to punish God for being born in an orphanage"
+   },
+   "first_ch": 152,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "malkin",
+   "name": "Madam Malkin",
+   "aliases": [
+    "Madam Malkin"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "other",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Teaches the goddesses to walk in boots.",
+   "role": "Diagon Alley clothier who adores Calypso and Hecate.",
+   "quote": {
+    "ch": 155,
+    "text": "Madam Malkin adores them, too."
+   },
+   "first_ch": 155,
+   "mentions_note": "cameo"
+  }
+ ],
+ "relationships": [
+  {
+   "a": "hecate",
+   "b": "calypso",
+   "stages": [
+    {
+     "ch": 156,
+     "type": "love",
+     "note": "Married; Calypso sought forgiveness, not vengeance, for old betrayal"
+    },
+    {
+     "ch": 171,
+     "type": "hostile",
+     "note": "Cursed Calypso begs Hecate to kill her, then is hugged"
+    },
+    {
+     "ch": 171,
+     "type": "mentor",
+     "note": "Hecate cleans, comforts and teaches her 'daughter' magic"
+    },
+    {
+     "ch": 174,
+     "type": "love",
+     "note": "Hecate swears never to leave; Lord promises their marriage"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "philemon",
+   "stages": [
+    {
+     "ch": 161,
+     "type": "love",
+     "note": "Lived together, happily married, in ancient Greece"
+    },
+    {
+     "ch": 161,
+     "type": "hostile",
+     "note": "His affair with Calypso makes Hecate furious"
+    },
+    {
+     "ch": 162,
+     "type": "love",
+     "note": "As Sister Agathe she still loves him, reads his dreams"
+    },
+    {
+     "ch": 166,
+     "type": "love",
+     "note": "He vows never to let them go again"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "philemon",
+   "stages": [
+    {
+     "ch": 161,
+     "type": "dated",
+     "note": "She seduced him; pregnant with his child, he fled"
+    },
+    {
+     "ch": 166,
+     "type": "love",
+     "note": "Destined to become her husband alongside Hecate"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "vishnu",
+   "stages": [
+    {
+     "ch": 159,
+     "type": "mentor",
+     "note": "Her lifelong guide visits, promises shared husband"
+    },
+    {
+     "ch": 163,
+     "type": "family",
+     "note": "God addresses her as 'sister', almost worshipfully"
+    },
+    {
+     "ch": 173,
+     "type": "mentor",
+     "note": "Claims her as his; asks her to be his presence"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "vishnu",
+   "stages": [
+    {
+     "ch": 164,
+     "type": "family",
+     "note": "He apologises for her suffering, calls her sister"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 153,
+     "type": "family",
+     "note": "Harry's 'ancient sister'; she submitted herself to him"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 156,
+     "type": "family",
+     "note": "Viktor calls her 'sis' and questions her candidly"
+    },
+    {
+     "ch": 163,
+     "type": "friend",
+     "note": "Viktor adores her after witnessing God's regard"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 151,
+     "type": "friend",
+     "note": "Hermione: 'I love you so much, my goddess'"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "lucius",
+   "stages": [
+    {
+     "ch": 157,
+     "type": "mentor",
+     "note": "Hecate reassures Lucius he can still grow, will teach"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "jamesjr",
+   "stages": [
+    {
+     "ch": 158,
+     "type": "mentor",
+     "note": "Truth poker; promises to love him regardless of magic"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "lilyjr",
+   "stages": [
+    {
+     "ch": 158,
+     "type": "mentor",
+     "note": "Truth poker; children hug Hecate afterwards"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 155,
+     "type": "family",
+     "note": "Lyra adopted the goddesses into the family"
+    },
+    {
+     "ch": 169,
+     "type": "family",
+     "note": "Hecate naps with head in Lyra's lap"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 157,
+     "type": "family",
+     "note": "Look like twins; Calypso guided her silently"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 157,
+     "type": "love",
+     "note": "Lyra's love for Harry protected her life and future"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 159,
+     "type": "love",
+     "note": "Unbreakable marital vow; sex means only her"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 158,
+     "type": "friend",
+     "note": "Eternal girl crush; paints Lyra's toenails"
+    },
+    {
+     "ch": 160,
+     "type": "friend",
+     "note": "Give birth together, theorise about Satan"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "narcissa",
+   "stages": [
+    {
+     "ch": 152,
+     "type": "love",
+     "note": "Narcissa praises her husband's class"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 157,
+     "type": "family",
+     "note": "Proud father; she saved her parents at great cost"
+    }
+   ]
+  },
+  {
+   "a": "narcissa",
+   "b": "andromeda",
+   "stages": [
+    {
+     "ch": 155,
+     "type": "family",
+     "note": "Andromeda never saw Cissa smile so since childhood"
+    }
+   ]
+  },
+  {
+   "a": "jamesjr",
+   "b": "lilyjr",
+   "stages": [
+    {
+     "ch": 152,
+     "type": "friend",
+     "note": "Poker rivals playing for biscuits"
+    },
+    {
+     "ch": 158,
+     "type": "friend",
+     "note": "Lily insists James is better at magic"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "joseph",
+   "stages": [
+    {
+     "ch": 166,
+     "type": "mentor",
+     "note": "Found him freezing, adopted and taught him"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "buddha",
+   "stages": [
+    {
+     "ch": 172,
+     "type": "mentor",
+     "note": "She seeks his teaching; he shows his soul"
+    }
+   ]
+  },
+  {
+   "a": "philemon",
+   "b": "padmasambhava",
+   "stages": [
+    {
+     "ch": 161,
+     "type": "friend",
+     "note": "Share coffee; Phil confides his stuck love"
+    }
+   ]
+  },
+  {
+   "a": "philemon",
+   "b": "vishnu",
+   "stages": [
+    {
+     "ch": 161,
+     "type": "mentor",
+     "note": "Vishnu reveals his destiny with both women"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "sextus",
+   "stages": [
+    {
+     "ch": 150,
+     "type": "mentor",
+     "note": "Hecate heals his disease at the campfire"
+    }
+   ]
+  },
+  {
+   "a": "voldemort",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 157,
+     "type": "hostile",
+     "note": "She surpassed him at seventeen"
+    }
+   ]
+  },
+  {
+   "a": "kingsley",
+   "b": "arthur",
+   "stages": [
+    {
+     "ch": 165,
+     "type": "friend",
+     "note": "Arthur reports muggle tech threat over tea"
+    }
+   ]
+  },
+  {
+   "a": "lakshmi",
+   "b": "hecate",
+   "stages": [
+    {
+     "ch": 166,
+     "type": "friend",
+     "note": "Lakshmi deeply admires her, awaits her in heaven"
+    }
+   ]
+  }
+ ],
+ "family": [
+  {
+   "kind": "spouse",
+   "a": "hecate",
+   "b": "calypso",
+   "note": "Hecate and Calypso are married",
+   "ch": 151
+  },
+  {
+   "kind": "spouse",
+   "a": "hermione",
+   "b": "viktor",
+   "note": "Hermione and Viktor married by unbreakable vow",
+   "ch": 159
+  },
+  {
+   "kind": "spouse",
+   "a": "lucius",
+   "b": "narcissa",
+   "note": "Narcissa is Lucius's wife",
+   "ch": 152
+  },
+  {
+   "kind": "spouse",
+   "a": "lyra",
+   "b": "harry",
+   "note": "Lyra and Harry are married",
+   "ch": 157
+  },
+  {
+   "kind": "parent",
+   "a": "lucius",
+   "b": "lyra",
+   "note": "Lucius is Lyra's father",
+   "ch": 157
+  },
+  {
+   "kind": "parent",
+   "a": "narcissa",
+   "b": "lyra",
+   "note": "Narcissa is Lyra's mother",
+   "ch": 157
+  },
+  {
+   "kind": "sibling",
+   "a": "narcissa",
+   "b": "andromeda",
+   "note": "Andromeda and Cissa were children together (sisters)",
+   "ch": 155
+  },
+  {
+   "kind": "parent",
+   "a": "hermione",
+   "b": "irina",
+   "note": "Hermione is Irina's mother",
+   "ch": 160
+  },
+  {
+   "kind": "parent",
+   "a": "lyra",
+   "b": "draco",
+   "note": "Lyra is baby Draco's mother",
+   "ch": 160
+  },
+  {
+   "kind": "ancestor",
+   "a": "hecate",
+   "b": "lyra",
+   "note": "Hecate's magical blood is in Lyra and the family",
+   "ch": 157
+  },
+  {
+   "kind": "ancestor",
+   "a": "calypso",
+   "b": "arthur",
+   "note": "Calypso's ancient daughter was Arthur's ancestor",
+   "ch": 165
+  },
+  {
+   "kind": "spouse",
+   "a": "hecate",
+   "b": "philemon",
+   "note": "Lived as husband and wife in ancient Greece",
+   "ch": 162
+  },
+  {
+   "kind": "parent",
+   "a": "hecate",
+   "b": "joseph",
+   "note": "Hecate adopted Joseph as her child",
+   "ch": 166
+  },
+  {
+   "kind": "parent",
+   "a": "joseph",
+   "b": "christ",
+   "note": "Joseph is Christ's earthly father",
+   "ch": 166
+  },
+  {
+   "kind": "parent",
+   "a": "vishnu",
+   "b": "christ",
+   "note": "Vishnu is the Father of Christ",
+   "ch": 159
+  },
+  {
+   "kind": "parent",
+   "a": "lakshmi",
+   "b": "christ",
+   "note": "Christ calls Lakshmi mother",
+   "ch": 166
+  },
+  {
+   "kind": "spouse",
+   "a": "vishnu",
+   "b": "lakshmi",
+   "note": "Lakshmi is Vishnu's wife",
+   "ch": 166
+  },
+  {
+   "kind": "spouse",
+   "a": "christ",
+   "b": "magdalene",
+   "note": "Magdalene is Christ's wife",
+   "ch": 166
+  },
+  {
+   "kind": "ancestor",
+   "a": "hecate",
+   "b": "christ",
+   "note": "Hecate calls Christ her grandson",
+   "ch": 174
+  }
+ ],
+ "story_time": [
+  {
+   "ch": 150,
+   "when": "years later (present), dreaming of Roman era"
+  },
+  {
+   "ch": 151,
+   "when": "years later"
+  },
+  {
+   "ch": 152,
+   "when": "years later"
+  },
+  {
+   "ch": 153,
+   "when": "years later"
+  },
+  {
+   "ch": 154,
+   "when": "years later"
+  },
+  {
+   "ch": 155,
+   "when": "years later"
+  },
+  {
+   "ch": 156,
+   "when": "years later"
+  },
+  {
+   "ch": 157,
+   "when": "years later"
+  },
+  {
+   "ch": 158,
+   "when": "years later"
+  },
+  {
+   "ch": 159,
+   "when": "years later"
+  },
+  {
+   "ch": 160,
+   "when": "years later"
+  },
+  {
+   "ch": 161,
+   "when": "heaven, contemporary with years later"
+  },
+  {
+   "ch": 162,
+   "when": "years later (recalls 12th-13th century)"
+  },
+  {
+   "ch": 163,
+   "when": "years later"
+  },
+  {
+   "ch": 164,
+   "when": "years later"
+  },
+  {
+   "ch": 165,
+   "when": "years later (James and Lily are eight)"
+  },
+  {
+   "ch": 166,
+   "when": "heaven, contemporary with years later"
+  },
+  {
+   "ch": 167,
+   "when": "essay"
+  },
+  {
+   "ch": 168,
+   "when": "ancient past (Hecate's youth), dreamt in present"
+  },
+  {
+   "ch": 169,
+   "when": "ancient past (Hecate's youth), dreamt in present"
+  },
+  {
+   "ch": 170,
+   "when": "ancient past"
+  },
+  {
+   "ch": 171,
+   "when": "ancient past (Calypso's exile, Buddha's era)"
+  },
+  {
+   "ch": 172,
+   "when": "ancient past (Buddha's era)"
+  },
+  {
+   "ch": 173,
+   "when": "ancient past"
+  },
+  {
+   "ch": 174,
+   "when": "ancient past (era of Christ)"
+  }
+ ]
+}

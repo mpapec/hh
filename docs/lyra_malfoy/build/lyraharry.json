@@ -1,0 +1,128 @@
+[
+ {
+  "when": "1st year",
+  "title": "He turns her down",
+  "type": "hostile",
+  "ch": 59,
+  "quote": "you told me very clearly that you think I’m a terrible person unworthy of your company",
+  "who": "Lyra",
+  "note": "She offers him her company at their first meeting; he coldly calls her a terrible person."
+ },
+ {
+  "when": "1st year",
+  "title": "She chooses him anyway",
+  "type": "hostile",
+  "ch": 59,
+  "quote": "My list was you. And then I made my decision. It’s going to be only you, ever.",
+  "who": "Lyra",
+  "note": "Watching him from afar, she drops every other name on her list and picks Harry."
+ },
+ {
+  "when": "3rd year",
+  "title": "The Reducto challenge",
+  "type": "hostile",
+  "ch": 14,
+  "quote": "Either you will kill me if I’m an enemy and vermin, or we shall now agree the terms of civilized conduct between us",
+  "who": "Lyra",
+  "note": "Before McGonagall, she makes him aim Reducto at her heart; he refuses and agrees to civility."
+ },
+ {
+  "when": "3rd year",
+  "title": "First-name lunch",
+  "type": "friend",
+  "ch": 15,
+  "quote": "Please, call me Lyra. … between us, I feel more comfortable being on a first name basis",
+  "who": "Lyra",
+  "note": "Over lunch they compare notes on their worlds and move to first names."
+ },
+ {
+  "when": "about 14",
+  "title": "Hand-in-hand blood debates",
+  "type": "friend",
+  "ch": 9,
+  "quote": "For them, this level of casual physical contact was the baseline.",
+  "who": "narration",
+  "note": "They argue blood purity statistics while holding hands; Hermione teases them to get a room."
+ },
+ {
+  "when": "end of 4th year",
+  "title": "Cho kiss breaks her heart",
+  "type": "hostile",
+  "ch": 19,
+  "quote": "It was their place. That was supposed to be her.",
+  "who": "narration",
+  "note": "She sees Harry kiss Cho at their lakeside spot and two years of darkness follow."
+ },
+ {
+  "when": "6th year",
+  "title": "Crucio against Sectumsempra",
+  "type": "hostile",
+  "ch": 19,
+  "quote": "His Sectumsempra against her Crucio, and he won. He held her broken, bleeding body, and begged for her to come back to him",
+  "who": "narration",
+  "note": "In the bathroom her Crucio meets his Sectumsempra; he nearly kills her and begs her back."
+ },
+ {
+  "when": "6th year",
+  "title": "Plea in the tower",
+  "type": "hostile",
+  "ch": 7,
+  "quote": "Please, Headmaster, save us. We are prisoners in our own home.",
+  "who": "Lyra",
+  "note": "She disarms Dumbledore, kneels and begs him to save her family; Harry watches under the cloak."
+ },
+ {
+  "when": "6th year",
+  "title": "Confession after the funeral",
+  "type": "love",
+  "ch": 19,
+  "quote": "at the funeral, he came to her, and told her he loved her and was hers if she would have him",
+  "who": "narration",
+  "note": "After Dumbledore's funeral Harry secretly confesses his love; it must stay hidden until the war ends."
+ },
+ {
+  "when": "7th year",
+  "title": "Malfoy Manor: “please win”",
+  "type": "love",
+  "ch": 4,
+  "quote": "she gave him the look – it said “please win”. It also said “yes”.",
+  "who": "narration",
+  "note": "Captured at the Manor, she refuses to identify him and lets him take her wand."
+ },
+ {
+  "when": "after the battle",
+  "title": "Proposal by the lake",
+  "type": "love",
+  "ch": 20,
+  "quote": "Will you be my wife, Lyra Malfoy? I love you and I promise to love, cherish and protect you forever",
+  "who": "Harry",
+  "note": "With the castle in ruins, they apologise to each other and Harry proposes."
+ },
+ {
+  "when": "after the battle",
+  "title": "The Malfoy-Potter name",
+  "type": "love",
+  "ch": 20,
+  "quote": "And your name is not going to die. I’ll make our joint surname Malfoy-Potter.",
+  "who": "Harry",
+  "note": "Harry joins their surnames, her line first, so the Malfoy name survives."
+ },
+ {
+  "when": "after the war",
+  "title": "Aurors together",
+  "type": "family",
+  "ch": 12,
+  "quote": "He smiled, feeling fierce pride in his heart that this serious, frightening, wonderful person was his wife. Also, that they are co-workers now.",
+  "who": "narration",
+  "note": "She gets the highest Auror exam grades in history; they marry after school and work as Aurors."
+ },
+ {
+  "when": "years later",
+  "title": "Third child, green eyes",
+  "type": "family",
+  "ch": 10,
+  "quote": "You were right”, Harry smiled at his wife who nursed their third child, “I never cared about their eye colour",
+  "who": "Harry",
+  "note": "Watching her nurse their third child, Harry recalls their teenage argument about eye colour."
+ }
+]

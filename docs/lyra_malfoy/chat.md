@@ -420,3 +420,289 @@ Everything works: Family tree is the first tab, Network opens by default, all 79
 Pushed. While GitHub Pages updates, I'll prepare the chat copy:
 
 A skill's instructions got in as if they were a user message, so I'll filter those and the "Tool loaded" notices:
+
+Your mid-task message "and 9 too" was delivered inside a system notice, so the converter dropped it. Adding it back by hand:
+
+Both pushes are done and the new page is on GitHub Pages. A final check of the live page in Yandex:
+
+The page at **https://mpapec.github.io/hh/lyra_malfoy/** works again. I checked it in Yandex after the push: 79 characters, 160 relationships and the table all load.
+
+**It was blank for a while, and that was my fault.** The new-tab change for the SVG buttons reused a variable name, which stopped the whole script, so the page stayed on "Loading…". The fix was in the push you interrupted, which never reached GitHub; it's in this one. From now on I check page scripts in Yandex before pushing.
+
+**What's new:**
+- **Loading progress:** a bar with "X of Y KB, about N s left", based on the measured download speed. The data starts loading before the chart library, so the wait is a little shorter too. I didn't watch the bar run on the live site; the data is only 90 KB, so it finishes almost at once on Wi-Fi.
+- **Family tree is now the first tab.** Network is still the view that opens by default.
+- **SVG buttons open the image in a new tab** instead of downloading, so you can view it there or save it from the browser. If the browser blocks the new tab, it falls back to a download. I haven't tapped these buttons on the live site.
+
+**Chat saved:** it's in the repo at `docs/lyra_malfoy/chat.md`, which GitHub shows as a formatted page. It has only our messages, without tool output, and private IPs, PC names and your email are removed. It includes my deploy-key public key, which is safe to share.
+
+## User
+
+family tree should open by default too
+
+## Claude
+
+The tree opens first and the network still draws when you switch to it. Pushing:
+
+The page now opens on the Family tree tab at **https://mpapec.github.io/hh/lyra_malfoy/**. Before pushing, I checked a local copy in Yandex: the tree shows first, and the network still draws normally when you switch to it. GitHub Pages usually takes about a minute to update after a push.
+
+## User
+
+remind me of improvements left
+
+## Claude
+
+Left from the original list:
+
+- **2. Story-time view:** a second slider mode that follows the story's own timeline (school years → war → after the war) instead of chapter order. This is cheaper than it sounds, because the helper agents already tagged every chapter with when it happens. It's in `build/chunk*.json` and isn't used yet.
+- **3. Better mention counts:** "the scary girl", "her father", "he" and "she" aren't counted. Fixing that properly means reading the text again, so it costs tokens.
+- **6. Play button** on the chapter slider, to animate chapter by chapter.
+- **7. Lyra–Harry timeline strip:** their relationship stage by stage with a quote at each step.
+- **10. Croatian/English switch** for labels and notes.
+
+Things I noticed along the way:
+
+- **Memories counted as changes:** some flashbacks register as relationship changes. For example, Lyra–Harry goes back to "hostile" at ch 59, which is only a memory of school. Notes like that could be marked "recalled" and ignored.
+- **Lyra's age shows as 2–25,** because one statement recalls her at two. Ages from memories could be skipped, or the full range kept and explained.
+- **Not yet tested on the live site:** the progress bar mid-load, and tapping the SVG buttons.
+- **`chat.md` is outdated:** it ends before the last few messages. I can regenerate it whenever you like.
+
+I'd suggest 2 and 7 next: they're the most interesting and cheap, since the data already exists.
+
+## User
+
+2 and
+
+## Claude
+
+Your message got cut off after "2 and". I can start on 2, the story-time view, either way.
+
+What was the second one: 7 (the Lyra–Harry timeline strip), or something else from
+
+## User
+
+2 and 7. add atrribute for characters that are known under many names.
+
+## Claude
+
+Got it: 2 (story-time view), 7 (Lyra–Harry timeline strip), and an "also known as" attribute for characters with several names. First, a look at the story-time tags the agents recorded:
+
+While the agent works, I'll add the story eras and the alternative names to the merge:
+
+Now the page itself. I'll re-read the current script to edit it accurately:
+
+The page code is ready. I'll test it now, before the quotes arrive (the strip section just stays hidden until then):
+
+Story order works: the era band, the step label and the "Also known as" field all behave. A quick look at the layout while the quote agent finishes:
+
+The page has become wider than the phone screen; something is pushing it sideways. I'll find which element:
+
+The quote agent is done: 14 moments, and I confirmed every quote appears word for word in the book. Merging, updating the loader's size figure, testing, and pushing:
+
+All three are pushed to **https://mpapec.github.io/hh/lyra_malfoy/**. I tested them in Yandex on a local copy; GitHub Pages usually updates within about a minute of a push.
+
+**2. Story order.** A "Book order / Story order" switch above the slider. In story order the chapters are sorted by when they happen: author's essays → ancient past → school years → the war (6th–7th year) → just after the war → years later. Within each era they keep book order. A band of era names shows where you are, and the label reads, for example, "Story step 40 of 174 · ch 32 'Accountability' · Just after the war". The network, family tree, table and mention counts all follow the order you pick.
+
+**7. "Lyra and Harry, stage by stage".** A strip of 14 swipeable cards below the main view, in story order. It runs from "He turns her down" (1st year) through the Reducto challenge, the bathroom duel, the tower plea and "please win", to the proposal, the Malfoy-Potter name, Aurors together and their third child. Each card has an exact quote, which I checked word for word against the book. Moments the slider hasn't reached yet are faded. The helper agent found that Harry proposes half an hour after the final battle (ch 20, confirmed in ch 59).
+
+**Other names.** An "Also known as" field in each character card and an "Other names" column in the table. For example:
+- Lyra: the scary girl, Malfoid, the Malfoyette, Mistress of Fear, Lady Lyra, Mrs. Malfoy-Potter…
+- Harry: the Master of Death, Master Harry…
+- Voldemort: Tom Riddle, Heir of Slytherin
+- Hecate: Hex, Sister Agathe
+
+17 characters have two or more.
+
+Your Yandex is set to "Desktop version", so it ignores the phone layout and shows the page 980px wide. Turn that off in Yandex's menu to get the phone layout.
+
+## User
+
+make slider for story order too. disable stage by stage part
+
+## Claude
+
+The plan: two sliders, "Book order" and "Story order", both always visible, and whichever you moved last drives the view. The stage-by-stage strip comes off the page.
+
+Both sliders work, the inactive one fades, and the strip is gone. Pushing:
+
+## User
+
+remove rectangles for stage by stag
+
+## Claude
+
+The update is live at **https://mpapec.github.io/hh/lyra_malfoy/** (GitHub Pages can take about a minute to refresh). I checked it in Yandex on a local copy before pushing.
+
+- **Two sliders:** "Book order: up to chapter N" and "Story order: step N of 174". Whichever you moved last drives the tree, network and table, and the other one fades. The line below them shows the chapter and its era, for example "Story order · ch 17 'Scary' · School years".
+- **Removed:** the stage-by-stage cards and the row of era rectangles.
+
+The quotes for the stage-by-stage cards are still in the data file, so I can bring that section back if you want it.
+
+## User
+
+in family tree view, tap on character should preview his card and not lead to graph view
+
+## Claude
+
+Tapping a person in the tree now opens their card next to it and stays on the tree. Pushing:
+
+In the Family tree, tapping a person now opens their card next to the tree, and the page stays on the tree. It's live at **https://mpapec.github.io/hh/lyra_malfoy/** (Pages takes about a minute to refresh). I checked it in Yandex on a local copy before pushing.
+
+- **The card:** the same one the network uses. The tapped person gets a white outline in the tree, and tapping a name in the card's relationship list opens that person's card without leaving the tree. On a narrow screen the card sits below the tree, so the page scrolls down to it.
+- **Still jumps to the network:** tapping a row in the Characters table below. Should it open the card without switching tabs too?
+
+## User
+
+yes, table rows should show the card too
+
+## Claude
+
+Tapping a row in the Characters table now opens that person's card without switching tabs. It's live at **https://mpapec.github.io/hh/lyra_malfoy/**; GitHub Pages can take about a minute to show it. I checked a local copy in Yandex before pushing.
+
+- **On the Family tree tab:** the card opens beside the tree and the page scrolls up to it.
+- **On the Network tab:** the network's own card opens and the page scrolls to it.
+
+## User
+
+network graph can get crowded, bigger display will help? other suggestions for better readability?
+
+## Claude
+
+A bigger display helps the "Main cast" view (35 people). It won't rescue "Everyone": 79 people and 160 lines tangle at any size. Note that Yandex's desktop mode actually makes things smaller on your phone, because it shrinks a 980px page onto the screen.
+
+Options, roughly most useful first:
+
+1. **Pinch-zoom and pan in the graph.** Right now the graph only fits to the frame. With zoom you can spread out a crowded corner and keep the overview too.
+2. **A full-screen button for the graph.** On the phone, turning it landscape gives it the whole screen, which is the "bigger display" without new hardware.
+3. **Tap to isolate.** Tapping a person shows only them and their direct ties, and hides the rest instead of fading them. Tap empty space to bring everyone back. This does the most against clutter.
+4. **Search box.** Type "Kreacher" to jump to and highlight him, instead of hunting for him.
+5. **Group filters.** Make the colour key tappable so you can hide or show whole groups, such as gods and immortals or Death Eaters.
+6. **Fewer labels when zoomed out.** Show names only for the bigger characters until you zoom in.
+7. **"Important ties only" switch.** Hide ties mentioned only once, which removes many minor lines.
+
+I'd do 1, 3 and 4 first; together they fix most of the crowding. Want me to build those?
+
+## User
+
+1 3 4
+
+## Claude
+
+Isolation, search and zoom work. But the people left after isolating stay where they were, so they overlap (see Hermione and Ron). Next I'll lay them out in a ring around the tapped character:
+
+With the ring layout, the isolated view is clean. The "everyone" screenshot was taken while the layout was still settling back. Pushing:
+
+Zoom (1), tap to isolate (3) and search (4) are live at **https://mpapec.github.io/hh/lyra_malfoy/**. GitHub Pages can take about a minute to update.
+
+- **Tap to isolate:** tapping a person hides everyone they have no tie to, and lays out the rest in a ring around them. Tapping a name in the card switches to that person. Tapping empty space or the ⤢ button brings everyone back.
+- **Zoom:** + and − buttons sit in the graph's corner, and pinch with two fingers to zoom. Once you're zoomed in, one finger moves the view; at normal size, one finger still scrolls the page. On a computer, zoom is Ctrl + mouse wheel.
+- **Search:** "Find a character" sits above the tabs and accepts names and nicknames, so "Malfoid" finds Lyra and "Master of Death" finds Harry. It works in both tabs: in the network it isolates and shows that person, and in the family tree it opens their card. If the person hasn't appeared yet at the slider's current point, it says so.
+
+I tested tap to isolate, return to everyone, and search in Yandex on a local copy, and the isolated view with Hermione looks clean. I couldn't test real pinch and one-finger dragging through automation, so try those by hand.
+
+## User
+
+rollback 1,4. how to go back from character isolation?
+
+## Claude
+
+Zoom and search are removed, and tapping a character to see only their ties stays.
+
+**Going back from isolation:** there are two ways.
+- Tap any empty space in the graph.
+- Tap the new **"← Show everyone"** button, which appears in the graph's top-left corner only while a character is isolated. The ⤢ button did this before, but it went away with zoom.
+
+It's live at **https://mpapec.github.io/hh/lyra_malfoy/** (Pages takes about a minute to refresh). I tested it in Yandex on a local copy: tapping Hermione showed only her ties, and the button brought everyone back and then hid itself.
+
+## User
+
+change hostile to flourescent green. suggest checkbox/etc for showing only chapter characters and their main relatives in graph view
+
+## Claude
+
+Hostile lines are now fluorescent green (#39ff14), live at **https://mpapec.github.io/hh/lyra_malfoy/** after about a minute. They're dashed and much brighter than the darker green that marks the Order, Ministry and Aurors group, so the two shouldn't be confused.
+
+**Showing only the current chapter's characters:** my suggestion is a fourth button in the row with "Lyra & Harry · Main cast · Everyone":
+
+- **"This chapter"** shows only the people mentioned in the chapter the slider is on, plus the lines between them.
+- A **"+ family" checkbox** next to it also brings in each person's parents, spouse, children and siblings, even if the chapter doesn't mention them. Those relatives would be drawn faded with a dotted outline, so you can tell they're not in the chapter itself.
+- The card would also show **"Mentioned N times in this chapter"**.
+- Moving the slider then shows each chapter's own cast. Chapters that mention only one or two people, such as the essays, would show a short note instead of an almost empty graph.
+
+Should I build it this way? The other option is a separate checkbox that works with any of the three existing views.
+
+## User
+
+build this chapter with family checkbox
+
+## Claude
+
+Works. Relatives are dotted and faded; Lily, Igor and Lucia look darker only because they're not tied to the selected Lyra. Fixing the "1 times" wording and pushing:
+
+The "This chapter" view with the "+ family" checkbox is live at **https://mpapec.github.io/hh/lyra_malfoy/** (it can take about a minute to show up). I tested it in Yandex on a local copy before pushing.
+
+- **This chapter** is a fourth button next to Everyone in the Network tab. It shows only the people mentioned in the chapter the slider is on, and it follows either slider.
+- **+ family** is a checkbox that appears only in this view, unticked at first. Ticking it adds each person's parents, spouse, children and siblings, drawn faded with a dotted outline. In chapter 86, for example, the 7 people mentioned grow to 12 with Lucius, Narcissa, Igor, Lily Potter and James Potter. Distant ancestors aren't added.
+- **The card** gets a "This chapter" row, such as "mentioned 3 times in ch 86", or "not mentioned; shown as family" for an added relative.
+- **Small chapters:** when a chapter mentions fewer than 3 people, a note at the top of the graph names who it mentions.
+
+Faded relatives get even darker when they aren't tied to the selected person, which can make them hard to read.
+
+## User
+
+make faded relatives easier to read. in the last chapter lady lakshmi doesnt have link to lord vishnu.
+
+## Claude
+
+The Lakshmi–Vishnu marriage is recorded as a family tie, but the network draws lines only from the relationship list, and that pair isn't on it. Checking how many family ties have the same gap:
+
+The Lakshmi–Vishnu marriage line now shows, and relatives are readable: a dashed outline in their group colour with light text. Pushing:
+
+Both fixes are live at **https://mpapec.github.io/hh/lyra_malfoy/**; Pages can take about a minute to update. I tested them in Yandex on a local copy before pushing.
+
+**Relatives are easier to read.** Relatives added by "+ family" now have a dashed outline in their group colour, a light fill and white text, instead of a faded box. When they aren't tied to the selected person, they still fade, but much less than before.
+
+**Lakshmi–Vishnu.** The book's data recorded them as married, but the network only draws lines from a separate list of relationships, and that pair wasn't on it. 13 family ties had this problem, including:
+- Lily and James Potter married; Lily and James as Harry's parents
+- Arthur and Molly as Ginny's parents
+- Harry as Lucia's parent
+- Hermione as Igor's parent
+
+Every parent, spouse and sibling tie now draws a line: pink for a marriage, grey for other family. Tapping Lakshmi in the last chapter now shows her pink line to Vishnu.
+
+## User
+
+this chapter button should be first and default. some graph boxes are still too dim
+
+## Claude
+
+Still dim: names on the faded orange boxes are hard to read. I'll stop fading the boxes and fade only the lines that aren't the selected person's:
+
+Every name is readable now. Pushing:
+
+Both changes are live at **https://mpapec.github.io/hh/lyra_malfoy/**; GitHub Pages usually updates about a minute after a push. I checked them in Yandex on a local copy before pushing.
+
+- **"This chapter" comes first and is the default.** It's now the first button in the Network tab, and the "+ family" checkbox shows from the start, unticked.
+- **No more dim boxes.** Boxes of people with no tie to the selected character used to fade, which made names on dark colours like the brown-orange hard to read. They now stay at almost full colour, so every name reads clearly. The selected person's ties still stand out because their lines are bright and the rest are faded.
+
+## User
+
+tick + family by default. filter for relations should be smaller font than other filters. book and story order appear to be the same. disable the one we added as second slider.
+
+## Claude
+
+The relation filters barely shrank; another style is overriding mine. Checking:
+
+All three changes are live at **https://mpapec.github.io/hh/lyra_malfoy/** (Pages takes about a minute to refresh).
+
+- **+ family is ticked by default.** In chapter 86 that shows the 7 people mentioned plus 5 relatives.
+- **Relationship filters are smaller:** Love, Dated, Family and the rest now use 11px text in shorter buttons, below the 14px of the other buttons. I didn't take a screenshot after this last size change, so check it looks right.
+- **The story-order slider is removed.** One slider remains, "Up to chapter N", with the line below showing the chapter title and its era, such as "ch 86 'Children talk' · Years later".
+
+I tested the first and third in Yandex on a local copy before pushing.
+
+On why the two orders looked the same: at the right end, both sliders include all 174 chapters, so the graph is identical there. They differ only part-way along. For example, step 20 in story order was chapter 17 (school years), and a crowded graph hides that difference.
+
+## User
+
+save this chat on github too. make instructions file which can be used as detailed prompt to encompass complete instructions required to build exactly the same githubpage.

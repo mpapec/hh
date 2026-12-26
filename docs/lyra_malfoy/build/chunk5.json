@@ -1,0 +1,1050 @@
+{
+ "characters": [
+  {
+   "id": "lyra",
+   "name": "Lyra Malfoy-Potter",
+   "aliases": [
+    "Lyra"
+   ],
+   "sex": "F",
+   "species": "human (god after ch116)",
+   "group": "Malfoy family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 111,
+     "text": "four relaxed adults living in the same place",
+     "age": "adult"
+    },
+    {
+     "ch": 119,
+     "text": "And not, say, 17 like Calypso, or 25 like Lyra?",
+     "age": "~25 (looks)"
+    },
+    {
+     "ch": 123,
+     "text": "they are in their twenties",
+     "age": "20s"
+    }
+   ],
+   "fate": "Nursing mother; gains magical control of her body and becomes a 'god'; reaches deep meditation with Harry on God's presence.",
+   "role": "Harry's wife, co-Head of House Malfoy-Potter and of National Security; Calypso's descendant and lookalike.",
+   "quote": {
+    "ch": 110,
+    "text": "It is said that one should not interrupt the enemy when they are making a mistake."
+   },
+   "first_ch": 110,
+   "mentions_note": "major"
+  },
+  {
+   "id": "harry",
+   "name": "Harry Potter",
+   "aliases": [
+    "Harry"
+   ],
+   "sex": "M",
+   "species": "human (god after ch116)",
+   "group": "Aurors",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 111,
+     "text": "four relaxed adults living in the same place",
+     "age": "adult"
+    },
+    {
+     "ch": 123,
+     "text": "they are in their twenties",
+     "age": "20s"
+    }
+   ],
+   "fate": "Adopts Calypso and Hecate into his House; fixes his eyesight and drops his glasses; buys a Hogsmeade cottage.",
+   "role": "Head of the Auror Office and Head of the House of Malfoy-Potter, Lyra's husband.",
+   "quote": {
+    "ch": 111,
+    "text": "Lady Calypso, as Head of the House of Malfoy-Potter, I formally extend my invitation to you, as a cherished guest and honourable elder"
+   },
+   "first_ch": 110,
+   "mentions_note": "major"
+  },
+  {
+   "id": "hermione",
+   "name": "Hermione Krum",
+   "aliases": [
+    "Hermione"
+   ],
+   "sex": "F",
+   "species": "human (god after ch116)",
+   "group": "Aurors",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 122,
+     "text": "She was what, nineteen?",
+     "age": "19 at marriage"
+    },
+    {
+     "ch": 122,
+     "text": "She became sexually awakened at fourteen",
+     "age": "14 (past)"
+    },
+    {
+     "ch": 123,
+     "text": "they are in their twenties",
+     "age": "20s"
+    }
+   ],
+   "fate": "Finds Ogygia on her unplottable-site map; learns body control from Calypso; undergoes initiation with Viktor.",
+   "role": "Viktor's wife and Auror, wandmaker by trade; called Harry's sister; revealed to be of Ollivander/Calypso descent.",
+   "quote": {
+    "ch": 115,
+    "text": "And you are a sacred person. Every single part of you"
+   },
+   "first_ch": 110,
+   "mentions_note": "major"
+  },
+  {
+   "id": "viktor",
+   "name": "Viktor Krum",
+   "aliases": [
+    "Viktor",
+    "bro"
+   ],
+   "sex": "M",
+   "species": "human (god after ch116)",
+   "group": "Aurors",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 111,
+     "text": "four relaxed adults living in the same place",
+     "age": "adult"
+    },
+    {
+     "ch": 123,
+     "text": "they are in their twenties",
+     "age": "20s"
+    }
+   ],
+   "fate": "Trained by Calypso into an invulnerable 'god'; befriends Hecate as 'brother'; describes the vajra initiation.",
+   "role": "Hermione's husband and Auror, part of the four-person household; descends from Calypso and Odysseus.",
+   "quote": {
+    "ch": 116,
+    "text": "Sis, Igor was an awesome teacher, but you leave him in dust"
+   },
+   "first_ch": 110,
+   "mentions_note": "major"
+  },
+  {
+   "id": "calypso",
+   "name": "Calypso Malfoy-Potter",
+   "aliases": [
+    "Calypso",
+    "Lady Calypso",
+    "The Holy Mother of Magic",
+    "sis",
+    "holy mother"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 111,
+     "text": "when I was a seventeen year old maiden on Ogygia",
+     "age": "17 when cursed"
+    },
+    {
+     "ch": 111,
+     "text": "I was about five centuries old when Odysseus found my island",
+     "age": "~500 then"
+    },
+    {
+     "ch": 113,
+     "text": "Date of birth 1205 BC? You are over 3200 years old?",
+     "age": "3200+"
+    },
+    {
+     "ch": 114,
+     "text": "She just looks 17",
+     "age": "looks 17"
+    }
+   ],
+   "fate": "Found on Ogygia and adopted into House Malfoy-Potter; teaches the four bodily sovereignty; marries Hecate and attains initiation.",
+   "role": "Ancient nymph-turned-goddess cursed by Hecate, mother of 108 children and ancestress of all magical families; blunt naked telepath and teacher.",
+   "quote": {
+    "ch": 124,
+    "text": "My goddess, I waited three thousand years for you to ask"
+   },
+   "first_ch": 111,
+   "mentions_note": "major"
+  },
+  {
+   "id": "hecate",
+   "name": "Hecate Malfoy-Potter",
+   "aliases": [
+    "Hecate",
+    "Lady Hecate",
+    "Mother Hecate",
+    "holy mother"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 117,
+     "text": "an older woman, about 40",
+     "age": "looks ~40"
+    },
+    {
+     "ch": 118,
+     "text": "Date of birth 4512 BC?",
+     "age": "~6500"
+    },
+    {
+     "ch": 119,
+     "text": "they sold me as a servant to another family. I was seven.",
+     "age": "7 (past)"
+    },
+    {
+     "ch": 122,
+     "text": "I’m a reasonably smart 6500 year old",
+     "age": "6500"
+    },
+    {
+     "ch": 126,
+     "text": "I was 40 years old when I stopped aging",
+     "age": "40 at immortality"
+    }
+   ],
+   "fate": "Visits, frees Calypso from her curse, joins the House; recounts slavery and rape; marries Calypso and leads the family's initiation.",
+   "role": "Ancient goddess of magic born on the Asian steppes, Calypso's ancestress and curser, now teacher and 'sister' of the family.",
+   "quote": {
+    "ch": 126,
+    "text": "I am theirs, and they are mine"
+   },
+   "first_ch": 117,
+   "mentions_note": "major"
+  },
+  {
+   "id": "kingsley",
+   "name": "Kingsley Shacklebolt",
+   "aliases": [
+    "Kingsley",
+    "the Minister"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Ministry",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Receives the Auror recommendation; grants both goddesses maximal security clearance; addresses the Wizengamot on muggle surveillance.",
+   "role": "Minister for Magic and Harry's exasperated boss.",
+   "quote": {
+    "ch": 118,
+    "text": "Did you put some shit in my butterbeer?"
+   },
+   "first_ch": 110,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lucius",
+   "name": "Lucius Malfoy",
+   "aliases": [
+    "Lucius"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Babysits grandchildren; is brought to Ogygia and apologises to Calypso; comments on Hecate's marriage.",
+   "role": "Lyra's father and grandparent to the children.",
+   "quote": {
+    "ch": 111,
+    "text": "My Lady, I profoundly apologise for my initial judgment of you"
+   },
+   "first_ch": 111,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "narcissa",
+   "name": "Narcissa Malfoy",
+   "aliases": [
+    "Narcissa"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Embarrassed by Calypso's mind-reading on Ogygia, then accepts her; later asks Hecate about registering the marriage.",
+   "role": "Lyra's mother and the children's grandmother; prim about nudity.",
+   "quote": {
+    "ch": 111,
+    "text": "It’s highly improper"
+   },
+   "first_ch": 111,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "molly",
+   "name": "Molly Weasley",
+   "aliases": [
+    "Molly"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Discusses Calypso with Arthur; listens to Hecate's Santa story.",
+   "role": "Skeptical family friend who gossips about the new goddess in the household.",
+   "quote": {
+    "ch": 114,
+    "text": "One would expect having a goddess as a teacher to look more… I don’t know, dignified"
+   },
+   "first_ch": 114,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "arthur",
+   "name": "Arthur Weasley",
+   "aliases": [
+    "Arthur"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Reports to Molly what he saw at the household; present for Hecate's story.",
+   "role": "Molly's husband and observer of the household's new dynamics.",
+   "quote": {
+    "ch": 114,
+    "text": "They all see each other as divine beings whom it’s their honour to serve"
+   },
+   "first_ch": 114,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "aberforth",
+   "name": "Aberforth Dumbledore",
+   "aliases": [
+    "Aberforth",
+    "Mr. Dumbledore"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 123,
+     "text": "the old man at the inn",
+     "age": "old"
+    }
+   ],
+   "fate": "Finds Harry a Hogsmeade cottage; astonished by the goddesses' magic.",
+   "role": "Hogsmeade innkeeper, Dumbledore's brother, who saved Harry's life in the war.",
+   "quote": {
+    "ch": 123,
+    "text": "Why are you both walking barefoot in January? It’s deep minus outside. Are you insane?"
+   },
+   "first_ch": 123,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lucia",
+   "name": "Lucia",
+   "aliases": [
+    "Lucia"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Sits in Calypso's lap and asks to call her mommy.",
+   "role": "Silver-eyed young daughter in the household (calls Lyra 'mommy', implied).",
+   "quote": {
+    "ch": 111,
+    "text": "Can I call you mommy, too?"
+   },
+   "first_ch": 111,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "james",
+   "name": "James",
+   "aliases": [
+    "James"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 126,
+     "text": "They throw mud and rocks onto each other when they’re six",
+     "age": "~6 (implied)"
+    }
+   ],
+   "fate": "Asks Hecate whether Santa exists and why she married a girl.",
+   "role": "Young boy of the household.",
+   "quote": {
+    "ch": 126,
+    "text": "It’s not that you hate boys; you just love that one girl very much"
+   },
+   "first_ch": 115,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "lily-child",
+   "name": "Lily",
+   "aliases": [
+    "Lily"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 126,
+     "text": "They throw mud and rocks onto each other when they’re six",
+     "age": "~6 (implied)"
+    }
+   ],
+   "fate": "Protests that boys are stupid; disgusted by how babies are made.",
+   "role": "Young girl of the household (not Harry's mother), James's playmate.",
+   "quote": {
+    "ch": 126,
+    "text": "Girls are not annoying, boys are stupid and dirty"
+   },
+   "first_ch": 126,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "igor",
+   "name": "Igor",
+   "aliases": [
+    "Igor"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Climbs over adults during Hecate's story.",
+   "role": "One of the household's older children.",
+   "first_ch": 115,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "albus",
+   "name": "Albus",
+   "aliases": [
+    "Albus"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 114,
+     "text": "nursing both Albus and Mira",
+     "age": "baby"
+    }
+   ],
+   "fate": "Nursed by Calypso and Hecate.",
+   "role": "One of the two babies in the household.",
+   "first_ch": 114,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "mira",
+   "name": "Mira",
+   "aliases": [
+    "Mira"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 114,
+     "text": "nursing both Albus and Mira",
+     "age": "baby"
+    }
+   ],
+   "fate": "Nursed by Calypso and Hecate.",
+   "role": "One of the two babies in the household.",
+   "first_ch": 114,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "odysseus",
+   "name": "Odysseus",
+   "aliases": [
+    "Odysseus"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "—",
+   "age_statements": [],
+   "fate": "In backstory: shipwrecked on Ogygia, fathered three children with Calypso, then left for his wife.",
+   "role": "Calypso's first lover after her curse; ancestor of Viktor's line.",
+   "first_ch": 111,
+   "mentions_note": "cameo"
+  }
+ ],
+ "relationships": [
+  {
+   "a": "harry",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "love",
+     "note": "Married; joint Heads of House Malfoy-Potter"
+    },
+    {
+     "ch": 125,
+     "type": "love",
+     "note": "Meditating together, locked in worship of God"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "love",
+     "note": "Married; Viktor calls her his wife"
+    },
+    {
+     "ch": 124,
+     "type": "love",
+     "note": "Undergo vajra initiation together as a couple"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "family",
+     "note": "Hermione called Harry's sister; household partners"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "friend",
+     "note": "Close co-mothers sharing home and nursing"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 116,
+     "type": "friend",
+     "note": "Trained side by side by Calypso into gods"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "family",
+     "note": "Calypso is Lyra's distant ancestress and lookalike"
+    },
+    {
+     "ch": 111,
+     "type": "mentor",
+     "note": "Calypso secretly guided Lyra's early wandless learning"
+    },
+    {
+     "ch": 114,
+     "type": "mentor",
+     "note": "Teaches Lyra magical control of her body"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "family",
+     "note": "Hermione descends from Calypso's daughter"
+    },
+    {
+     "ch": 114,
+     "type": "mentor",
+     "note": "Teaches Hermione body control and lactation magic"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 112,
+     "type": "friend",
+     "note": "Call each other 'sis' and 'bro'"
+    },
+    {
+     "ch": 116,
+     "type": "mentor",
+     "note": "Drills Viktor into invulnerability"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "family",
+     "note": "Harry adopts her into House Malfoy-Potter"
+    },
+    {
+     "ch": 116,
+     "type": "mentor",
+     "note": "Trains Harry; fixes his eyesight"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "calypso",
+   "stages": [
+    {
+     "ch": 117,
+     "type": "mentor",
+     "note": "Hecate cursed her; Calypso calls her 'my goddess'"
+    },
+    {
+     "ch": 118,
+     "type": "family",
+     "note": "Hecate is her ancestress, last of her blood"
+    },
+    {
+     "ch": 124,
+     "type": "love",
+     "note": "Make love and marry; attain initiation together"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 118,
+     "type": "family",
+     "note": "Harry adopts Hecate into the House"
+    },
+    {
+     "ch": 121,
+     "type": "mentor",
+     "note": "Asks Hecate to keep teaching them"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 122,
+     "type": "friend",
+     "note": "'Talking shit' pact; brother and sister"
+    },
+    {
+     "ch": 125,
+     "type": "friend",
+     "note": "Viktor admires her; she calls him brother"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 119,
+     "type": "friend",
+     "note": "Lyra comforts Hecate, rubs and kisses her feet"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 119,
+     "type": "friend",
+     "note": "Hermione weeps and hugs Hecate over her past"
+    }
+   ]
+  },
+  {
+   "a": "kingsley",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 110,
+     "type": "mentor",
+     "note": "Kingsley receives Harry's Auror office recommendation"
+    },
+    {
+     "ch": 118,
+     "type": "friend",
+     "note": "Exasperated but grants maximal clearance"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "narcissa",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "hostile",
+     "note": "Narcissa calls Calypso's nudity improper; secret exposed"
+    },
+    {
+     "ch": 111,
+     "type": "friend",
+     "note": "Narcissa apologises and accepts her"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "lucius",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "friend",
+     "note": "Lucius apologises and admires her"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "narcissa",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "love",
+     "note": "Married couple, grandparents babysitting"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "family",
+     "note": "Lucius is Lyra's father"
+    }
+   ]
+  },
+  {
+   "a": "narcissa",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "family",
+     "note": "Narcissa is Lyra's mother"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "friend",
+     "note": "Lucia asks to call Calypso mommy"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "family",
+     "note": "Lucia's 'mommy' (implied Lyra)"
+    }
+   ]
+  },
+  {
+   "a": "molly",
+   "b": "arthur",
+   "stages": [
+    {
+     "ch": 114,
+     "type": "love",
+     "note": "Married couple discussing the household"
+    }
+   ]
+  },
+  {
+   "a": "aberforth",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 123,
+     "type": "friend",
+     "note": "Finds Harry a Hogsmeade cottage; saved him in war"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "odysseus",
+   "stages": [
+    {
+     "ch": 111,
+     "type": "dated",
+     "note": "Lover for years; left her with three children"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "james",
+   "stages": [
+    {
+     "ch": 126,
+     "type": "mentor",
+     "note": "Tells James the true Santa story"
+    }
+   ]
+  },
+  {
+   "a": "james",
+   "b": "lily-child",
+   "stages": [
+    {
+     "ch": 126,
+     "type": "friend",
+     "note": "Bickering playmates"
+    }
+   ]
+  }
+ ],
+ "family": [
+  {
+   "kind": "spouse",
+   "a": "harry",
+   "b": "lyra",
+   "note": "Harry and Lyra are married",
+   "ch": 111
+  },
+  {
+   "kind": "spouse",
+   "a": "viktor",
+   "b": "hermione",
+   "note": "Viktor and Hermione are married",
+   "ch": 111
+  },
+  {
+   "kind": "parent",
+   "a": "lucius",
+   "b": "lyra",
+   "note": "Lucius is Lyra's father",
+   "ch": 111
+  },
+  {
+   "kind": "parent",
+   "a": "narcissa",
+   "b": "lyra",
+   "note": "Narcissa is Lyra's mother",
+   "ch": 111
+  },
+  {
+   "kind": "spouse",
+   "a": "lucius",
+   "b": "narcissa",
+   "note": "Lucius and Narcissa married",
+   "ch": 111
+  },
+  {
+   "kind": "parent",
+   "a": "lyra",
+   "b": "lucia",
+   "note": "Lyra is Lucia's 'mommy' (implied)",
+   "ch": 111
+  },
+  {
+   "kind": "ancestor",
+   "a": "calypso",
+   "b": "lyra",
+   "note": "Lyra descends from one of Calypso's sons",
+   "ch": 111
+  },
+  {
+   "kind": "ancestor",
+   "a": "calypso",
+   "b": "hermione",
+   "note": "Hermione descends from Calypso's daughter (Ollivander line)",
+   "ch": 111
+  },
+  {
+   "kind": "ancestor",
+   "a": "calypso",
+   "b": "viktor",
+   "note": "Viktor descends from Calypso and Odysseus's first son",
+   "ch": 111
+  },
+  {
+   "kind": "ancestor",
+   "a": "calypso",
+   "b": "harry",
+   "note": "Harry descends from Calypso's children",
+   "ch": 111
+  },
+  {
+   "kind": "ancestor",
+   "a": "odysseus",
+   "b": "viktor",
+   "note": "Viktor descends from Odysseus's son by Calypso",
+   "ch": 111
+  },
+  {
+   "kind": "ancestor",
+   "a": "hecate",
+   "b": "calypso",
+   "note": "Calypso is Hecate's grand-grand-granddaughter",
+   "ch": 118
+  },
+  {
+   "kind": "spouse",
+   "a": "hecate",
+   "b": "calypso",
+   "note": "Hecate and Calypso marry",
+   "ch": 124
+  },
+  {
+   "kind": "spouse",
+   "a": "molly",
+   "b": "arthur",
+   "note": "Molly and Arthur married",
+   "ch": 114
+  },
+  {
+   "kind": "sibling",
+   "a": "harry",
+   "b": "hermione",
+   "note": "Hermione referred to as Harry's sister",
+   "ch": 111
+  }
+ ],
+ "story_time": [
+  {
+   "ch": 110,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 111,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 112,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 113,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 114,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 115,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 116,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 117,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 118,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 119,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 120,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 121,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 122,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 123,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 124,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 125,
+   "when": "years later (adult, after the war)"
+  },
+  {
+   "ch": 126,
+   "when": "years later (adult, after the war)"
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+# Build prompt: Lyra Malfoy character map
+
+Give this whole file to a coding agent such as Claude Code, with shell and file tools, as its task. It describes how to rebuild https://mpapec.github.io/hh/lyra_malfoy/ from the book, step by step. It also covers every design and behaviour decision made while the page was built (see `chat.md` for the conversation itself).
+
+Files in this folder that the prompt refers to:
+
+| File | What it is |
+|---|---|
+| `index.html` | the finished page (reference implementation) |
+| `data.json` | the finished data the page loads |
+| `build/epub2txt.py` | epub to plain text |
+| `build/split.py` | plain text to 174 chapters, 7 chunks, `chtitles.json` |
+| `build/chunk1.json` … `chunk7.json` | what the extraction agents produced (step 3) |
+| `build/merge.py` | chunk JSON + book text to `data.json` (step 4) |
+| `build/chtitles.json` | chapter titles |
+| `build/lyraharry.json` | 14 verified Lyra–Harry quotes; merge.py copies them into data.json, but the page no longer shows them |
+
+The book text itself (`lyra.txt`, `chunk*.txt`) is **not** published; you need your own copy of the epub.
+
+**Exact copy or fresh rebuild.** LLM extraction is not deterministic.
+- **Same data, same page:** use the published `build/chunk*.json` in step 3 instead of running the agents. Then steps 4–7 give the same `data.json` and page.
+- **From scratch:** run step 3. The result has the same structure and features, but character details will differ slightly.
+
+---
+
+## The prompt
+
+You are building a single-page, interactive character map for the novel **"Lyra Malfoy" by Danijel Turina**. It's a Harry Potter fan fiction in which Draco Malfoy is replaced by a girl, Lyra Malfoy, who grows from Harry's school rival into his wife. Publish it on GitHub Pages at `docs/lyra_malfoy/` in the repository `mpapec/hh` (branch `master`, Pages serves `docs/`).
+
+### 0. Inputs and environment
+
+- The book: `lm_1_20261219_2.epub` (in `LyraMalfoy.zip`; a PDF of the same book is in the zip too, use the epub). It has 174 chapters plus a title page and contents page. The chapters are dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different times, **not in story order**.
+- Python 3 with no extra packages is enough for the data pipeline. The page uses d3 v7.8.5 from cdnjs and Google Fonts; there is no build step.
+- Use a scratch folder for the book text and never commit it.
+
+### 1. Epub to text
+
+Run `python3 -I build/epub2txt.py book.epub lyra.txt`. It walks the OPF spine in order, strips tags, and writes each spine file as `#### <file name>` followed by its text, with no blank lines.
+
+### 2. Split into chapters and chunks
+
+Run `python3 -I build/split.py lyra.txt BUILD`. It does three things:
+- Drops `title-page.xhtml` and `contents.xhtml`. That leaves 174 chapters, and the first line of each is its title.
+- Writes `chtitles.json`, a list of the 174 titles.
+- Writes 7 word-balanced files `chunk1.txt` … `chunk7.txt`, where each chapter starts with `=== CHAPTER N: Title ===` and N is the global number.
+
+The chunk ranges come out as 1–21, 22–52, 53–81, 82–109, 110–126, 127–149 and 150–174.
+
+### 3. Extract characters with 7 parallel agents
+
+Start one sub-agent per chunk, all at the same time, each with this prompt, replacing `K` and the paths:
+
+> You are extracting structured character data from part of a novel for a character-network visualisation. Read the WHOLE file `BUILD/chunkK.txt` (use the Read tool; read it in parts with offset/limit if needed — do not skip any). It is part of "Lyra Malfoy" by Danijel Turina, a Harry Potter fan fiction where Draco Malfoy is replaced by a girl, Lyra Malfoy, who ends up as Harry's wife. Chapters are marked "=== CHAPTER N: Title ===" (N is the global chapter number; keep it). Some chapters are the author's essays about the concept; others are story scenes, not in time order.
+>
+> Write ONE JSON file: `BUILD/chunkK.json` with this shape:
+> ```
+> {
+>  "characters": [ {"id": "lowercase-id", "name": "Full Name", "aliases": ["forms used in the text"], "sex": "F|M|?", "species": "human|house-elf|goblin|ghost|werewolf|god|other...", "group": "short affiliation e.g. Malfoy family / Weasley family / Hogwarts staff / Death Eaters / Order of the Phoenix / Ministry / Aurors / Durmstrang / other", "house": "Gryffindor|Slytherin|Ravenclaw|Hufflepuff|—|unknown", "age_statements": [{"ch": N, "text": "exact short quote stating or implying age", "age": "e.g. 13 / adult / ~17"}], "fate": "what happens to them in these chapters, short", "role": "1–2 sentences about who they are in THIS book", "quote": {"ch": N, "text": "one short characteristic quote, max 25 words, exact"}, "first_ch": N, "mentions_note": "rough importance: major/minor/cameo" } ],
+>  "relationships": [ {"a": "id", "b": "id", "stages": [ {"ch": N, "type": "love|dated|family|friend|mentor|hostile", "note": "short, specific, max 12 words"} ] } ],
+>  "family": [ {"kind": "parent|spouse|sibling|ancestor|godparent", "a": "id", "b": "id", "note": "a is parent of b, etc.", "ch": N} ],
+>  "story_time": [ {"ch": N, "when": "e.g. essay / 1st year / 3rd year / 6th year / after the war / years later / unclear"} ]
+> }
+> ```
+> Rules:
+> - Use these ids when the character is one of them: lyra, harry, hermione, ron, ginny, cho, lucius, narcissa, bellatrix, voldemort, fenrir, alecto, dumbledore, snape, mcgonagall, lily, james, sirius, lupin, myrtle. For anyone else invent a simple lowercase id from the first name (e.g. "viktor", "kreacher", "calypso", "hecate", "molly", "arthur", "winky").
+> - Include every named character who acts, speaks, or matters to the plot in these chapters, including children of Lyra and Harry, gods/deities, elves, etc. Skip mere passing name-drops with no role.
+> - Do NOT include: characters from other works the author compares to (e.g. Salvos, Saffron, Matthew, Belzu from "Salvos universe"), real people (readers, the author, celebrities), or unnamed people.
+> - Relationship types: love = romantic love/marriage/engagement; dated = brief or failed romance; family = blood or marriage kin; friend = friendship/alliance; mentor = teacher, protector, guardian, employer/servant loyalty; hostile = enemies, threats, killings, contempt. Add a new stage whenever the relationship changes type or a key event happens (max ~4 stages per pair). Every stage must be supported by the text of that chapter.
+> - Ages: only record what the text states or clearly implies (e.g. "she was eleven", "fourteen-year-old", "after school"). Do not import ages from the original Harry Potter books.
+> - story_time: one entry per chapter in your file.
+> - Be faithful to the text; no guessing. Output must be valid JSON (check with: `python3 -I -c "import json;json.load(open('PATH'))"`).
+>
+> When done, reply with only: the file path, number of characters, number of relationships, and any notable characters that seem central in this part (one line).
+
+The agents disagree on the children's ids and parents. Step 4 fixes that from facts checked in the text, so don't trust the agents there.
+
+### 4. Merge into data.json
+
+Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and run `python3 -I merge.py data.json`. Expected output: `7 chunks; 79 people; 173 edges; 51 family`. The script is the specification, but these are the rules it applies:
+
+- **Ids:**
+  - Merge duplicates:
+    - `james-mp`, `jamesjr` and `james-child` become `jamesmp`
+    - `lily-krum`, `lilykrum`, `lily-child` and `lilyjr` become `lilyk`
+    - `shacklebolt` becomes `kingsley`
+    - `albus-krum` becomes `albus`
+  - In chunk 5, `james` means `jamesmp`.
+- **Dropped:** religious and real figures, and pets (buddha, christ, joseph, magdalene, maryam, yosef, sextus, pigwidgeon, crookshanks).
+- **Children, checked in ch 49, 55, 81, 86, 99, 111 and 160:**
+  - Lyra and Harry's children are `jamesmp` (James Malfoy-Potter), `lucia`, `mira` and `draco` (Draco Malfoy-Potter).
+  - Hermione and Viktor's children are `lilyk` (Lily Krum), `igor`, `albus` (Albus Krum) and `irina`.
+  - Parent ties are hard-coded to these pairs. A child's tie to the other couple becomes "mentor: co-parent in the shared household".
+- **Groups:** there are 8 colour buckets, numbered by slot.
+  - **The buckets:**
+    1. Malfoy & Black families
+    2. Potters & the Malfoy-Potter household
+    3. Weasley family
+    4. Hogwarts
+    5. Voldemort & Death Eaters
+    6. Order, Ministry & Aurors
+    7. Gods, angels & immortals
+    8. Others
+  - **Hard overrides (the `GOVR` table):**
+    - Bellatrix is in Death Eaters, and Hermione is in Hogwarts.
+    - Viktor and all the children are in the Potters' household.
+    - Kreacher, Winky, Dobby and Teddy are in Others.
+  - **Everyone else** is bucketed by keywords in their group and species.
+- **Siblings:** only this whitelist is kept: Bellatrix, Narcissa and Andromeda with one another; Regulus and Sirius; Ron with Ginny, George, Bill and Charlie; Aberforth and Dumbledore.
+- **Ancestors:** an "ancestor" tie is dropped when a chain of parents already covers it.
+- **Mentions per chapter:** regex over every name and alias, plus first names that aren't titles or surnames. Ambiguous tokens are resolved by chapter:
+  - James: James Potter or the child James jr
+  - Lily: Lily Potter or Lily jr
+  - Albus: Dumbledore or Albus Krum
+  - Draco: only the child Draco
+  - "Potter" counts for Harry, "Dark Lord" for Voldemort, and "Headmaster" for Dumbledore.
+- **People kept:** anyone with at least 2 mentions or at least 1 relationship. Lyra and Harry are always kept.
+  - **Name:** the longest name of at most 3 words. The children's names are fixed (`NAMEFIX`).
+  - **Short label:** the first name, unless it's a title. Fixed labels: Voldemort, Myrtle, James jr, Lily jr, McGonagall, Dumbledore, Kingsley.
+- **Age:** the stated numbers as a min–max range ("2–25"), "adult" when only that is stated, otherwise blank. Up to 6 age statements are kept as `[ch, "age (\"quote\")"]`.
+- **Also known as (`aka`):** aliases and names other than the main name. Each must contain a capital letter or start with "the". Single words of the main name and family words (mom, dad and so on) are dropped. At most 40 characters each, at most 12 per person. Lyra gets "the scary girl" first.
+- **Relationship stages:** sorted by chapter; consecutive repeats of the same type are collapsed; at most 6 kept.
+- **Family ties also make network lines:** every parent, spouse and sibling tie with no relationship gets one. A spouse becomes `love` with the note "X and Y are married"; parents and siblings become `family`. That's how Lakshmi and Vishnu get their line.
+- **Story eras per chapter**, from `story_time`: 0 Author's essays, 1 Ancient past, 2 School years, 3 The war (6th–7th year), 4 Just after the war, 5 Years later. The page shows the era name next to the chapter title.
+
+`data.json` shape (compact, UTF-8, about 95 KB):
+```
+{chapters:[174 titles], eras:[6 names], chera:[174 era indexes], when:[174 story_time strings], lyraharry:[…unused, may be empty],
+ groups:{key:{label,slot}},
+ people:[{id,name,label,sex:"F|M|?",aka:[…],species,group,house,age,ages:[[ch,text]],fate,role,quote,qch,first,men:[174 counts]}]  (sorted by total mentions),
+ edges:[[a,b,[[ch,type,note],…]]],
+ family:[[kind,a,b,ch]]   kind = parent (a is parent of b) | spouse | sibling | ancestor}
+```
+
+### 5. The page: `docs/lyra_malfoy/index.html`
+
+One self-contained HTML file. It loads `data.json` from the same folder and d3 7.8.5 from `https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js`. Fonts are Cormorant Garamond (600, 700) for headings and Inter (400, 500, 600) for text. The theme is dark only.
+
+**Colours (CSS variables):**
+- **Surfaces:** `--bg:#0d1714 --bg2:#13211d --bg3:#1a2b26 --line:#2a3b36`
+- **Text:** `--ink:#eef2f0 --ink2:#a9b8b3`
+- **Accents:** `--silver:#cfd8dc --accent:#ff8fa3 --hostile:#39ff14` (fluorescent green)
+- **Group colours:**
+  1. `#338ced`
+  2. `#e76624`
+  3. `#00a888`
+  4. `#d28e05`
+  5. `#e24d8b`
+  6. `#0aac23`
+  7. `#9887ef`
+  8. `#8a9a95`
+
+Names in coloured shapes use dark text `#0d1714`, 600 weight.
+
+**Page layout, top to bottom:**
+1. **Header**
+   - Title "Lyra Malfoy: who's who".
+   - One sentence: "All 174 chapters of *Lyra Malfoy* by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife."
+   - **One chapter slider** (1–174, starts at 174) labelled "Up to chapter **N**".
+   - A line below it: `ch N "Title" · <era name>`.
+   - Two tabs, in this order: **Family tree** (selected, shown on load) and **Network**.
+2. **Loader**, shown until the data arrives. It streams `data.json` with `fetch` + `body.getReader()` and computes progress from a hard-coded total byte size; update that number whenever `data.json` changes. It shows a progress bar and "Loading the book's data: X of Y KB, about N s left". Put this script before the d3 script tag so loading starts immediately, and expose the promise as `window.DATA_P`. On failure it shows "Couldn't load the data: …".
+3. **Family tree tab**
+   - **Note:** "Blood and marriage ties stated in the book up to the chosen chapter. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card."
+   - **Layout:** a two-column grid, with the tree on the left (scrollable box, max 80vh) and the character card on the right (340px). It becomes one column below 900px wide.
+   - **The tree** (`drawTree`) uses the family ties revealed so far:
+     - **Families:** split the ties into connected components, one per family, and stack them vertically with a thin line between them. The family with the most-mentioned person comes first.
+     - **Generations:** a child's generation is its parent's + 1. Spouses and siblings are moved to the same generation (iterate up to 40 times).
+     - **Order within a row:** by mentions, with spouses kept next to each other. Then 4 barycentric passes order each row by the mean position of the parents or children. Finally, 3 passes put children under their parents' mean x, without overlaps.
+     - **Boxes:** 104×30 with a 12px gap and 78px between generations. The fill is the group colour. Female = pill shape (rx 15), male = square corners (rx 3). Show the full name, or the short label if it doesn't fit. The selected person gets a 3px `--ink` outline.
+     - **Lines:** spouses are joined by a 4px `--accent` line. From the parents a line drops to a bar, and short lines drop from the bar to each child (1.6px `--silver`). Siblings without parents get a small bracket.
+     - **Ancestor ties** are not drawn. List them below the tree as sentences: "**X** is named as a distant ancestor of A, B."
+     - If no ties are revealed yet, show "No family ties revealed yet."
+   - **Tapping** a box (click, Enter or Space) selects that person, shows their card beside the tree and redraws the outline. On narrow screens it also scrolls to the card. It **does not** switch to the Network tab. Names in the card's relationship list do the same thing.
+   - **Button:** "Open family tree as SVG".
+4. **Network tab**
+   - **First row:** a segmented control with four buttons, in this order:
+     - **This chapter** (default)
+     - **Lyra & Harry**
+     - **Main cast**
+     - **Everyone**
+   - Next to it, the checkbox **"+ family"**, **ticked by default**.
+   - **Second row:** the six relationship-type filters, as toggle chips that are **smaller than the other buttons** (11px text, 30px tall). Each shows a line sample:
+     - **Love / marriage:** `--accent`, 3.5px, solid
+     - **Dated:** `--accent`, 1.6px, dashed "6 5"
+     - **Family:** `--silver`, 2.6px, solid
+     - **Friend / ally:** `--silver`, 1.6px, dashed "10 5"
+     - **Mentor / protector:** `--silver`, 1.8px, dotted "1.5 5"
+     - **Hostile / threat:** `--hostile`, 1.8px, dashed "5 4"
+     - Turning a type off hides its lines.
+   - **Graph and card:** a two-column grid with the graph (height min(76vh, 720px), at least 460px) and the character card (340px). It becomes one column below 900px wide.
+   - **Below the graph:**
+     - **A colour key:** the 8 groups. Pill = Female, rectangle = Male, dashed outline = Other or unknown. "Bigger name = more mentions".
+     - **A button:** "Open network as SVG".
+5. **Characters table** (section heading "Characters"), under both tabs.
+   - **Columns:**
+     - Name, with a group colour dot
+     - Sex
+     - Age
+     - Group
+     - House
+     - Other names (first 3 aka, then "+n")
+     - Fate in story
+     - First chapter
+     - Mentions (up to chapter N)
+   - **Sorting:** click or press Enter on a header to sort (▲/▼, `aria-sort`). The default is Mentions, descending.
+   - **Visible rows:** only people revealed by chapter N.
+   - **On phones:** every cell gets `data-l` labels and is shown as label: value.
+   - **Tapping a row** opens that person's card **in the current tab**, without switching tabs, and scrolls to the card. In the tree tab it also outlines them in the tree; in the network it isolates them.
+6. **Notes** below the table:
+   - Ages are what the book states, with chapters in the card.
+   - The chapters are not in time order (dated blog-style entries; early ones are essays). The slider shows what the book has revealed by chapter N, not where the story's clock stands.
+   - Mentions count names and their common forms in chapters 1 to N.
+   - The data was extracted with AI help and checked against the text, so small details are approximate.
+
+**Network graph details:**
+- **Simulation:** a d3 force simulation in an SVG whose viewBox is centred on 0,0 and sized to the container (fitted again with a ResizeObserver).
+  - **Link force:** distance 110, strength 0.4, or 0.08 for any link touching Lyra or Harry.
+  - **Charge:** −200. **Collide:** half the box size + 5.
+  - **Group anchors:** each group is pulled to a point on a ring at 36% of the width and height (`forceX`/`forceY`, strength 0.12).
+  - **Lyra and Harry** are pinned side by side in the centre (`fx`/`fy` from their box widths).
+  - **Clamping:** on each tick, keep every box inside the frame, leaving 22px at the bottom for the hint.
+- **Nodes:** a box with the short name **inside** it. Font size `min(19, 11 + √mentions × 0.27)` px.
+  - **Height:** 1.9 × the font size. **Width:** text width + 1.4 × the font size.
+  - **Shape:** female = pill, male = rx 3, unknown = dashed `--ink` outline.
+  - **Background:** an opaque `--bg2` rect sits under the coloured rect, so lines never show through.
+  - **No age** in the graph.
+  - **Dragging** moves a node, and it is released after the drag. Lyra and Harry stay pinned.
+- **Lines:** a straight path styled by the type of the **latest stage** revealed by chapter N.
+  - **Tap target:** a transparent 16px-wide `.hit` path on top of each line.
+  - **Tapping a line** opens a popover (with a × close button) showing "A – B" and every stage so far: "ch N: type, note".
+- **Selection:** tapping a node, or a name in the card, **isolates** it:
+  - Only that person and their direct ties stay visible; the others get `display:none`.
+  - The visible people are laid out in a ring around them (the selected person is fixed at 0,0, others get a `forceRadial` at 36% of the smaller side, strength 0.9, starting on the ring sorted by group).
+  - A **"← Show everyone"** chip appears in the graph's top-left corner. It, or tapping empty space in the graph, restores everyone and the normal forces.
+- **When not isolated:** lines not touching the selected person are faded (opacity 0.12). Other boxes are only slightly faded (shape opacity 0.85, names untouched), so every name stays readable. The selected box gets a 3px `--ink` outline.
+- **Views:**
+  - **This chapter:** the people mentioned in chapter N itself.
+    - **With "+ family":** their parents, spouses, children and siblings (not ancestors) are added, if revealed. They are drawn as relatives: a light fill (fill-opacity 0.2), a dashed outline "5 3" 2.5px in their **group colour**, and the name in `--ink`.
+    - **Fewer than 3 people mentioned:** a note at the top of the graph says "Chapter N mentions only A and B." (or "…mentions none of the listed characters.").
+  - **Lyra & Harry:** the people tied to Lyra or Harry (by enabled types), limited to the top 24 by mentions on wide screens (over 700px) or 14 on narrow ones. Only lines touching Lyra or Harry are drawn.
+  - **Main cast:** the top 35 (wide) or 20 (narrow) by mentions, plus Lyra and Harry.
+  - **Everyone:** all people revealed by chapter N.
+  - **Default selection:** if the selected person isn't visible, select Lyra; if Lyra isn't visible either, the most-mentioned visible person.
+- **No zoom and no search box:** both were tried and removed at the user's request.
+- **The card** (shared by both tabs):
+  - **Heading:** the name, in Cormorant 28px.
+  - **Subtitle:** "group · first appears in ch N, "title"".
+  - **A definition list:**
+    - **Sex**
+    - **Age:** the range, then the age statements up to chapter N, each "ch N: age ("quote")".
+    - **Species**, only if not human
+    - **House**
+    - **Fate**
+    - **Also known as**, only if there are any
+    - **This chapter**, only in the This chapter view: "mentioned 3 times in ch 86" (singular for 1), or "not mentioned; shown as family"
+    - **Mentions:** "N in ch 1–N"
+  - **Then:** the role, the characteristic quote as a blockquote with its chapter, and a list of relationships sorted by the other person's mentions. Each entry has a line sample, the other person's name as a button, and the stages so far.
+
+**SVG export:** clone the SVG and replace every `var(--x)` in fill, stroke and style with the computed value. Remove the `.hit` paths. Add a style block, a `--bg2` background and a 20px title line ("Lyra Malfoy: who's who, chapters 1–N" or "…: family tree, chapters 1–N"). Make it a Blob URL and **open it in a new tab** with `window.open`. Only if that's blocked, fall back to a download link. Revoke the URL after 60 s. Don't name a variable `w` near the existing width variable: a duplicate `const` once blanked the whole page.
+
+**Accessibility and phones:**
+- Every control is a real button or input, at least 44px tall (except the small type filters, 30px).
+- Nodes and tree boxes are focusable (`tabindex=0`, `role=button`, `aria-label`) and respond to Enter and Space.
+- Tabs use `role=tab` and `aria-selected`.
+- Focus outlines are 2px `--silver`.
+- No horizontal page scroll (`overflow-x:clip`; give flex children `min-width:0`).
+- Respect `prefers-reduced-motion` for smooth scrolling.
+
+### 6. Test before publishing
+
+There is no JS runtime in the build environment. These checks were run in a real phone browser (Yandex Browser over Chrome DevTools Protocol on Android):
+- **Syntax:** wrap the main script in `new Function(src)` and confirm it parses.
+- **Local preview:** serve the folder with `python3 -m http.server 8765 --bind 127.0.0.1` and load it.
+- **Check that:**
+  - the loader disappears;
+  - the Family tree tab is shown with about 36 boxes at chapter 174;
+  - the table has 79 rows;
+  - the Network tab in "This chapter" view at chapter 86 shows 12 people (7 mentioned + 5 relatives: Lucius, Narcissa, Igor, Lily Potter, James Potter);
+  - tapping Hermione isolates her ties and "Show everyone" restores them;
+  - at chapter 174, tapping Lady Lakshmi shows a pink line to Lord Vishnu;
+  - tapping a table row while on the tree tab opens the card beside the tree.
+- **Screenshot** the graph on a phone-width screen and look for unreadable names, overlaps and overflow.
+
+### 7. Publish
+
+Copy `index.html` and `data.json` to `docs/lyra_malfoy/` in `mpapec/hh` and push to `master`. GitHub Pages serves it at https://mpapec.github.io/hh/lyra_malfoy/ about a minute later. Don't use Claude artifacts for hosting.
