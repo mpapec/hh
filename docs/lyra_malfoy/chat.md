@@ -706,3 +706,131 @@ On why the two orders looked the same: at the right end, both sliders include al
 ## User
 
 save this chat on github too. make instructions file which can be used as detailed prompt to encompass complete instructions required to build exactly the same githubpage.
+
+## Claude
+
+Chat export is ready, with 38 of your messages and private details removed. Now writing the rebuild instructions; first I'll pull the exact prompt the extraction agents were given:
+
+I have everything I need for the instructions. Writing the build prompt file now:
+
+I've pushed the updated chat and a rebuild prompt to the `docs/lyra_malfoy/` folder of mpapec/hh.
+
+**`chat.md`** is the whole conversation, including this message: 38 of your messages and my replies. Tool output is left out, and your email, IP addresses and PC names are removed. Your mid-task "1 4 5 8 and 9 too" was missing from the export, so I added it back by hand.
+
+**`BUILD_PROMPT.md`** is meant to be handed to a coding agent as its full task. It covers:
+- turning the epub into text and splitting it into chapters, with the scripts that do it;
+- the exact instructions the 7 extraction agents got, word for word;
+- every data fix: the children's parents, group colours, which siblings count, name matching for mentions, "also known as", and the family-tie lines;
+- the full page spec: colours, fonts, layout, both tabs, all four network views with "+ family", tapping to isolate, cards, the table, SVG export and the loader;
+- the test checks I ran, with the numbers to expect, and how to publish.
+
+**`build/`** holds the scripts and the JSON the extraction agents produced, so the agent doesn't have to re-run them:
+- `epub2txt.py`, `split.py` and `merge.py`;
+- `chunk1.json` to `chunk7.json`, `chtitles.json`, `lyraharry.json`.
+
+The book's text is not published, so whoever rebuilds it needs their own copy of the epub.
+
+**Exact copy or fresh run:**
+- With the published `chunk*.json`, the agent gets the same `data.json` and the same page.
+- If it runs the extraction again instead, the page has the same features, but character details will differ slightly, because AI extraction gives somewhat different results each time.
+
+I haven't tested the prompt by giving it to a fresh agent.
+
+Links:
+- Prompt: https://github.com/mpapec/hh/blob/master/docs/lyra_malfoy/BUILD_PROMPT.md
+- Chat: https://github.com/mpapec/hh/blob/master/docs/lyra_malfoy/chat.md
+
+## User
+
+famili tree and network buttons should be more distinct. selecting main cast and chapter 1 gives strange graph. is it ok?
+
+## Claude
+
+The tabs are now clearly distinct, and the note explains the empty graph. But the note covers Sirius, so I'll move it above the graph:
+
+All names are visible now, Voldemort included. Pushing, and updating the build prompt to match:
+
+Main cast at chapter 1 was showing the right data, but it looked broken. Chapter 1 is one of the author's essays: it names 12 characters, but no relationship has started by then. So there are no lines, and without lines nothing holds the names together, so they drift apart into their colour groups. A second, real bug: Voldemort was hidden under the hint text at the bottom of the graph.
+
+The changes are live at **https://mpapec.github.io/hh/lyra_malfoy/** (give Pages about a minute):
+- **Tabs are distinct:** Family tree and Network are now two big side-by-side buttons. The selected one is filled pink with dark text; the other is dark with an outline.
+- **Note for empty graphs:** when a view has people but no lines, a note above the graph says "No relationships have started by chapter 1 (an essay chapter), so there are no lines yet. Move the slider right." The "This chapter" note now sits there too, so it never covers a name.
+- **Hint moved below the graph:** "Tap a name… tap empty space… tap a line for its story" is now under the graph instead of inside it, so names can't be hidden behind it.
+
+I checked these in Yandex on a local copy before pushing, and `BUILD_PROMPT.md` on GitHub is updated to match.
+
+## User
+
+keep the bigger font for top filter but revert color. characters should dissapear from graph if not alrady covered by past chapters.
+
+## Claude
+
+Both changes are live at **https://mpapec.github.io/hh/lyra_malfoy/** (give Pages about a minute). I tested them in Yandex on a local copy before pushing.
+
+- **Tabs:** they keep the bigger size, now 19px text, but are back to the old colours. The selected tab has white text and a pink underline; the other has grey text and no fill.
+- **Characters show only once a relationship has started:** a person now appears in the graph only after at least one of their relationships has begun by the slider's chapter. Lyra and Harry always show.
+  - Main cast now shows only Lyra and Harry at chapter 1, 7 people at chapter 5, 14 at chapter 10, and its full 20 from chapter 20 on.
+  - The rule applies to all four views; the Characters table still lists everyone mentioned so far.
+
+`BUILD_PROMPT.md` on GitHub is updated with both changes.
+
+## User
+
+hide lyra and harry button
+
+## Claude
+
+The "Lyra & Harry" button is gone, so the Network tab now offers three views: **This chapter** (the default), **Main cast** and **Everyone**. It's live at **https://mpapec.github.io/hh/lyra_malfoy/** (about a minute for Pages to refresh). I didn't recheck the page in the browser after this change.
+
+The view's code is still in the page, so it can come back by restoring the button. `BUILD_PROMPT.md` is updated to say the button is hidden.
+
+## User
+
+orange color in familiy tree is too strong, change it
+
+## Claude
+
+The orange is now a softer terracotta and still distinct from Hermione's gold. Pushing:
+
+I swapped the strong orange (#e76624) for a softer terracotta (#c98262). It's live at **https://mpapec.github.io/hh/lyra_malfoy/**; Pages can take about a minute to update.
+
+It's the colour of the "Potters & the Malfoy-Potter household" group, so it changes everywhere that group appears: the tree, the network, the colour key and the table dots. That covers Harry, Viktor and all the children. Before pushing, I checked it in a screenshot of the family tree: it's calmer, and still easy to tell apart from Hermione's gold and the Malfoys' blue. `BUILD_PROMPT.md` is updated with the new value.
+
+## User
+
+in family tree prefer straight vertica lines, even if it means to move parents away from childs
+
+## Claude
+
+Every parent-to-child line is now straight down: Viktor drops directly from his parents' line, and so do Harry and Lyra from theirs. Pushing:
+
+Lines from parents to children in the family tree are now straight vertical lines, live at **https://mpapec.github.io/hh/lyra_malfoy/** (GitHub Pages takes about a minute to update).
+
+- **Single child:** the line goes straight down from the parents' pink marriage bar, or from the bottom of a lone parent's box. Viktor, Harry and Lyra now each hang straight down from their parents.
+- **Several children:** one straight line down to a horizontal bar above the children, then short lines down to each child.
+- **Placement:** where a family's parents weren't above any of their children, they are shifted sideways (or the children are) until they are. That makes some families a little wider, so the tree may need a bit more sideways scrolling on the phone.
+- **Fallback:** if no straight placement is possible, the old bent line is used. With the current data I didn't see that happen.
+
+I checked the result in a Yandex screenshot of a local copy before pushing; a quick automatic check of the line shapes was inconclusive, so I relied on the screenshot. `BUILD_PROMPT.md` now describes the new rule.
+
+## User
+
+also move parents horizontally where appropriate so vertical line to child is placedbetween couples
+
+## Claude
+
+Arthur and Molly are now one couple, with the line dropping from the gap between them to all four children. Pushing:
+
+In the family tree, the line to a child now usually drops from the pink bar in the gap between the two parents, rather than from one parent's box. It's live at **https://mpapec.github.io/hh/lyra_malfoy/** (give Pages about a minute).
+
+- **Moving couples:** a couple is shifted sideways to sit centred over their children, or the children over them, as long as no boxes overlap and spouses stay together. If that fails, the rest of the row shifts along. Every line stays straight either way.
+- **Where it works:** Lily and James over Harry, Alexander and Galina over Viktor, Harry and Lyra over their children, and Arthur and Molly over their four children.
+- **Where it can't:** Harry and Lyra sit side by side, so their two sets of parents can't both be centred above them. One couple gets the centred drop, and for the other the line drops straight from a point along their pink bar. I haven't looked at which couple ended up where for the Lucius and Narcissa side.
+
+**Weasley data fix.** The extraction had recorded only Arthur as parent of Bill and George, which split the Weasleys into two families. The book never names their mother, so I added Molly as their parent, as in the original series. The four children now hang from Arthur and Molly together.
+
+`BUILD_PROMPT.md` and `merge.py` on GitHub are updated to match.
+
+## User
+
+save this chat and files in cl/books/lyra
