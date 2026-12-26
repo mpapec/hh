@@ -88,7 +88,9 @@ td.num{font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 .notes{color:var(--ink2);font-size:14px;max-width:80ch}
 .notes p{margin:6px 0}
-#load{color:var(--ink2);padding:40px 0}
+#load{color:var(--ink2);padding:40px 0;font-size:15px}
+#load .bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:10px;max-width:480px}
+#load i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink2)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -106,8 +108,8 @@ td.num{font-variant-numeric:tabular-nums}
    </div>
   </div>
   <div class="tabs" role="tablist">
-   <button class="tab" role="tab" id="t-net" aria-selected="true">Network</button>
    <button class="tab" role="tab" id="t-tree" aria-selected="false">Family tree</button>
+   <button class="tab" role="tab" id="t-net" aria-selected="true">Network</button>
   </div>
  </div>
 </header>
@@ -136,7 +138,7 @@ td.num{font-variant-numeric:tabular-nums}
    <p class="notes" id="anc"></p>
    <p><button class="chip" id="dl-tree">Open family tree as SVG</button></p>
   </div>
-  <div id="load">Loading the book's data…</div>
+  <div id="load" role="status"><div class="bar"><i id="lbar"></i></div><span id="ltxt">Loading the book's data…</span></div>
  </div>
 </main>
 
@@ -157,6 +159,21 @@ td.num{font-variant-numeric:tabular-nums}
  </div>
 </section>
 
+<script>
+// start loading data right away, with real progress and time left
+window.DATA_P=(async()=>{
+ const total=84701, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
+ const r=await fetch("data.json"); if(!r.ok) throw new Error("HTTP "+r.status);
+ const rd=r.body.getReader(), parts=[]; let got=0;
+ for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
+  const secs=(performance.now()-t0)/1000, rate=got/Math.max(secs,.05), left=Math.max(0,(total-got)/rate);
+  bar.style.width=Math.min(100,got/total*100)+"%";
+  txt.textContent=`Loading the book's data: ${(got/1024).toFixed(0)} of ${(total/1024).toFixed(0)} KB, about ${left<1?"under a second":Math.ceil(left)+" s"} left`;}
+ bar.style.width="100%"; txt.textContent="Drawing the network…";
+ const buf=new Uint8Array(got); let o=0; for(const p of parts){buf.set(p,o);o+=p.length;}
+ return JSON.parse(new TextDecoder().decode(buf));
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
 {
@@ -171,7 +188,7 @@ const TYPES = {
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id=>document.getElementById(id);
 
-fetch("data.json").then(r=>r.json()).then(start).catch(e=>{$("load").textContent="Couldn't load data.json: "+e.message;});
+window.DATA_P.then(start).catch(e=>{$("ltxt").textContent="Couldn't load the data: "+e.message;});
 
 function start(D){
 $("load").remove();
@@ -390,8 +407,8 @@ function exportSvg(el,name,title){
  const t=document.createElementNS(ns,"text"); t.setAttribute("x",x0+16);t.setAttribute("y",y0-14);t.setAttribute("fill",cs.getPropertyValue("--ink").trim());t.setAttribute("style","font:700 20px Georgia,serif");t.textContent=title;
  c.prepend(st,bg,t);
  const blob=new Blob([new XMLSerializer().serializeToString(c)],{type:"image/svg+xml"}), url=URL.createObjectURL(blob);
- const w=window.open(url,"_blank");
- if(!w){const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();}
+ const win=window.open(url,"_blank");
+ if(!win){const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();}
  setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 $("dl-net").onclick=()=>exportSvg($("svg"),`lyra-malfoy-network-ch${N}.svg`,`Lyra Malfoy: who's who, chapters 1–${N}`);
