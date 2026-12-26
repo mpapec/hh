@@ -88,6 +88,19 @@ td.num{font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 .notes{color:var(--ink2);font-size:14px;max-width:80ch}
 .notes p{margin:6px 0}
+.eras{display:flex;width:100%;gap:2px;margin-top:4px}
+.eras span{flex:var(--n) 1 0;min-width:0;height:28px;border-radius:4px;background:var(--bg3);color:var(--ink2);font-size:12px;line-height:28px;padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.eras span.on{background:var(--silver);color:var(--bg)}
+.eras span.done{background:#3a4d47;color:var(--ink)}
+.lhwrap{display:flex;align-items:center;gap:8px}
+.lhnav{flex:none;width:44px;justify-content:center;font-size:22px;padding:0}
+.lh{flex:1;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+.lh article{flex:0 0 min(300px,80%);scroll-snap-align:start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.lh article.later{opacity:.4}
+.lh .w{color:var(--ink2);font-size:13px;display:flex;align-items:center;gap:8px}
+.lh h3{font:700 22px/1.1 "Cormorant Garamond",Georgia,serif;margin:6px 0}
+.lh blockquote{margin:8px 0;font-style:italic;color:var(--silver);font-size:15px}
+.lh p{margin:0;font-size:14px;color:var(--ink2)}
 #load{color:var(--ink2);padding:40px 0;font-size:15px}
 #load .bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:10px;max-width:480px}
 #load i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
@@ -101,8 +114,13 @@ td.num{font-variant-numeric:tabular-nums}
   <h1>Lyra Malfoy: who's who</h1>
   <p>All <span id="nch">174</span> chapters of <i>Lyra Malfoy</i> by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife.</p>
   <div class="controls">
+   <div class="seg" id="order" aria-label="Slider order">
+    <button class="chip" data-o="book" aria-pressed="true">Book order</button>
+    <button class="chip" data-o="story" aria-pressed="false">Story order</button>
+   </div>
+   <div class="eras" id="eras" aria-hidden="true"></div>
    <div class="slider">
-    <label for="ch">Up to chapter <b id="chnum">174</b></label>
+    <label for="ch" id="chlab">Up to chapter <b id="chnum">174</b></label>
     <input id="ch" type="range" min="1" max="174" value="174" step="1">
     <span id="chname"></span>
    </div>
@@ -142,17 +160,25 @@ td.num{font-variant-numeric:tabular-nums}
  </div>
 </main>
 
+<section class="band" style="padding-top:0" id="lhsec">
+ <div class="wrap">
+  <h2>Lyra and Harry, stage by stage</h2>
+  <p class="notes" style="margin-top:0">In story order, from first meeting to family life. Moments the slider hasn't reached yet are faded.</p>
+  <div class="lhwrap"><button class="chip lhnav" id="lhprev" aria-label="Previous">‹</button><div class="lh" id="lh"></div><button class="chip lhnav" id="lhnext" aria-label="Next">›</button></div>
+ </div>
+</section>
+
 <section class="band" style="padding-top:0">
  <div class="wrap">
   <h2>Characters</h2>
   <div class="scroll">
    <table class="stack" id="tbl"><thead><tr>
-    <th data-k="name" tabindex="0">Name</th><th data-k="sex" tabindex="0">Sex</th><th data-k="ageN" tabindex="0">Age</th><th data-k="groupL" tabindex="0">Group</th><th data-k="house" tabindex="0">House</th><th data-k="fate" tabindex="0">Fate in story</th><th data-k="first" tabindex="0">First chapter</th><th data-k="men" tabindex="0">Mentions</th>
+    <th data-k="name" tabindex="0">Name</th><th data-k="sex" tabindex="0">Sex</th><th data-k="ageN" tabindex="0">Age</th><th data-k="groupL" tabindex="0">Group</th><th data-k="house" tabindex="0">House</th><th data-k="akaN" tabindex="0">Other names</th><th data-k="fate" tabindex="0">Fate in story</th><th data-k="first" tabindex="0">First chapter</th><th data-k="men" tabindex="0">Mentions</th>
    </tr></thead><tbody></tbody></table>
   </div>
   <div class="notes">
    <p><b>Ages</b> are what the book states or clearly implies, with the chapter in the character card. Where it gives none, the age is blank or "adult".</p>
-   <p><b>The chapters are not in time order.</b> They're dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different years, some long after the war. The slider shows what the book has revealed by chapter N, not where the story's clock stands.</p>
+   <p><b>The chapters are not in time order.</b> They're dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different years, some long after the war. "Book order" shows what the book has revealed by chapter N. "Story order" sorts the chapters by when they happen in the story (essays first, then ancient past, school years, the war, just after the war, years later) and keeps book order within each era.</p>
    <p><b>Mentions</b> count names and their common forms in chapters 1 to N. They set the size of each name. "Main cast" shows the 30 most mentioned characters.</p>
    <p>Characters, relationships and family ties were extracted from the book text with AI help and checked against it; treat small details as approximate.</p>
   </div>
@@ -162,7 +188,7 @@ td.num{font-variant-numeric:tabular-nums}
 <script>
 // start loading data right away, with real progress and time left
 window.DATA_P=(async()=>{
- const total=84701, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
+ const total=95592, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
  const r=await fetch("data.json"); if(!r.ok) throw new Error("HTTP "+r.status);
  const rd=r.body.getReader(), parts=[]; let got=0;
  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
@@ -196,10 +222,19 @@ const CH=D.chapters, NCH=CH.length, G=D.groups;
 $("nch").textContent=NCH; $("ch").max=NCH; $("ch").value=NCH;
 const gc = g=>`var(--g${(G[g]||G.other).slot})`;
 const byId = Object.fromEntries(D.people.map(p=>[p.id,p]));
-const cum = {}; D.people.forEach(p=>{let a=0;cum[p.id]=p.men.map(v=>a+=v);});
+// chapter order: book order, or story order (era, then book order)
+const ERAS=D.eras||[], chera=D.chera||CH.map(()=>0);
+let ord="book", order=[], pos=[], cum={}, fpos={};
+const inN=ch=>pos[ch]<=N;
+function setOrder(o){ord=o;
+ order=CH.map((_,i)=>i+1); if(o==="story")order.sort((a,b)=>chera[a-1]-chera[b-1]||a-b);
+ pos=[];order.forEach((c,i)=>pos[c]=i+1);
+ cum={};fpos={};D.people.forEach(p=>{let a=0;cum[p.id]=order.map(c=>a+=p.men[c-1]);fpos[p.id]=Math.min(pos[p.first]||1e9,...order.map((c,i)=>p.men[c-1]?i+1:1e9));});
+ $("eras").innerHTML=o==="story"?ERAS.map((e,k)=>`<span style="--n:${chera.filter(x=>x===k).length}" data-k="${k}">${esc(e)}</span>`).join(""):"";
+}
 const men = (id,n)=>cum[id][n-1]||0;
 D.people.forEach(p=>{p.ageN=parseFloat(String(p.age).replace(/[^\d.]/g,""))||(p.age==="adult"?40:-1); p.groupL=(G[p.group]||G.other).label;});
-const stageAt=(e,n)=>{let s=null;for(const st of e[2]) if(st[0]<=n) s=st; return s;};
+const stageAt=(e,n)=>{let s=null;for(const st of e[2]) if(pos[st[0]]<=n&&(!s||pos[st[0]]>pos[s[0]])) s=st; return s;};
 
 let N=NCH, sel="lyra", focus="core", tab="tree";
 const on=Object.fromEntries(Object.keys(TYPES).map(k=>[k,true]));
@@ -247,8 +282,7 @@ function shape(g){g.each(function(d){
 });}
 
 function visibleSet(){
- let vis=nodes.filter(d=>d.first<=N&&men(d.id,N)>0||d.id==="lyra"||d.id==="harry");
- vis=vis.filter(d=>d.first<=N);
+ let vis=nodes.filter(d=>fpos[d.id]<=N);
  const wide=graphEl.clientWidth>700, top=(arr,n)=>new Set([...arr].sort((a,b)=>men(b.id,N)-men(a.id,N)).slice(0,n).map(d=>d.id).concat(["lyra","harry"]));
  if(focus==="main"){const t=top(vis,wide?35:20);vis=vis.filter(d=>t.has(d.id));}
  if(focus==="core"){const ok=new Set();links.forEach(l=>{const s=stageAt(l.e,N);if(!s||!on[s[1]])return;if(l.e[0]==="lyra"||l.e[0]==="harry")ok.add(l.e[1]);if(l.e[1]==="lyra"||l.e[1]==="harry")ok.add(l.e[0]);});
@@ -257,7 +291,10 @@ function visibleSet(){
 }
 
 function update(){
- $("chnum").textContent=N; $("chname").textContent=`"${CH[N-1]}"`;
+ const c=order[N-1];
+ $("chlab").innerHTML=ord==="book"?`Up to chapter <b id="chnum">${N}</b>`:`Story step <b id="chnum">${N}</b> of ${NCH}`;
+ $("chname").textContent=`ch ${c} "${CH[c-1]}" · ${ERAS[chera[c-1]]||""}`;
+ $("eras").querySelectorAll("span").forEach(sp=>{const k=+sp.dataset.k;sp.className=k===chera[c-1]?"on":k<chera[c-1]?"done":"";});
  const vis=visibleSet(), vs=new Set(vis.map(d=>d.id));
  const vl=links.filter(l=>{const s=stageAt(l.e,N);if(!s||!on[s[1]]||!vs.has(l.e[0])||!vs.has(l.e[1]))return false;
    if(focus==="core")return ["lyra","harry"].includes(l.e[0])||["lyra","harry"].includes(l.e[1]);return true;});
@@ -275,7 +312,7 @@ function update(){
  nodeSel.call(shape); pin();
  if(!vs.has(sel))sel="lyra";
  sim.nodes(vis); sim.force("link").links(vl); sim.force("collide").radius(d=>rad(d)+5); sim.alpha(.6).restart();
- hidePop(); highlight(); card(); table(); if(tab==="tree")drawTree();
+ hidePop(); highlight(); card(); table(); if(tab==="tree")drawTree(); if(typeof drawLH==="function")drawLH();
 }
 
 function pin(){const L=nById.lyra,H=nById.harry;L.fx=-((L.w||90)/2+10);L.fy=0;H.fx=(H.w||90)/2+10;H.fy=0;}
@@ -288,7 +325,7 @@ function highlight(){
 }
 function select(id){sel=id;highlight();card();hidePop();}
 
-const relHtml=(e,showNames)=>{const st=e[2].filter(s=>s[0]<=N);return st.map(s=>`ch ${s[0]}: ${esc(TYPES[s[1]].label.toLowerCase())}, ${esc(s[2])}`).join("<br>");};
+const relHtml=(e,showNames)=>{const st=e[2].filter(s=>inN(s[0])).sort((a,b)=>pos[a[0]]-pos[b[0]]);return st.map(s=>`ch ${s[0]}: ${esc(TYPES[s[1]].label.toLowerCase())}, ${esc(s[2])}`).join("<br>");};
 function showPop(ev,l){
  const p=$("pop"), r=graphEl.getBoundingClientRect();
  linkSel.classed("on",x=>x===l);
@@ -303,17 +340,17 @@ svg.on("click",ev=>{if(ev.target===svg.node())hidePop();});
 
 function card(){
  const p=byId[sel];
- const rel=D.edges.filter(e=>(e[0]===sel||e[1]===sel)&&e[2].some(s=>s[0]<=N)&&byId[e[0]===sel?e[1]:e[0]]).map(e=>{
+ const rel=D.edges.filter(e=>(e[0]===sel||e[1]===sel)&&e[2].some(s=>inN(s[0]))&&byId[e[0]===sel?e[1]:e[0]]).map(e=>{
   const o=byId[e[0]===sel?e[1]:e[0]], st=stageAt(e,N);
   return [men(o.id,N),`<li>${lineSvg(st[1])} <button data-id="${o.id}">${esc(o.name)}</button><br><span class="rt">${relHtml(e)}</span></li>`];
  }).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join("");
- const ages=(p.ages||[]).filter(a=>a[0]<=N);
+ const ages=(p.ages||[]).filter(a=>inN(a[0]));
  $("card").innerHTML=`<h3>${esc(p.name)}</h3>
   <div class="sub">${esc(p.groupL)} · first appears in ch ${p.first}, "${esc(CH[p.first-1])}"</div>
   <dl><dt>Sex</dt><dd>${p.sex==="F"?"Female":p.sex==="M"?"Male":"Unknown"}</dd>
   <dt>Age</dt><dd>${esc(p.age||"not given")}${ages.length?`<br><span class="rt">${ages.map(a=>`ch ${a[0]}: ${esc(a[1])}`).join("<br>")}</span>`:""}</dd>
   ${p.species&&p.species!=="human"?`<dt>Species</dt><dd>${esc(p.species)}</dd>`:""}
-  <dt>House</dt><dd>${esc(p.house||"—")}</dd><dt>Fate</dt><dd>${esc(p.fate)}</dd><dt>Mentions</dt><dd>${men(p.id,N)} in ch 1–${N}</dd></dl>
+  <dt>House</dt><dd>${esc(p.house||"—")}</dd><dt>Fate</dt><dd>${esc(p.fate)}</dd>${p.aka&&p.aka.length?`<dt>Also known as</dt><dd>${p.aka.map(esc).join(", ")}</dd>`:""}<dt>Mentions</dt><dd>${men(p.id,N)} ${ord==="book"?`in ch 1–${N}`:`in the first ${N} chapters by story order`}</dd></dl>
   <div>${esc(p.role)}</div>
   ${p.quote?`<blockquote>${esc(p.quote)}<small>ch ${p.qch}</small></blockquote>`:""}
   ${rel?`<ul>${rel}</ul>`:""}`;
@@ -323,9 +360,9 @@ $("card").addEventListener("click",ev=>{const b=ev.target.closest("button[data-i
 
 let sortK="men",sortDir=-1;
 function table(){
- const rows=D.people.filter(p=>p.first<=N).map(p=>({...p,men:men(p.id,N)})).filter(p=>p.men>0||p.id==="lyra");
+ const rows=D.people.filter(p=>fpos[p.id]<=N).map(p=>({...p,men:men(p.id,N),akaN:(p.aka||[]).length}));
  rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];return(typeof x==="number"?x-y:String(x).localeCompare(String(y)))*sortDir;});
- document.querySelector("#tbl tbody").innerHTML=rows.map(r=>`<tr data-id="${r.id}"><td data-l="Name"><i class="dot" style="background:${gc(r.group)}"></i> ${esc(r.name)}</td><td data-l="Sex">${r.sex==="F"?"Female":r.sex==="M"?"Male":"—"}</td><td data-l="Age" class="num">${esc(r.age||"")}</td><td data-l="Group">${esc(r.groupL)}</td><td data-l="House">${esc(r.house||"")}</td><td data-l="Fate in story">${esc(r.fate)}</td><td data-l="First chapter" class="num">${r.first}</td><td data-l="Mentions" class="num">${r.men}</td></tr>`).join("");
+ document.querySelector("#tbl tbody").innerHTML=rows.map(r=>`<tr data-id="${r.id}"><td data-l="Name"><i class="dot" style="background:${gc(r.group)}"></i> ${esc(r.name)}</td><td data-l="Sex">${r.sex==="F"?"Female":r.sex==="M"?"Male":"—"}</td><td data-l="Age" class="num">${esc(r.age||"")}</td><td data-l="Group">${esc(r.groupL)}</td><td data-l="House">${esc(r.house||"")}</td><td data-l="Other names">${esc((r.aka||[]).slice(0,3).join(", "))}${(r.aka||[]).length>3?` +${r.aka.length-3}`:""}</td><td data-l="Fate in story">${esc(r.fate)}</td><td data-l="First chapter" class="num">${r.first}</td><td data-l="Mentions" class="num">${r.men}</td></tr>`).join("");
  document.querySelectorAll("#tbl th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sortK?(sortDir>0?"ascending":"descending"):"none"));
 }
 const sortBy=th=>{const k=th.dataset.k;sortDir=k===sortK?-sortDir:(k==="men"||k==="ageN"?-1:1);sortK=k;table();};
@@ -348,7 +385,7 @@ $("ch").addEventListener("input",ev=>{N=+ev.target.value;update();});
 
 // family tree: each family drawn separately, stacked; distant ancestors listed as text
 function drawTree(){
- const F=D.family.filter(f=>f[3]<=N&&byId[f[1]]&&byId[f[2]]);
+ const F=D.family.filter(f=>inN(f[3])&&byId[f[1]]&&byId[f[2]]);
  const tsvg=d3.select("#tsvg"); tsvg.selectAll("*").remove();
  const anc=F.filter(f=>f[0]==="ancestor"), T=F.filter(f=>f[0]!=="ancestor");
  const ancBy={}; anc.forEach(([,a,b,c])=>(ancBy[a]??=[]).push(b));
@@ -411,9 +448,17 @@ function exportSvg(el,name,title){
  if(!win){const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();}
  setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
-$("dl-net").onclick=()=>exportSvg($("svg"),`lyra-malfoy-network-ch${N}.svg`,`Lyra Malfoy: who's who, chapters 1–${N}`);
-$("dl-tree").onclick=()=>exportSvg($("tsvg"),`lyra-malfoy-family-ch${N}.svg`,`Lyra Malfoy: family tree, chapters 1–${N}`);
+$("dl-net").onclick=()=>exportSvg($("svg"),`lyra-malfoy-network-${ord}-${N}.svg`,`Lyra Malfoy: who's who, ${ord==="book"?`chapters 1–${N}`:`story step ${N} of ${NCH}`}`);
+$("dl-tree").onclick=()=>exportSvg($("tsvg"),`lyra-malfoy-family-${ord}-${N}.svg`,`Lyra Malfoy: family tree, ${ord==="book"?`chapters 1–${N}`:`story step ${N} of ${NCH}`}`);
 
+// Lyra & Harry strip
+const LH=D.lyraharry||[];
+if(!LH.length)$("lhsec").remove();
+function drawLH(){if(!LH.length)return;$("lh").innerHTML=LH.map(m=>`<article class="${inN(m.ch)?"":"later"}"><div class="w">${TYPES[m.type]?lineSvg(m.type):""}${esc(m.when)} · ch ${m.ch}</div><h3>${esc(m.title)}</h3><blockquote>“${esc(m.quote)}”${m.who&&m.who!=="narration"?` <small>— ${esc(m.who)}</small>`:""}</blockquote><p>${esc(m.note)}</p></article>`).join("");}
+const lhStep=d=>{const el=$("lh"),w=el.querySelector("article")?.offsetWidth||300;el.scrollBy({left:d*(w+12),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
+if(LH.length){$("lhprev").onclick=()=>lhStep(-1);$("lhnext").onclick=()=>lhStep(1);$("lh").addEventListener("keydown",ev=>{if(ev.key==="ArrowLeft")lhStep(-1);if(ev.key==="ArrowRight")lhStep(1);});$("lh").tabIndex=0;}
+$("order").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;$("order").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));setOrder(b.dataset.o);update();});
+setOrder("book");
 update(); setTab("tree");
 }
 }
