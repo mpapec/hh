@@ -76,6 +76,7 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 .link.on{opacity:1;filter:drop-shadow(0 0 3px #fff8)}
 #tree{display:none}
 .treebox{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:auto;margin-top:16px;max-height:80vh}
+.stage .treebox{margin-top:0}
 #tsvg{display:block}
 #tsvg .nm{fill:#0d1714;font:600 13px Inter,sans-serif}
 #tsvg g{cursor:pointer}
@@ -152,8 +153,8 @@ td.num{font-variant-numeric:tabular-nums}
    <p><button class="chip" id="dl-net">Open network as SVG</button></p>
   </div>
   <div id="tree">
-   <p class="notes" style="margin:0">Blood and marriage ties stated in the book up to the chosen chapter. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to open their card in the network.</p>
-   <div class="treebox"><svg id="tsvg" role="img" aria-label="Family tree"></svg></div>
+   <p class="notes" style="margin:0">Blood and marriage ties stated in the book up to the chosen chapter. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card.</p>
+   <div class="stage"><div class="treebox"><svg id="tsvg" role="img" aria-label="Family tree"></svg></div><aside class="card" id="tcard" aria-live="polite"></aside></div>
    <p class="notes" id="anc"></p>
    <p><button class="chip" id="dl-tree">Open family tree as SVG</button></p>
   </div>
@@ -341,7 +342,7 @@ function card(){
   return [men(o.id,N),`<li>${lineSvg(st[1])} <button data-id="${o.id}">${esc(o.name)}</button><br><span class="rt">${relHtml(e)}</span></li>`];
  }).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join("");
  const ages=(p.ages||[]).filter(a=>inN(a[0]));
- $("card").innerHTML=`<h3>${esc(p.name)}</h3>
+ $("card").innerHTML=$("tcard").innerHTML=`<h3>${esc(p.name)}</h3>
   <div class="sub">${esc(p.groupL)} · first appears in ch ${p.first}, "${esc(CH[p.first-1])}"</div>
   <dl><dt>Sex</dt><dd>${p.sex==="F"?"Female":p.sex==="M"?"Male":"Unknown"}</dd>
   <dt>Age</dt><dd>${esc(p.age||"not given")}${ages.length?`<br><span class="rt">${ages.map(a=>`ch ${a[0]}: ${esc(a[1])}`).join("<br>")}</span>`:""}</dd>
@@ -351,6 +352,9 @@ function card(){
   ${p.quote?`<blockquote>${esc(p.quote)}<small>ch ${p.qch}</small></blockquote>`:""}
   ${rel?`<ul>${rel}</ul>`:""}`;
 }
+// tree tab: tapping a box or a name in its card stays in the tree
+function treeSelect(id){sel=id;card();drawTree();if(matchMedia("(max-width:900px)").matches)$("tcard").scrollIntoView({behavior:"smooth",block:"start"});}
+$("tcard").addEventListener("click",ev=>{const b=ev.target.closest("button[data-id]");if(b)treeSelect(b.dataset.id);});
 $("card").addEventListener("click",ev=>{const b=ev.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;
  if(!nodeSel.data().some(d=>d.id===id)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=id;update();}else select(id);});
 
@@ -423,7 +427,7 @@ function drawTree(){
   g.append("rect").attr("width",BW).attr("height",BH).attr("rx",p.sex==="F"?BH/2:3).attr("fill",gc(p.group)).attr("stroke",i===sel?"var(--ink)":null).attr("stroke-width",3);
   const t=g.append("text").attr("class","nm").attr("x",BW/2).attr("y",BH/2).attr("dy","0.35em").attr("text-anchor","middle").text(p.name);
   if(t.node().getComputedTextLength()>BW-10)t.text(p.label);
-  const go=()=>{setTab("net");if(!nodeSel.data().some(d=>d.id===i)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=i;update();}else select(i);graphEl.scrollIntoView({block:"center"});};
+  const go=()=>treeSelect(i);
   g.on("click",go).on("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}});});
 }
 
