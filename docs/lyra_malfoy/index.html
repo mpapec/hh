@@ -353,7 +353,7 @@ function card(){
   ${rel?`<ul>${rel}</ul>`:""}`;
 }
 // tree tab: tapping a box or a name in its card stays in the tree
-function treeSelect(id){sel=id;card();drawTree();if(matchMedia("(max-width:900px)").matches)$("tcard").scrollIntoView({behavior:"smooth",block:"start"});}
+function treeSelect(id,always){sel=id;card();drawTree();if(always||matchMedia("(max-width:900px)").matches)$("tcard").scrollIntoView({behavior:"smooth",block:"start"});}
 $("tcard").addEventListener("click",ev=>{const b=ev.target.closest("button[data-id]");if(b)treeSelect(b.dataset.id);});
 $("card").addEventListener("click",ev=>{const b=ev.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;
  if(!nodeSel.data().some(d=>d.id===id)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=id;update();}else select(id);});
@@ -368,9 +368,10 @@ function table(){
 const sortBy=th=>{const k=th.dataset.k;sortDir=k===sortK?-sortDir:(k==="men"||k==="ageN"?-1:1);sortK=k;table();};
 document.querySelector("#tbl thead").addEventListener("click",ev=>{const th=ev.target.closest("th");if(th)sortBy(th);});
 document.querySelector("#tbl thead").addEventListener("keydown",ev=>{const th=ev.target.closest("th");if(th&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();sortBy(th);}});
-document.querySelector("#tbl tbody").addEventListener("click",ev=>{const tr=ev.target.closest("tr");if(!tr)return;setTab("net");
+document.querySelector("#tbl tbody").addEventListener("click",ev=>{const tr=ev.target.closest("tr");if(!tr)return;
+ if(tab==="tree"){treeSelect(tr.dataset.id,true);return;}
  if(!nodeSel.data().some(d=>d.id===tr.dataset.id)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=tr.dataset.id;update();}else select(tr.dataset.id);
- graphEl.scrollIntoView({behavior:"smooth",block:"center"});});
+ $("card").scrollIntoView({behavior:"smooth",block:"start"});});
 
 sim.on("tick",()=>{
  const W=graphEl.clientWidth/2,H=graphEl.clientHeight/2;
