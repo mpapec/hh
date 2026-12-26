@@ -43,6 +43,9 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
 .graph{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:12px;height:min(76vh,720px);min-height:460px;overflow:hidden}
 #svg{width:100%;height:100%;display:block;touch-action:none}
+#types{gap:6px}
+#types .chip{font-size:11px;min-height:30px;padding:0 9px;gap:6px}
+#types .chip svg{width:18px}
 .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;cursor:pointer;font-size:15px}
 .chk input{width:20px;height:20px;accent-color:var(--silver)}
 .chk[hidden],.gnote[hidden]{display:none}
@@ -127,12 +130,8 @@ td.num{font-variant-numeric:tabular-nums}
   <p>All <span id="nch">174</span> chapters of <i>Lyra Malfoy</i> by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife.</p>
   <div class="controls">
    <div class="slider" id="sb">
-    <label for="ch" id="chlab">Book order: up to chapter <b id="chnum">174</b></label>
+    <label for="ch" id="chlab">Up to chapter <b id="chnum">174</b></label>
     <input id="ch" type="range" min="1" max="174" value="174" step="1">
-   </div>
-   <div class="slider" id="ss">
-    <label for="chs" id="chslab">Story order: step <b>174</b> of 174</label>
-    <input id="chs" type="range" min="1" max="174" value="174" step="1">
    </div>
    <div id="chname"></div>
   </div>
@@ -153,7 +152,7 @@ td.num{font-variant-numeric:tabular-nums}
      <button class="chip" data-f="main" aria-pressed="false">Main cast</button>
      <button class="chip" data-f="all" aria-pressed="false">Everyone</button>
     </div>
-    <label class="chk" id="famwrap"><input type="checkbox" id="fam"> + family</label>
+    <label class="chk" id="famwrap"><input type="checkbox" id="fam" checked> + family</label>
     <div class="chips" id="types"></div>
    </div>
    <div class="stage">
@@ -183,7 +182,7 @@ td.num{font-variant-numeric:tabular-nums}
   </div>
   <div class="notes">
    <p><b>Ages</b> are what the book states or clearly implies, with the chapter in the character card. Where it gives none, the age is blank or "adult".</p>
-   <p><b>The chapters are not in time order.</b> They're dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different years, some long after the war. The "Book order" slider shows what the book has revealed by chapter N. The "Story order" slider sorts the chapters by when they happen in the story (essays first, then ancient past, school years, the war, just after the war, years later), keeping book order within each era. Whichever slider you moved last sets the view.</p>
+   <p><b>The chapters are not in time order.</b> They're dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different years, some long after the war. The slider shows what the book has revealed by chapter N, not where the story's clock stands.</p>
    <p><b>Mentions</b> count names and their common forms in chapters 1 to N. They set the size of each name. "Main cast" shows the 30 most mentioned characters.</p>
    <p>Characters, relationships and family ties were extracted from the book text with AI help and checked against it; treat small details as approximate.</p>
   </div>
@@ -232,13 +231,13 @@ const ERAS=D.eras||[], chera=D.chera||CH.map(()=>0);
 let ord="book", order=[], pos=[], cum={}, fpos={};
 const inN=ch=>pos[ch]<=N;
 const storyOrder=CH.map((_,i)=>i+1).sort((a,b)=>chera[a-1]-chera[b-1]||a-b);
-$("chs").max=NCH; $("chs").value=NCH;
+
 
 function setOrder(o){ord=o;
  order=CH.map((_,i)=>i+1); if(o==="story")order.sort((a,b)=>chera[a-1]-chera[b-1]||a-b);
  pos=[];order.forEach((c,i)=>pos[c]=i+1);
  cum={};fpos={};D.people.forEach(p=>{let a=0;cum[p.id]=order.map(c=>a+=p.men[c-1]);fpos[p.id]=Math.min(pos[p.first]||1e9,...order.map((c,i)=>p.men[c-1]?i+1:1e9));});
- $("sb").classList.toggle("off",o!=="book"); $("ss").classList.toggle("off",o!=="story");
+
 }
 const men = (id,n)=>cum[id][n-1]||0;
 D.people.forEach(p=>{p.ageN=parseFloat(String(p.age).replace(/[^\d.]/g,""))||(p.age==="adult"?40:-1); p.groupL=(G[p.group]||G.other).label;});
@@ -325,8 +324,8 @@ function visibleSet(){
 
 function update(){
  const c=order[N-1];
- if(ord==="book")$("chlab").innerHTML=`Book order: up to chapter <b>${N}</b>`; else $("chslab").innerHTML=`Story order: step <b>${N}</b> of ${NCH}`;
- $("chname").textContent=`${ord==="book"?"Book":"Story"} order · ch ${c} "${CH[c-1]}" · ${ERAS[chera[c-1]]||""}`;
+ $("chlab").innerHTML=`Up to chapter <b>${N}</b>`;
+ $("chname").textContent=`ch ${c} "${CH[c-1]}" · ${ERAS[chera[c-1]]||""}`;
 
  const vis=visibleSet(), vs=new Set(vis.map(d=>d.id));
  const vl=links.filter(l=>{const s=stageAt(l.e,N);if(!s||!on[s[1]]||!vs.has(l.e[0])||!vs.has(l.e[1]))return false;
@@ -426,7 +425,6 @@ sim.on("tick",()=>{
 function fit(){const w=graphEl.clientWidth,h=graphEl.clientHeight;if(!w)return;svg.attr("viewBox",`${-w/2} ${-h/2} ${w} ${h}`);pin();sim.alpha(.4).restart();}
 const ro=new ResizeObserver(fit); ro.observe(graphEl);
 $("ch").addEventListener("input",ev=>{if(ord!=="book")setOrder("book");N=+ev.target.value;update();});
-$("chs").addEventListener("input",ev=>{if(ord!=="story")setOrder("story");N=+ev.target.value;update();});
 
 // family tree: each family drawn separately, stacked; distant ancestors listed as text
 function drawTree(){
