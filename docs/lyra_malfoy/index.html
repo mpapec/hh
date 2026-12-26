@@ -49,7 +49,6 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 .gnote{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:80%;text-align:center;font-size:14px;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
 .node.rel .shape{fill-opacity:.2;stroke-width:2.5px;stroke-dasharray:5 3}
 .node.rel .nm{fill:var(--ink)}
-.node.dim.rel .shape,.node.dim.rel .nm{opacity:.6}
 #zall{position:absolute;left:8px;top:8px;background:var(--bg)}
 #zall[hidden]{display:none}
 .node.gone,.link.gone{display:none}
@@ -79,7 +78,7 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 .node{cursor:pointer;outline:none}
 .node:focus-visible .shape{stroke:var(--silver);stroke-width:3px;stroke-dasharray:3 3}
 .node.sel .shape{stroke:var(--ink);stroke-width:3px}
-.node.dim .shape,.node.dim .nm{opacity:.28}
+.node.dim .shape{opacity:.85}
 .link{fill:none;pointer-events:none}
 .hit{fill:none;stroke:transparent;stroke-width:16px;cursor:pointer}
 .link.dim{opacity:.12}
@@ -149,12 +148,12 @@ td.num{font-variant-numeric:tabular-nums}
   <div id="net">
    <div class="controls" style="margin-top:0">
     <div class="seg" id="focus" aria-label="Who to show">
-     <button class="chip" data-f="core" aria-pressed="true">Lyra &amp; Harry</button>
+     <button class="chip" data-f="chap" aria-pressed="true">This chapter</button>
+     <button class="chip" data-f="core" aria-pressed="false">Lyra &amp; Harry</button>
      <button class="chip" data-f="main" aria-pressed="false">Main cast</button>
      <button class="chip" data-f="all" aria-pressed="false">Everyone</button>
-     <button class="chip" data-f="chap" aria-pressed="false">This chapter</button>
     </div>
-    <label class="chk" id="famwrap" hidden><input type="checkbox" id="fam"> + family</label>
+    <label class="chk" id="famwrap"><input type="checkbox" id="fam"> + family</label>
     <div class="chips" id="types"></div>
    </div>
    <div class="stage">
@@ -245,7 +244,7 @@ const men = (id,n)=>cum[id][n-1]||0;
 D.people.forEach(p=>{p.ageN=parseFloat(String(p.age).replace(/[^\d.]/g,""))||(p.age==="adult"?40:-1); p.groupL=(G[p.group]||G.other).label;});
 const stageAt=(e,n)=>{let s=null;for(const st of e[2]) if(pos[st[0]]<=n&&(!s||pos[st[0]]>pos[s[0]])) s=st; return s;};
 
-let N=NCH, sel="lyra", focus="core", tab="tree";
+let N=NCH, sel="lyra", focus="chap", tab="tree";
 const on=Object.fromEntries(Object.keys(TYPES).map(k=>[k,true]));
 
 // controls
@@ -485,7 +484,7 @@ function exportSvg(el,name,title){
  c.querySelectorAll("*").forEach(n=>{for(const a of ["fill","stroke","style"]){const val=n.getAttribute(a);if(val&&val.includes("var("))n.setAttribute(a,v(val));}});
  c.querySelectorAll(".hit").forEach(n=>n.remove());
  const ns="http://www.w3.org/2000/svg", st=document.createElementNS(ns,"style");
- st.textContent=`.nm{fill:#0d1714;font:600 13px Inter,Arial,sans-serif}.dim .shape,.dim .nm{opacity:.28}.link.dim{opacity:.12}`;
+ st.textContent=`.nm{fill:#0d1714;font:600 13px Inter,Arial,sans-serif}.dim .shape{opacity:.85}.link.dim{opacity:.12}`;
  const bg=document.createElementNS(ns,"rect"); bg.setAttribute("x",x0);bg.setAttribute("y",y0-40);bg.setAttribute("width",w);bg.setAttribute("height",h+40);bg.setAttribute("fill",cs.getPropertyValue("--bg2").trim());
  const t=document.createElementNS(ns,"text"); t.setAttribute("x",x0+16);t.setAttribute("y",y0-14);t.setAttribute("fill",cs.getPropertyValue("--ink").trim());t.setAttribute("style","font:700 20px Georgia,serif");t.textContent=title;
  c.prepend(st,bg,t);
