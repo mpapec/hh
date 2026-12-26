@@ -108,8 +108,8 @@ td.num{font-variant-numeric:tabular-nums}
    </div>
   </div>
   <div class="tabs" role="tablist">
-   <button class="tab" role="tab" id="t-tree" aria-selected="false">Family tree</button>
-   <button class="tab" role="tab" id="t-net" aria-selected="true">Network</button>
+   <button class="tab" role="tab" id="t-tree" aria-selected="true">Family tree</button>
+   <button class="tab" role="tab" id="t-net" aria-selected="false">Network</button>
   </div>
  </div>
 </header>
@@ -201,7 +201,7 @@ const men = (id,n)=>cum[id][n-1]||0;
 D.people.forEach(p=>{p.ageN=parseFloat(String(p.age).replace(/[^\d.]/g,""))||(p.age==="adult"?40:-1); p.groupL=(G[p.group]||G.other).label;});
 const stageAt=(e,n)=>{let s=null;for(const st of e[2]) if(st[0]<=n) s=st; return s;};
 
-let N=NCH, sel="lyra", focus="core", tab="net";
+let N=NCH, sel="lyra", focus="core", tab="tree";
 const on=Object.fromEntries(Object.keys(TYPES).map(k=>[k,true]));
 
 // controls
@@ -215,7 +215,7 @@ $("key").innerHTML=Object.entries(G).filter(([k])=>usedGroups.includes(k)).map((
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Male</span>`+
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/></svg>Other / unknown</span>`+
  `<span>Bigger name = more mentions</span>`;
-const setTab=t=>{tab=t;$("t-net").setAttribute("aria-selected",t==="net");$("t-tree").setAttribute("aria-selected",t==="tree");$("net").style.display=t==="net"?"":"none";$("tree").style.display=t==="tree"?"block":"none";if(t==="tree")drawTree();else fit();};
+const setTab=t=>{tab=t;$("t-net").setAttribute("aria-selected",t==="net");$("t-tree").setAttribute("aria-selected",t==="tree");$("net").style.display=t==="net"?"":"none";$("tree").style.display=t==="tree"?"block":"none";if(t==="tree")drawTree();else{fit();update();}};
 $("t-net").onclick=()=>setTab("net"); $("t-tree").onclick=()=>setTab("tree");
 
 // graph
@@ -414,7 +414,7 @@ function exportSvg(el,name,title){
 $("dl-net").onclick=()=>exportSvg($("svg"),`lyra-malfoy-network-ch${N}.svg`,`Lyra Malfoy: who's who, chapters 1–${N}`);
 $("dl-tree").onclick=()=>exportSvg($("tsvg"),`lyra-malfoy-family-ch${N}.svg`,`Lyra Malfoy: family tree, chapters 1–${N}`);
 
-update();
+update(); setTab("tree");
 }
 }
 </script>
