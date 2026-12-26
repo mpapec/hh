@@ -196,7 +196,7 @@ td.num{font-variant-numeric:tabular-nums}
 <script>
 // start loading data right away, with real progress and time left
 window.DATA_P=(async()=>{
- const total=59403, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
+ const total=59654, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
  const r=await fetch("data.json"); if(!r.ok) throw new Error("HTTP "+r.status);
  const rd=r.body.getReader(), parts=[]; let got=0;
  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
@@ -248,6 +248,7 @@ D.people.forEach(p=>{p.ageN=parseFloat(String(p.age).replace(/[^\d.]/g,""))||(p.
 const stageAt=(e,n)=>{let s=null;for(const st of e[2]) if(pos[st[0]]<=n&&(!s||pos[st[0]]>=pos[s[0]])) s=st; return s;};
 
 const P1="kay", P2="azazel";
+const TREE_SIDE=new Set(["vishnu"]); // families drawn beside the previous family instead of below it
 let N=NCH, sel=P1, focus="chap", tab="tree";
 const on=Object.fromEntries(Object.keys(TYPES).map(k=>[k,true]));
 
@@ -450,7 +451,7 @@ function drawTree(){
  const comp={};let nc=0;ids.forEach(i=>{if(comp[i]!=null)return;const st=[i];comp[i]=nc;while(st.length){const x=st.pop();[...par[x],...kids[x],...sp[x],...sib[x]].forEach(y=>{if(comp[y]==null){comp[y]=nc;st.push(y);}});}nc++;});
  const groups=[...Array(nc)].map((_,k)=>ids.filter(i=>comp[i]===k)).sort((a,b)=>Math.max(...b.map(i=>men(i,N)))-Math.max(...a.map(i=>men(i,N))));
  const BW=104,BH=30,GAP=12,VG=78,PAD=16;
- const X={},Y={};let y0=PAD,maxW=0;const frames=[];
+ const X={},Y={};let y0=PAD,maxW=0,prevY0=PAD,prevRight=0;const frames=[];
  groups.forEach(g=>{
   const gen={};g.forEach(i=>gen[i]=0);
   for(let it=0;it<40;it++){let ch=false;g.forEach(i=>{par[i].forEach(p=>{if(gen[i]<gen[p]+1){gen[i]=gen[p]+1;ch=true;}});[...sp[i],...sib[i]].forEach(s=>{if(gen[s]<gen[i]){gen[s]=gen[i];ch=true;}});});if(!ch)break;}
@@ -486,7 +487,12 @@ function drawTree(){
     const restOf=(l,ids)=>{const r=[...rows[l]].sort((a,b)=>X[a]-X[b]),from=Math.min(...ids.map(i=>r.indexOf(i)));return r.slice(from);};
     if(tryMove(ps,d)||tryMove(cu,-d)||(d>0&&tryMove(restOf(gen[ps[0]],ps),d))||(d<0&&tryMove(restOf(gen[cs[0]],cu),-d)))moved=true;});
    if(!moved)break;}
-  const w=d3.max(g,i=>X[i])+BW+PAD;maxW=Math.max(maxW,w);frames.push(y0);y0+=lv.length*VG+18;
+  if(frames.length&&g.some(i=>TREE_SIDE.has(i))){ // this family goes beside the previous one, same height
+   const dx=prevRight+3*GAP-PAD,dy=prevY0-y0;g.forEach(i=>{X[i]+=dx;Y[i]+=dy;});
+   const w=d3.max(g,i=>X[i])+BW+PAD;maxW=Math.max(maxW,w);prevRight=w-PAD;y0=Math.max(y0,prevY0+lv.length*VG+18);
+  }else{
+   const w=d3.max(g,i=>X[i])+BW+PAD;maxW=Math.max(maxW,w);prevY0=y0;prevRight=w-PAD;frames.push(y0);y0+=lv.length*VG+18;
+  }
  });
  tsvg.attr("width",maxW).attr("height",y0);
  const lines=tsvg.append("g"),boxes=tsvg.append("g"),midX=i=>X[i]+BW/2;
