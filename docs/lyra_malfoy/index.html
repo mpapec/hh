@@ -43,6 +43,12 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
 .graph{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:12px;height:min(76vh,720px);min-height:460px;overflow:hidden}
 #svg{width:100%;height:100%;display:block;touch-action:none}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;cursor:pointer;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--silver)}
+.chk[hidden],.gnote[hidden]{display:none}
+.gnote{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:80%;text-align:center;font-size:14px;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.node.rel .shape{opacity:.65;stroke:var(--ink);stroke-width:1.5px;stroke-dasharray:2 3}
+.node.rel .nm{opacity:.75}
 #zall{position:absolute;left:8px;top:8px;background:var(--bg)}
 #zall[hidden]{display:none}
 .node.gone,.link.gone{display:none}
@@ -145,11 +151,13 @@ td.num{font-variant-numeric:tabular-nums}
      <button class="chip" data-f="core" aria-pressed="true">Lyra &amp; Harry</button>
      <button class="chip" data-f="main" aria-pressed="false">Main cast</button>
      <button class="chip" data-f="all" aria-pressed="false">Everyone</button>
+     <button class="chip" data-f="chap" aria-pressed="false">This chapter</button>
     </div>
+    <label class="chk" id="famwrap" hidden><input type="checkbox" id="fam"> + family</label>
     <div class="chips" id="types"></div>
    </div>
    <div class="stage">
-    <div class="graph"><svg id="svg" role="img" aria-label="Character relationship network"></svg><div class="pop" id="pop" role="dialog"></div><button class="chip" id="zall" hidden>← Show everyone</button><div class="hint" id="hint">Tap a name to see only their ties · tap empty space to see everyone again</div></div>
+    <div class="graph"><svg id="svg" role="img" aria-label="Character relationship network"></svg><div class="pop" id="pop" role="dialog"></div><div class="gnote" id="gnote" hidden></div><button class="chip" id="zall" hidden>← Show everyone</button><div class="hint" id="hint">Tap a name to see only their ties · tap empty space to see everyone again</div></div>
     <aside class="card" id="card" aria-live="polite"></aside>
    </div>
    <div class="key" id="key"></div>
@@ -243,7 +251,8 @@ const on=Object.fromEntries(Object.keys(TYPES).map(k=>[k,true]));
 const lineSvg=t=>`<svg width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" stroke="${TYPES[t].c}" stroke-width="${Math.min(TYPES[t].w,3)}" ${TYPES[t].dash?`stroke-dasharray="${TYPES[t].dash}"`:""} stroke-linecap="round"/></svg>`;
 $("types").innerHTML=Object.keys(TYPES).map(t=>`<button class="chip" data-t="${t}" aria-pressed="true">${lineSvg(t)}${TYPES[t].label}</button>`).join("");
 $("types").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;on[b.dataset.t]=!on[b.dataset.t];b.setAttribute("aria-pressed",on[b.dataset.t]);update();});
-$("focus").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;focus=b.dataset.f;$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));update();});
+$("focus").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;focus=b.dataset.f;$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));$("famwrap").hidden=focus!=="chap";update();});
+$("fam").addEventListener("change",()=>update());
 const usedGroups=[...new Set(D.people.map(p=>p.group))];
 $("key").innerHTML=Object.entries(G).filter(([k])=>usedGroups.includes(k)).map(([k,g])=>`<span><i class="dot" style="background:${gc(k)}"></i>${esc(g.label)}</span>`).join("")+
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Female</span>`+
@@ -303,6 +312,10 @@ function shape(g){g.each(function(d){
 
 function visibleSet(){
  let vis=nodes.filter(d=>fpos[d.id]<=N);
+ nodes.forEach(d=>d.rel=false);
+ if(focus==="chap"){const c=order[N-1], inCh=new Set(vis.filter(d=>d.men[c-1]>0).map(d=>d.id)), all=new Set(inCh);
+  if($("fam").checked)D.family.forEach(([k,a,b,ch])=>{if(k==="ancestor"||!inN(ch))return;if(inCh.has(a)&&!inCh.has(b))all.add(b);if(inCh.has(b)&&!inCh.has(a))all.add(a);});
+  vis=vis.filter(d=>all.has(d.id)); vis.forEach(d=>d.rel=!inCh.has(d.id)); return vis;}
  const wide=graphEl.clientWidth>700, top=(arr,n)=>new Set([...arr].sort((a,b)=>men(b.id,N)-men(a.id,N)).slice(0,n).map(d=>d.id).concat(["lyra","harry"]));
  if(focus==="main"){const t=top(vis,wide?35:20);vis=vis.filter(d=>t.has(d.id));}
  if(focus==="core"){const ok=new Set();links.forEach(l=>{const s=stageAt(l.e,N);if(!s||!on[s[1]])return;if(l.e[0]==="lyra"||l.e[0]==="harry")ok.add(l.e[1]);if(l.e[1]==="lyra"||l.e[1]==="harry")ok.add(l.e[0]);});
@@ -330,7 +343,11 @@ function update(){
    .on("drag",(ev,d)=>{d.fx=ev.x;d.fy=ev.y;}).on("end",(ev,d)=>{if(!ev.active)sim.alphaTarget(0);if(d.id!=="lyra"&&d.id!=="harry"){d.fx=null;d.fy=null;}}));
   return g;});
  nodeSel.call(shape); pin();
- if(!vs.has(sel))sel="lyra";
+ if(!vs.has(sel))sel=vs.has("lyra")||!vis.length?"lyra":[...vis].sort((a,b)=>men(b.id,N)-men(a.id,N))[0].id;
+ nodeSel.classed("rel",d=>d.rel);
+ const c0=order[N-1], nIn=vis.filter(d=>!d.rel).length;
+ $("gnote").hidden=focus!=="chap"||nIn>=3;
+ $("gnote").textContent=nIn===0?`Chapter ${c0} mentions none of the listed characters.`:`Chapter ${c0} mentions only ${vis.filter(d=>!d.rel).map(d=>d.label).join(" and ")}.`;
  curVis=vis; curVl=vl; sim.force("r",null); sim.force("x").strength(.12); sim.force("y").strength(.12);
  sim.nodes(vis); sim.force("link").links(vl); sim.force("collide").radius(d=>rad(d)+5); sim.alpha(.6).restart();
  hidePop(); if(iso){iso=false;nodes.forEach(d=>{if(d.id!=="lyra"&&d.id!=="harry"){d.fx=null;d.fy=null;}});pin();} $("zall").hidden=true; highlight(); card(); table(); if(tab==="tree")drawTree();
@@ -373,7 +390,7 @@ function card(){
   <dl><dt>Sex</dt><dd>${p.sex==="F"?"Female":p.sex==="M"?"Male":"Unknown"}</dd>
   <dt>Age</dt><dd>${esc(p.age||"not given")}${ages.length?`<br><span class="rt">${ages.map(a=>`ch ${a[0]}: ${esc(a[1])}`).join("<br>")}</span>`:""}</dd>
   ${p.species&&p.species!=="human"?`<dt>Species</dt><dd>${esc(p.species)}</dd>`:""}
-  <dt>House</dt><dd>${esc(p.house||"—")}</dd><dt>Fate</dt><dd>${esc(p.fate)}</dd>${p.aka&&p.aka.length?`<dt>Also known as</dt><dd>${p.aka.map(esc).join(", ")}</dd>`:""}<dt>Mentions</dt><dd>${men(p.id,N)} ${ord==="book"?`in ch 1–${N}`:`in the first ${N} chapters by story order`}</dd></dl>
+  <dt>House</dt><dd>${esc(p.house||"—")}</dd><dt>Fate</dt><dd>${esc(p.fate)}</dd>${p.aka&&p.aka.length?`<dt>Also known as</dt><dd>${p.aka.map(esc).join(", ")}</dd>`:""}${focus==="chap"?`<dt>This chapter</dt><dd>${p.men[order[N-1]-1]?`mentioned ${p.men[order[N-1]-1]} time${p.men[order[N-1]-1]===1?"":"s"} in ch ${order[N-1]}`:"not mentioned; shown as family"}</dd>`:""}<dt>Mentions</dt><dd>${men(p.id,N)} ${ord==="book"?`in ch 1–${N}`:`in the first ${N} chapters by story order`}</dd></dl>
   <div>${esc(p.role)}</div>
   ${p.quote?`<blockquote>${esc(p.quote)}<small>ch ${p.qch}</small></blockquote>`:""}
   ${rel?`<ul>${rel}</ul>`:""}`;
