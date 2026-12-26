@@ -157,7 +157,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
    - One sentence: "All 174 chapters of *Lyra Malfoy* by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife."
    - **One chapter slider** (1–174, starts at 174) labelled "Up to chapter **N**".
    - A line below it: `ch N "Title" · <era name>`.
-   - Two tabs, in this order: **Family tree** (selected, shown on load) and **Network**. They are big, clearly separate buttons: each takes half the width (max 280px), 52px tall, 14px rounded corners, 17px text, with a 10px gap. The selected tab is filled `--accent` with dark text; the other is `--bg2` with a 2px `--line` border.
+   - Two tabs, in this order: **Family tree** (selected, shown on load) and **Network**. They are big: each takes half the width (max 280px), 52px tall, 19px text, 10px gap, a 1px `--line` rule under the row. The selected tab has `--ink` text and a 4px `--accent` underline; the other has `--ink2` text and no fill or border.
 2. **Loader**, shown until the data arrives. It streams `data.json` with `fetch` + `body.getReader()` and computes progress from a hard-coded total byte size; update that number whenever `data.json` changes. It shows a progress bar and "Loading the book's data: X of Y KB, about N s left". Put this script before the d3 script tag so loading starts immediately, and expose the promise as `window.DATA_P`. On failure it shows "Couldn't load the data: …".
 3. **Family tree tab**
    - **Note:** "Blood and marriage ties stated in the book up to the chosen chapter. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card."
@@ -233,6 +233,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
   - The visible people are laid out in a ring around them (the selected person is fixed at 0,0, others get a `forceRadial` at 36% of the smaller side, strength 0.9, starting on the ring sorted by group).
   - A **"← Show everyone"** chip appears in the graph's top-left corner. It, or tapping empty space in the graph, restores everyone and the normal forces.
 - **When not isolated:** lines not touching the selected person are faded (opacity 0.12). Other boxes are only slightly faded (shape opacity 0.85, names untouched), so every name stays readable. The selected box gets a 3px `--ink` outline.
+- **Who can appear at all:** a person shows up in the graph only when they were revealed by chapter N **and** at least one of their relationships (any type, including the family-tie lines) has started by chapter N. Lyra and Harry are always shown. So at chapter 1, an essay that names 12 characters, every view shows just Lyra and Harry. The table still lists everyone revealed.
 - **Views:**
   - **This chapter:** the people mentioned in chapter N itself.
     - **With "+ family":** their parents, spouses, children and siblings (not ancestors) are added, if revealed. They are drawn as relatives: a light fill (fill-opacity 0.2), a dashed outline "5 3" 2.5px in their **group colour**, and the name in `--ink`.
