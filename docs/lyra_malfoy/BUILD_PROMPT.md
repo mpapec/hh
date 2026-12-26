@@ -141,7 +141,7 @@ One self-contained HTML file. It loads `data.json` from the same folder and d3 7
 - **Accents:** `--silver:#cfd8dc --accent:#ff8fa3 --hostile:#39ff14` (fluorescent green)
 - **Group colours:**
   1. `#338ced`
-  2. `#e76624`
+  2. `#c98262` (muted terracotta; the original #e76624 was too strong)
   3. `#00a888`
   4. `#d28e05`
   5. `#e24d8b`
