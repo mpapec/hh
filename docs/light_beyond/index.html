@@ -183,10 +183,11 @@ td.num{font-variant-numeric:tabular-nums}
    </tr></thead><tbody></tbody></table>
   </div>
   <div class="notes">
+   <p><b>Gods</b>, including souls who reach godhood in the book, are listed with their title, Lord or Lady.</p>
    <p><b>Ages</b> are what the book states or clearly implies, with the chapter in the character card. Most characters are Gods, angels or old souls, so they show "ancient" or nothing.</p>
    <p><b>The chapters run roughly in time order:</b> from the creation of souls and the astral nursery, through the ancient world, Christ and the Roman era, the Middle Ages, up to the French and American revolutions. The era is shown next to the chapter title. Chapter 1 is the author's introduction. Most of the story takes place in Heaven, watching Earth.</p>
    <p><b>Mentions</b> count names and their common forms in chapters 1 to N. They set the size of each name. "Main cast" shows the 22 most mentioned characters (14 on phones).</p>
-   <p><b>Family</b> includes spiritual kinship the book states outright, such as Shiva calling Azazel "my son" or Lakshmi revealing herself as Christ's mother. Earthly families of souls (Berfrid's, Zina's) are included too.</p>
+   <p><b>Family</b> includes spiritual kinship the book states outright, such as Shakti calling Yeshe Tsogyal and Mandarava her daughters, or Christ being the son of Vishnu and Lakshmi. Kay, Azazel, Zina and Buddha are shown as couples without parents, although the Gods who raised them are sometimes called Father and Mother. Earthly families of souls (Berfrid's, Zina's) are included too.</p>
    <p>Characters, relationships and family ties were extracted from the book text with AI help and checked against it; treat small details as approximate.</p>
   </div>
  </div>
@@ -195,7 +196,7 @@ td.num{font-variant-numeric:tabular-nums}
 <script>
 // start loading data right away, with real progress and time left
 window.DATA_P=(async()=>{
- const total=59279, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
+ const total=59403, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
  const r=await fetch("data.json"); if(!r.ok) throw new Error("HTTP "+r.status);
  const rd=r.body.getReader(), parts=[]; let got=0;
  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
@@ -506,6 +507,7 @@ function drawTree(){
   g.append("rect").attr("width",BW).attr("height",BH).attr("rx",p.sex==="F"?BH/2:3).attr("fill",gc(p.group)).attr("stroke",i===sel?"var(--ink)":null).attr("stroke-width",3);
   const t=g.append("text").attr("class","nm").attr("x",BW/2).attr("y",BH/2).attr("dy","0.35em").attr("text-anchor","middle").text(p.name);
   if(t.node().getComputedTextLength()>BW-10)t.text(p.label);
+  {const L=t.node().getComputedTextLength();if(L>BW-8){const fs=parseFloat(getComputedStyle(t.node()).fontSize)||13;t.style("font-size",(fs*(BW-8)/L).toFixed(1)+"px");}}
   const go=()=>treeSelect(i);
   g.on("click",go).on("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}});});
 }
