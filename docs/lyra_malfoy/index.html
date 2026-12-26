@@ -27,6 +27,8 @@ header p{color:var(--ink2);margin:8px 0 0;max-width:70ch}
 .slider label{white-space:nowrap;color:var(--ink2);font-size:14px}
 input[type=range]{flex:1 1 200px;accent-color:var(--silver);height:44px}
 #chname{font-weight:600}
+.slider.off{opacity:.5}
+.slider .eras{flex:1 1 100%}
 .chips,.seg{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=false]{opacity:.45}
@@ -114,16 +116,15 @@ td.num{font-variant-numeric:tabular-nums}
   <h1>Lyra Malfoy: who's who</h1>
   <p>All <span id="nch">174</span> chapters of <i>Lyra Malfoy</i> by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife.</p>
   <div class="controls">
-   <div class="seg" id="order" aria-label="Slider order">
-    <button class="chip" data-o="book" aria-pressed="true">Book order</button>
-    <button class="chip" data-o="story" aria-pressed="false">Story order</button>
-   </div>
-   <div class="eras" id="eras" aria-hidden="true"></div>
-   <div class="slider">
-    <label for="ch" id="chlab">Up to chapter <b id="chnum">174</b></label>
+   <div class="slider" id="sb">
+    <label for="ch" id="chlab">Book order: up to chapter <b id="chnum">174</b></label>
     <input id="ch" type="range" min="1" max="174" value="174" step="1">
-    <span id="chname"></span>
    </div>
+   <div class="slider" id="ss">
+    <label for="chs" id="chslab">Story order: step <b>174</b> of 174</label>
+    <input id="chs" type="range" min="1" max="174" value="174" step="1">
+   </div>
+   <div id="chname"></div>
   </div>
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="t-tree" aria-selected="true">Family tree</button>
@@ -160,14 +161,6 @@ td.num{font-variant-numeric:tabular-nums}
  </div>
 </main>
 
-<section class="band" style="padding-top:0" id="lhsec">
- <div class="wrap">
-  <h2>Lyra and Harry, stage by stage</h2>
-  <p class="notes" style="margin-top:0">In story order, from first meeting to family life. Moments the slider hasn't reached yet are faded.</p>
-  <div class="lhwrap"><button class="chip lhnav" id="lhprev" aria-label="Previous">‹</button><div class="lh" id="lh"></div><button class="chip lhnav" id="lhnext" aria-label="Next">›</button></div>
- </div>
-</section>
-
 <section class="band" style="padding-top:0">
  <div class="wrap">
   <h2>Characters</h2>
@@ -178,7 +171,7 @@ td.num{font-variant-numeric:tabular-nums}
   </div>
   <div class="notes">
    <p><b>Ages</b> are what the book states or clearly implies, with the chapter in the character card. Where it gives none, the age is blank or "adult".</p>
-   <p><b>The chapters are not in time order.</b> They're dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different years, some long after the war. "Book order" shows what the book has revealed by chapter N. "Story order" sorts the chapters by when they happen in the story (essays first, then ancient past, school years, the war, just after the war, years later) and keeps book order within each era.</p>
+   <p><b>The chapters are not in time order.</b> They're dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different years, some long after the war. The "Book order" slider shows what the book has revealed by chapter N. The "Story order" slider sorts the chapters by when they happen in the story (essays first, then ancient past, school years, the war, just after the war, years later), keeping book order within each era. Whichever slider you moved last sets the view.</p>
    <p><b>Mentions</b> count names and their common forms in chapters 1 to N. They set the size of each name. "Main cast" shows the 30 most mentioned characters.</p>
    <p>Characters, relationships and family ties were extracted from the book text with AI help and checked against it; treat small details as approximate.</p>
   </div>
@@ -226,11 +219,14 @@ const byId = Object.fromEntries(D.people.map(p=>[p.id,p]));
 const ERAS=D.eras||[], chera=D.chera||CH.map(()=>0);
 let ord="book", order=[], pos=[], cum={}, fpos={};
 const inN=ch=>pos[ch]<=N;
+const storyOrder=CH.map((_,i)=>i+1).sort((a,b)=>chera[a-1]-chera[b-1]||a-b);
+$("chs").max=NCH; $("chs").value=NCH;
+
 function setOrder(o){ord=o;
  order=CH.map((_,i)=>i+1); if(o==="story")order.sort((a,b)=>chera[a-1]-chera[b-1]||a-b);
  pos=[];order.forEach((c,i)=>pos[c]=i+1);
  cum={};fpos={};D.people.forEach(p=>{let a=0;cum[p.id]=order.map(c=>a+=p.men[c-1]);fpos[p.id]=Math.min(pos[p.first]||1e9,...order.map((c,i)=>p.men[c-1]?i+1:1e9));});
- $("eras").innerHTML=o==="story"?ERAS.map((e,k)=>`<span style="--n:${chera.filter(x=>x===k).length}" data-k="${k}">${esc(e)}</span>`).join(""):"";
+ $("sb").classList.toggle("off",o!=="book"); $("ss").classList.toggle("off",o!=="story");
 }
 const men = (id,n)=>cum[id][n-1]||0;
 D.people.forEach(p=>{p.ageN=parseFloat(String(p.age).replace(/[^\d.]/g,""))||(p.age==="adult"?40:-1); p.groupL=(G[p.group]||G.other).label;});
@@ -292,9 +288,9 @@ function visibleSet(){
 
 function update(){
  const c=order[N-1];
- $("chlab").innerHTML=ord==="book"?`Up to chapter <b id="chnum">${N}</b>`:`Story step <b id="chnum">${N}</b> of ${NCH}`;
- $("chname").textContent=`ch ${c} "${CH[c-1]}" · ${ERAS[chera[c-1]]||""}`;
- $("eras").querySelectorAll("span").forEach(sp=>{const k=+sp.dataset.k;sp.className=k===chera[c-1]?"on":k<chera[c-1]?"done":"";});
+ if(ord==="book")$("chlab").innerHTML=`Book order: up to chapter <b>${N}</b>`; else $("chslab").innerHTML=`Story order: step <b>${N}</b> of ${NCH}`;
+ $("chname").textContent=`${ord==="book"?"Book":"Story"} order · ch ${c} "${CH[c-1]}" · ${ERAS[chera[c-1]]||""}`;
+
  const vis=visibleSet(), vs=new Set(vis.map(d=>d.id));
  const vl=links.filter(l=>{const s=stageAt(l.e,N);if(!s||!on[s[1]]||!vs.has(l.e[0])||!vs.has(l.e[1]))return false;
    if(focus==="core")return ["lyra","harry"].includes(l.e[0])||["lyra","harry"].includes(l.e[1]);return true;});
@@ -312,7 +308,7 @@ function update(){
  nodeSel.call(shape); pin();
  if(!vs.has(sel))sel="lyra";
  sim.nodes(vis); sim.force("link").links(vl); sim.force("collide").radius(d=>rad(d)+5); sim.alpha(.6).restart();
- hidePop(); highlight(); card(); table(); if(tab==="tree")drawTree(); if(typeof drawLH==="function")drawLH();
+ hidePop(); highlight(); card(); table(); if(tab==="tree")drawTree();
 }
 
 function pin(){const L=nById.lyra,H=nById.harry;L.fx=-((L.w||90)/2+10);L.fy=0;H.fx=(H.w||90)/2+10;H.fy=0;}
@@ -381,7 +377,8 @@ sim.on("tick",()=>{
 });
 function fit(){const w=graphEl.clientWidth,h=graphEl.clientHeight;if(!w)return;svg.attr("viewBox",`${-w/2} ${-h/2} ${w} ${h}`);pin();sim.alpha(.4).restart();}
 const ro=new ResizeObserver(fit); ro.observe(graphEl);
-$("ch").addEventListener("input",ev=>{N=+ev.target.value;update();});
+$("ch").addEventListener("input",ev=>{if(ord!=="book")setOrder("book");N=+ev.target.value;update();});
+$("chs").addEventListener("input",ev=>{if(ord!=="story")setOrder("story");N=+ev.target.value;update();});
 
 // family tree: each family drawn separately, stacked; distant ancestors listed as text
 function drawTree(){
@@ -451,13 +448,6 @@ function exportSvg(el,name,title){
 $("dl-net").onclick=()=>exportSvg($("svg"),`lyra-malfoy-network-${ord}-${N}.svg`,`Lyra Malfoy: who's who, ${ord==="book"?`chapters 1–${N}`:`story step ${N} of ${NCH}`}`);
 $("dl-tree").onclick=()=>exportSvg($("tsvg"),`lyra-malfoy-family-${ord}-${N}.svg`,`Lyra Malfoy: family tree, ${ord==="book"?`chapters 1–${N}`:`story step ${N} of ${NCH}`}`);
 
-// Lyra & Harry strip
-const LH=D.lyraharry||[];
-if(!LH.length)$("lhsec").remove();
-function drawLH(){if(!LH.length)return;$("lh").innerHTML=LH.map(m=>`<article class="${inN(m.ch)?"":"later"}"><div class="w">${TYPES[m.type]?lineSvg(m.type):""}${esc(m.when)} · ch ${m.ch}</div><h3>${esc(m.title)}</h3><blockquote>“${esc(m.quote)}”${m.who&&m.who!=="narration"?` <small>— ${esc(m.who)}</small>`:""}</blockquote><p>${esc(m.note)}</p></article>`).join("");}
-const lhStep=d=>{const el=$("lh"),w=el.querySelector("article")?.offsetWidth||300;el.scrollBy({left:d*(w+12),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
-if(LH.length){$("lhprev").onclick=()=>lhStep(-1);$("lhnext").onclick=()=>lhStep(1);$("lh").addEventListener("keydown",ev=>{if(ev.key==="ArrowLeft")lhStep(-1);if(ev.key==="ArrowRight")lhStep(1);});$("lh").tabIndex=0;}
-$("order").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;$("order").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));setOrder(b.dataset.o);update();});
 setOrder("book");
 update(); setTab("tree");
 }
