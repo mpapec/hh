@@ -51,11 +51,12 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 .key span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .node text{fill:var(--ink);font:500 13px Inter,sans-serif;paint-order:stroke;stroke:var(--bg2);stroke-width:4px;pointer-events:none}
-.node .age{font:600 12px Inter,sans-serif;fill:#0d1714;stroke:none}
+.node .nm{fill:#0d1714;stroke:none;font-weight:600}
 .node{cursor:pointer;outline:none}
 .node:focus-visible .shape{stroke:var(--silver);stroke-width:3px;stroke-dasharray:3 3}
 .node.sel .shape{stroke:var(--ink);stroke-width:3px}
-.node.dim,.link.dim{opacity:.18}
+.node.dim .shape,.node.dim .nm{opacity:.3}
+.link.dim{opacity:.15}
 .link{fill:none}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
@@ -264,9 +265,9 @@ chips.innerHTML = Object.keys(TYPES).map(t=>`<button class="chip" data-t="${t}" 
 chips.addEventListener("click",ev=>{const b=ev.target.closest(".chip"); if(!b) return; const t=b.dataset.t; on[t]=!on[t]; b.setAttribute("aria-pressed",on[t]); update();});
 document.getElementById("key").innerHTML =
  Object.values(GROUPS).map(g=>`<span><i class="dot" style="background:${g.c}"></i>${g.label}</span>`).join("") +
- `<span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Female</span>` +
- `<span><svg width="14" height="14"><rect x="1" y="1" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Male</span>` +
- `<span>Number inside = age (? = adult, age not given) · size = mentions</span>`;
+ `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Female</span>` +
+ `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Male</span>` +
+ `<span>Bigger name = more mentions</span>`;
 
 // graph
 const svg = d3.select("#svg");
@@ -274,12 +275,14 @@ const gL = svg.append("g"), gN = svg.append("g");
 const nodes = P.map(p=>({...p}));
 const nById = Object.fromEntries(nodes.map(n=>[n.id,n]));
 const links = E.map(e=>({source:nById[e[0]],target:nById[e[1]],e}));
-const rad = d=>10+Math.sqrt(men(d.id,N))*2.6;
+const fs = d=>Math.round(12+Math.sqrt(men(d.id,N))*0.9);
+const half = d=>(d.w||60)/2;
+const rad = d=>Math.max(half(d),(d.h||28)/2);
 
 const sim = d3.forceSimulation(nodes)
- .force("link",d3.forceLink(links).distance(l=>l.e[0]==="lyra"&&l.e[1]==="harry"?70:110).strength(.5))
+ .force("link",d3.forceLink(links).distance(l=>l.e[0]==="lyra"&&l.e[1]==="harry"?90:120).strength(.5))
  .force("charge",d3.forceManyBody().strength(-420))
- .force("collide",d3.forceCollide(d=>rad(d)+14))
+ .force("collide",d3.forceCollide(d=>rad(d)+6))
  .force("x",d3.forceX().strength(.06)).force("y",d3.forceY().strength(.08));
 
 let linkSel = gL.selectAll("path"), nodeSel = gN.selectAll("g");
@@ -287,9 +290,13 @@ let linkSel = gL.selectAll("path"), nodeSel = gN.selectAll("g");
 function shape(g){
  g.each(function(d){
   const s=d3.select(this); s.selectAll(".shape").remove();
-  const r=rad(d), el = d.sex==="F" ? s.insert("circle",":first-child").attr("r",r) : s.insert("rect",":first-child").attr("x",-r*.9).attr("y",-r*.9).attr("width",r*1.8).attr("height",r*1.8).attr("rx",3);
-  el.attr("class","shape").attr("fill",GROUPS[d.group].c);
-  s.select(".nm").attr("y",r+16);
+  const t=s.select(".nm").style("font-size",fs(d)+"px"), tw=t.node().getComputedTextLength();
+  const h=fs(d)*1.9, w=Math.max(tw+fs(d)*1.4, h);
+  d.w=w; d.h=h;
+  s.selectAll(".bg").remove();
+  s.insert("rect",":first-child").attr("class","bg").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",d.sex==="F"?h/2:3).attr("fill","var(--bg2)");
+  s.insert("rect",".nm").attr("class","shape").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h)
+   .attr("rx",d.sex==="F"?h/2:3).attr("fill",GROUPS[d.group].c);
  });
 }
 
@@ -305,15 +312,14 @@ function update(){
 
  nodeSel = gN.selectAll("g.node").data(vis,d=>d.id).join(enter=>{
   const g=enter.append("g").attr("class","node").attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.name);
-  g.append("text").attr("class","age").attr("text-anchor","middle").attr("dy","0.35em").text(d=>d.age);
-  g.append("text").attr("class","nm").attr("text-anchor","middle").text(d=>d.id==="myrtle"?"Myrtle":d.id==="voldemort"?"Voldemort":d.name.split(" ")[0]);
+  g.append("text").attr("class","nm").attr("text-anchor","middle").attr("dy","0.35em").text(d=>d.id==="myrtle"?"Myrtle":d.id==="voldemort"?"Voldemort":d.name.split(" ")[0]);
   g.on("click",(ev,d)=>{select(d.id)}).on("keydown",(ev,d)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(d.id)}});
   g.call(d3.drag().on("start",(ev,d)=>{if(!ev.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y})
    .on("drag",(ev,d)=>{d.fx=ev.x;d.fy=ev.y}).on("end",(ev,d)=>{if(!ev.active)sim.alphaTarget(0);d.fx=null;d.fy=null}));
   return g;});
  nodeSel.call(shape);
  if(!visSet.has(sel)) sel="lyra";
- sim.nodes(vis); sim.force("link").links(vl); sim.force("collide").radius(d=>rad(d)+14); sim.alpha(.5).restart();
+ sim.nodes(vis); sim.force("link").links(vl); sim.force("collide").radius(d=>rad(d)+6); sim.alpha(.5).restart();
  highlight(); card(); table();
 }
 
@@ -347,7 +353,7 @@ let sortK="men", sortDir=-1;
 function table(){
  const rows = P.filter(p=>p.first<=N).map(p=>({...p,men:men(p.id,N),groupL:GROUPS[p.group].label}));
  rows.sort((a,b)=>{const k=sortK==="group"?"groupL":sortK; const x=a[k],y=b[k]; return (typeof x==="number"?x-y:String(x).localeCompare(String(y)))*sortDir;});
- document.querySelector("#tbl tbody").innerHTML = rows.map(r=>`<tr data-id="${r.id}"><td><i class="dot" style="background:${GROUPS[r.group].c}"></i> ${esc(r.name)}</td><td>${r.sex}</td><td class="num">${esc(r.age)}</td><td>${esc(r.groupL)}</td><td>${esc(r.house)}</td><td>${esc(r.fate)}</td><td class="num">${r.first}</td><td class="num">${r.men}</td></tr>`).join("");
+ document.querySelector("#tbl tbody").innerHTML = rows.map(r=>`<tr data-id="${r.id}"><td data-l="Name"><i class="dot" style="background:${GROUPS[r.group].c}"></i> ${esc(r.name)}</td><td data-l="Sex">${r.sex==="F"?"Female":"Male"}</td><td data-l="Age" class="num">${esc(r.age)}</td><td data-l="Group">${esc(r.groupL)}</td><td data-l="House">${esc(r.house)}</td><td data-l="Fate in story">${esc(r.fate)}</td><td data-l="First chapter" class="num">${r.first}</td><td data-l="Mentions" class="num">${r.men}</td></tr>`).join("");
  document.querySelectorAll("#tbl th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sortK?(sortDir>0?"ascending":"descending"):"none"));
 }
 const sortBy = th=>{const k=th.dataset.k; sortDir = k===sortK?-sortDir:(k==="men"||k==="ageN"?-1:1); sortK=k; table();};
@@ -357,7 +363,7 @@ document.querySelector("#tbl tbody").addEventListener("click",ev=>{const tr=ev.t
 
 sim.on("tick",()=>{
  const W=graphEl.clientWidth/2,H=graphEl.clientHeight/2;
- nodeSel.each(d=>{const r=rad(d),lx=Math.max(r,34)+4;d.x=Math.max(-W+lx,Math.min(W-lx,d.x));d.y=Math.max(-H+r+4,Math.min(H-r-24,d.y));});
+ nodeSel.each(d=>{const lx=half(d)+4,ly=(d.h||28)/2+4;d.x=Math.max(-W+lx,Math.min(W-lx,d.x));d.y=Math.max(-H+ly,Math.min(H-ly-22,d.y));});
  linkSel.attr("d",l=>`M${l.source.x},${l.source.y}L${l.target.x},${l.target.y}`);
  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
 });
