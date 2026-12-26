@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lyra Malfoy character map</title>
-<meta name="description" content="Interactive character network for chapters 1–15 of Lyra Malfoy by Danijel Turina: who is related to whom, with age, sex, group and house, and a chapter slider that reveals the network as the book goes.">
+<meta name="description" content="Interactive character network and family tree for Lyra Malfoy by Danijel Turina: who is related to whom, with age, sex, group and house, and a chapter slider that reveals the network as the book goes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
-  --bg:#0d1714; --bg2:#13211d; --line:#2a3b36;
+  --bg:#0d1714; --bg2:#13211d; --bg3:#1a2b26; --line:#2a3b36;
   --ink:#eef2f0; --ink2:#a9b8b3; --silver:#cfd8dc; --accent:#ff8fa3; --hostile:#ff7a59;
-  --g1:#338ced; --g2:#e76624; --g3:#00a888; --g4:#d28e05; --g5:#e24d8b; --g6:#9887ef;
+  --g1:#338ced; --g2:#e76624; --g3:#00a888; --g4:#d28e05; --g5:#e24d8b; --g6:#0aac23; --g7:#9887ef; --g8:#8a9a95;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -23,41 +23,60 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
 .wrap{max-width:1240px;margin:0 auto}
 header p{color:var(--ink2);margin:8px 0 0;max-width:70ch}
 .controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px}
-.slider{display:flex;align-items:center;gap:12px;flex:1 1 320px}
+.slider{display:flex;align-items:center;gap:12px;flex:1 1 100%;flex-wrap:wrap}
 .slider label{white-space:nowrap;color:var(--ink2);font-size:14px}
-input[type=range]{flex:1;accent-color:var(--silver);height:44px}
-#chname{font-weight:600;min-width:12ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+input[type=range]{flex:1 1 200px;accent-color:var(--silver);height:44px}
+#chname{font-weight:600}
+.chips,.seg{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=false]{opacity:.45}
+.seg .chip[aria-pressed=true]{background:var(--silver);color:var(--bg);border-color:var(--silver)}
+.seg .chip[aria-pressed=false]{opacity:1}
 .chip svg{flex:none}
+.tabs{display:flex;gap:4px;margin-top:22px;border-bottom:1px solid var(--line)}
+.tab{min-height:44px;padding:0 18px;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink2);font:600 16px Inter,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
 button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:16px}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
-.graph{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:12px;height:min(72vh,680px);min-height:420px;overflow:hidden}
+.graph{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:12px;height:min(76vh,720px);min-height:460px;overflow:hidden}
 #svg{width:100%;height:100%;display:block;touch-action:none}
 .hint{position:absolute;left:12px;bottom:8px;font-size:13px;color:var(--ink2);pointer-events:none}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px}
+.pop{position:absolute;max-width:min(320px,90%);background:var(--bg);border:1px solid var(--silver);border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 6px 24px #0008;display:none}
+.pop b{display:block;margin-bottom:4px}
+.pop .rt{color:var(--ink2)}
+.pop button{position:absolute;top:2px;right:2px;width:36px;height:36px;background:none;border:0;color:var(--ink2);font-size:20px;cursor:pointer}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px;max-height:min(76vh,720px);overflow:auto}
+@media(max-width:900px){.card{max-height:none}}
 .card h3{font:700 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 4px}
 .card .sub{color:var(--ink2);font-size:14px;margin-bottom:12px}
 .card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px;font-size:15px}
 .card dt{color:var(--ink2)}
 .card dd{margin:0}
 .card blockquote{margin:12px 0 0;padding-left:12px;border-left:2px solid var(--line);color:var(--silver);font-style:italic;font-size:15px}
-.card ul{margin:8px 0 0;padding-left:18px;font-size:15px}
-.card li{margin:4px 0}
+.card blockquote small{display:block;font-style:normal;color:var(--ink2)}
+.card ul{list-style:none;padding:0;margin:14px 0 0;font-size:15px}
+.card li{margin:8px 0}
+.card li button{all:unset;cursor:pointer;font-weight:600}
 .card .rt{color:var(--ink2);font-size:13px}
 .key{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;font-size:14px;color:var(--ink2)}
 .key span{display:inline-flex;align-items:center;gap:6px}
-.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
-.node text{fill:var(--ink);font:500 13px Inter,sans-serif;paint-order:stroke;stroke:var(--bg2);stroke-width:4px;pointer-events:none}
-.node .nm{fill:#0d1714;stroke:none;font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.node text{pointer-events:none}
+.node .nm{fill:#0d1714;font:600 13px Inter,sans-serif}
 .node{cursor:pointer;outline:none}
 .node:focus-visible .shape{stroke:var(--silver);stroke-width:3px;stroke-dasharray:3 3}
 .node.sel .shape{stroke:var(--ink);stroke-width:3px}
-.node.dim .shape,.node.dim .nm{opacity:.3}
-.link.dim{opacity:.15}
-.link{fill:none}
+.node.dim .shape,.node.dim .nm{opacity:.28}
+.link{fill:none;pointer-events:none}
+.hit{fill:none;stroke:transparent;stroke-width:16px;cursor:pointer}
+.link.dim{opacity:.12}
+.link.on{opacity:1;filter:drop-shadow(0 0 3px #fff8)}
+#tree{display:none}
+.treebox{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:auto;margin-top:16px;max-height:80vh}
+#tsvg{display:block}
+#tsvg .nm{fill:#0d1714;font:600 13px Inter,sans-serif}
+#tsvg g{cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{color:var(--ink2);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
@@ -69,33 +88,55 @@ td.num{font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 .notes{color:var(--ink2);font-size:14px;max-width:80ch}
 .notes p{margin:6px 0}
+#load{color:var(--ink2);padding:40px 0}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink2)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="band">
  <div class="wrap">
   <h1>Lyra Malfoy: who's who</h1>
-  <p>Chapters 1–15 of <i>Lyra Malfoy</i> by Danijel Turina. Every line starts at Lyra or Harry, and the story rests on how the Lyra–Harry line changes from rivals to husband and wife.</p>
+  <p>All <span id="nch">174</span> chapters of <i>Lyra Malfoy</i> by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife.</p>
   <div class="controls">
    <div class="slider">
-    <label for="ch">Up to chapter <b id="chnum">15</b></label>
-    <input id="ch" type="range" min="1" max="15" value="15" step="1">
-    <span id="chname">Lunch</span>
+    <label for="ch">Up to chapter <b id="chnum">174</b></label>
+    <input id="ch" type="range" min="1" max="174" value="174" step="1">
+    <span id="chname"></span>
    </div>
-   <div class="chips" id="types"></div>
+  </div>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="t-net" aria-selected="true">Network</button>
+   <button class="tab" role="tab" id="t-tree" aria-selected="false">Family tree</button>
   </div>
  </div>
 </header>
 
 <main class="band" style="padding-top:0">
  <div class="wrap">
-  <div class="stage">
-   <div class="graph"><svg id="svg" role="img" aria-label="Character relationship network"></svg><div class="hint">Tap a character · drag to move</div></div>
-   <aside class="card" id="card" aria-live="polite"></aside>
+  <div id="net">
+   <div class="controls" style="margin-top:0">
+    <div class="seg" id="focus" aria-label="Who to show">
+     <button class="chip" data-f="core" aria-pressed="true">Lyra &amp; Harry</button>
+     <button class="chip" data-f="main" aria-pressed="false">Main cast</button>
+     <button class="chip" data-f="all" aria-pressed="false">Everyone</button>
+    </div>
+    <div class="chips" id="types"></div>
+   </div>
+   <div class="stage">
+    <div class="graph"><svg id="svg" role="img" aria-label="Character relationship network"></svg><div class="pop" id="pop" role="dialog"></div><div class="hint">Tap a character or a line · drag to move</div></div>
+    <aside class="card" id="card" aria-live="polite"></aside>
+   </div>
+   <div class="key" id="key"></div>
+   <p><button class="chip" id="dl-net">Download network as SVG</button></p>
   </div>
-  <div class="key" id="key"></div>
+  <div id="tree">
+   <p class="notes" style="margin:0">Blood and marriage ties stated in the book up to the chosen chapter. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to open their card in the network.</p>
+   <div class="treebox"><svg id="tsvg" role="img" aria-label="Family tree"></svg></div>
+   <p class="notes" id="anc"></p>
+   <p><button class="chip" id="dl-tree">Download family tree as SVG</button></p>
+  </div>
+  <div id="load">Loading the book's data…</div>
  </div>
 </main>
 
@@ -104,13 +145,14 @@ td.num{font-variant-numeric:tabular-nums}
   <h2>Characters</h2>
   <div class="scroll">
    <table class="stack" id="tbl"><thead><tr>
-    <th data-k="name" tabindex="0">Name</th><th data-k="sex" tabindex="0">Sex</th><th data-k="ageN" tabindex="0">Age</th><th data-k="group" tabindex="0">Group</th><th data-k="house" tabindex="0">House</th><th data-k="fate" tabindex="0">Fate in story</th><th data-k="first" tabindex="0">First chapter</th><th data-k="men" tabindex="0">Mentions</th>
+    <th data-k="name" tabindex="0">Name</th><th data-k="sex" tabindex="0">Sex</th><th data-k="ageN" tabindex="0">Age</th><th data-k="groupL" tabindex="0">Group</th><th data-k="house" tabindex="0">House</th><th data-k="fate" tabindex="0">Fate in story</th><th data-k="first" tabindex="0">First chapter</th><th data-k="men" tabindex="0">Mentions</th>
    </tr></thead><tbody></tbody></table>
   </div>
   <div class="notes">
-   <p><b>Ages</b> are given at Lyra's third year, when she says she is thirteen (chapter 15, "Lunch"). An age marked ~ is estimated from the birth years in the original Harry Potter books, and † gives the age at death. Houses not named in these chapters also come from the original books.</p>
-   <p><b>The chapters are not in time order.</b> They're dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different years, some of them after the war. The slider shows what the book has revealed by chapter N, not where the story's clock stands.</p>
-   <p><b>Mentions</b> count names and common forms (such as "Dark Lord" or "Headmaster") in chapters 1 to N. They set the circle size.</p>
+   <p><b>Ages</b> are what the book states or clearly implies, with the chapter in the character card. Where it gives none, the age is blank or "adult".</p>
+   <p><b>The chapters are not in time order.</b> They're dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different years, some long after the war. The slider shows what the book has revealed by chapter N, not where the story's clock stands.</p>
+   <p><b>Mentions</b> count names and their common forms in chapters 1 to N. They set the size of each name. "Main cast" shows the 30 most mentioned characters.</p>
+   <p>Characters, relationships and family ties were extracted from the book text with AI help and checked against it; treat small details as approximate.</p>
   </div>
  </div>
 </section>
@@ -118,17 +160,6 @@ td.num{font-variant-numeric:tabular-nums}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
 {
-const CH = ["Malfoid","Faux pas","What works","Not romance","Upbringing","Courtship","Memories","The cross","Dilution","Oblivious","Advice","Waiting room","Loss","Challenge","Lunch"];
-
-const GROUPS = {
- malfoy:{label:"Malfoy family", c:"var(--g1)"},
- potter:{label:"Potter family", c:"var(--g2)"},
- student:{label:"Hogwarts students", c:"var(--g3)"},
- staff:{label:"Hogwarts staff", c:"var(--g4)"},
- eater:{label:"Death Eaters", c:"var(--g5)"},
- other:{label:"Order & others", c:"var(--g6)"}
-};
-
 const TYPES = {
  love:{label:"Love / marriage", c:"var(--accent)", w:3.5, dash:null},
  dated:{label:"Dated", c:"var(--accent)", w:1.6, dash:"6 5"},
@@ -137,243 +168,235 @@ const TYPES = {
  mentor:{label:"Mentor / protector", c:"var(--silver)", w:1.8, dash:"1.5 5"},
  hostile:{label:"Hostile / threat", c:"var(--hostile)", w:1.8, dash:"5 4"}
 };
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id=>document.getElementById(id);
 
-// mentions per chapter (chapters 1..15)
-const MEN = {"lyra":[12,10,4,9,6,14,1,0,4,3,4,9,2,3,2],"harry":[15,21,7,13,16,22,2,4,4,7,6,1,3,12,17],"hermione":[0,2,0,3,1,2,0,1,6,4,12,4,0,6,5],"ron":[0,1,0,0,0,2,0,0,0,0,0,2,0,4,6],"lucius":[0,0,1,0,0,2,0,0,0,0,0,0,0,0,1],"narcissa":[1,3,0,0,1,3,0,3,1,0,0,1,0,0,1],"voldemort":[3,3,3,3,16,11,4,10,0,2,3,4,0,1,1],"dumbledore":[2,2,2,7,5,0,11,3,0,1,1,2,2,0,0],"snape":[1,1,2,3,1,0,1,0,1,0,1,1,0,0,0],"mcgonagall":[0,0,0,0,0,0,0,0,0,0,0,0,0,3,1],"fenrir":[0,0,0,0,2,2,0,0,0,0,2,2,0,0,0],"alecto":[0,0,1,1,0,1,0,1,0,0,0,0,0,0,0],"bellatrix":[0,1,0,0,1,0,0,1,0,0,1,0,0,0,0],"cho":[0,0,0,1,2,1,0,0,0,0,0,0,0,0,0],"ginny":[1,0,0,2,1,0,0,0,0,0,0,0,0,0,0],"lily":[0,0,0,2,0,0,0,0,0,0,0,0,0,0,1],"james":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],"sirius":[1,0,1,1,0,0,0,0,0,0,0,1,0,0,0],"lupin":[0,0,0,2,0,0,0,0,0,0,0,1,0,0,0],"myrtle":[0,0,0,1,1,0,0,0,0,0,0,0,0,0,0]};
+fetch("data.json").then(r=>r.json()).then(start).catch(e=>{$("load").textContent="Couldn't load data.json: "+e.message;});
 
-const P = [
- {id:"lyra",name:"Lyra Malfoy",sex:"F",age:"13",group:"malfoy",house:"Slytherin",fate:"Alive; Auror, Harry's wife",
-  role:"Only child and heiress of the Malfoys. Slytherin Seeker, platinum blonde with silver eyes. She chose Harry at eleven and never wavered.",
-  quote:"I am thirteen years old. I grew up in the Malfoy Manor, as the only child of my parents… and I love them with all my heart."},
- {id:"harry",name:"Harry Potter",sex:"M",age:"13",group:"potter",house:"Gryffindor",fate:"Alive; Auror, Lyra's husband",
-  role:"Gryffindor Seeker, last heir of the Peverell line. He sees Lyra as \"the scary girl\" until the bathroom duel turns everything round.",
-  quote:"It doesn't feel romantic. She feels like a body part, honestly."},
- {id:"hermione",name:"Hermione Granger",sex:"F",age:"~14",group:"student",house:"Gryffindor",fate:"Alive; Lyra's maid of honour",
-  role:"Muggle-born, the target of Lyra's insults for years. She reads the Lyra–Harry bond long before Harry does, and later kills Fenrir Greyback.",
-  quote:"She's your wife."},
- {id:"ron",name:"Ron Weasley",sex:"M",age:"~13",group:"student",house:"Gryffindor",fate:"Alive",
-  role:"Harry's friend, wary of Lyra but won over by her nerve.",
-  quote:"She's absolutely mental. But I like her."},
- {id:"ginny",name:"Ginny Weasley",sex:"F",age:"~12",group:"student",house:"Gryffindor",fate:"Alive",
-  role:"Harry dates her in sixth year, which Lyra feels as a betrayal.",
-  quote:"…him and Ginny have as much chemistry together as water and oil."},
- {id:"cho",name:"Cho Chang",sex:"F",age:"~14",group:"student",house:"Ravenclaw",fate:"Alive",
-  role:"Harry's first date after the Triwizard Tournament; the start of Lyra's heartbreak.",
-  quote:"…other than the physical attraction they don't click in any way."},
- {id:"lucius",name:"Lucius Malfoy",sex:"M",age:"~39",group:"malfoy",house:"Slytherin",fate:"Alive; disgraced",
-  role:"Lyra's father, Death Eater. Loses all standing with Voldemort after the Ministry and ends up \"broken\".",
-  quote:"He's Mr. Darcy. He has arrived."},
- {id:"narcissa",name:"Narcissa Malfoy",sex:"F",age:"~38",group:"malfoy",house:"Slytherin",fate:"Alive",
-  role:"Lyra's mother, née Black. Teaches her who's who among pureblood heirs, then wards, duelling and the Unforgivables to survive the Manor.",
-  quote:"Her mother had her practice offensive and defensive magic."},
- {id:"bellatrix",name:"Bellatrix Lestrange",sex:"F",age:"~42",group:"eater",house:"Slytherin",fate:"Not stated",
-  role:"\"Aunt Bella\", Narcissa's sister. One of the four people Harry finds truly scary.",
-  quote:"She could probably beat aunt Bella. Probably."},
- {id:"voldemort",name:"Voldemort",sex:"M",age:"~66",group:"eater",house:"Slytherin",fate:"Killed by Harry",
-  role:"Holds the Malfoys hostage in their own home and orders Lyra to kill Dumbledore.",
-  quote:"He was cold, cruel, dismissive, and lives meant nothing to him."},
- {id:"fenrir",name:"Fenrir Greyback",sex:"M",age:"?",group:"eater",house:"—",fate:"Killed by Hermione",
-  role:"Werewolf roaming Malfoy Manor; his threat is the reason Lyra trained so hard. She swears vengeance.",
-  quote:"I smell your blood. Yummy."},
- {id:"alecto",name:"Alecto Carrow",sex:"F",age:"?",group:"eater",house:"—",fate:"Not stated",
-  role:"Death Eater at the Manor and in the tower; mocks Lyra alongside Greyback.",
-  quote:"I have a spell that will make her last longer…"},
- {id:"dumbledore",name:"Albus Dumbledore",sex:"M",age:"~112",group:"staff",house:"Gryffindor",fate:"Killed by Snape",
-  role:"Headmaster and Harry's mentor. In the tower Lyra disarms him only so she can beg him to save her family.",
-  quote:"I already feel honoured to have been allowed to meet one of your kind, but the second one…"},
- {id:"snape",name:"Severus Snape",sex:"M",age:"~33",group:"staff",house:"Slytherin",fate:"Not stated",
-  role:"Saves Lyra's life with counter-curses after Sectumsempra, then kills Dumbledore.",
-  quote:"…then Snape was working the counter-curses and then everything went dark."},
- {id:"mcgonagall",name:"Minerva McGonagall",sex:"F",age:"~58",group:"staff",house:"Gryffindor",fate:"Alive",
-  role:"Head of Gryffindor. Steps back when Lyra challenges Harry, then awards points to both.",
-  quote:"Twenty points to Slytherin for extreme dignity and courage displayed."},
- {id:"lily",name:"Lily Potter",sex:"F",age:"†21",group:"potter",house:"Gryffindor",fate:"Dead before the story",
-  role:"Harry's muggle-born mother, \"a generational talent\". Snape's childhood friend.",
-  quote:"I heard only praise about your mother, from highest places."},
- {id:"james",name:"James Potter",sex:"M",age:"†21",group:"potter",house:"Gryffindor",fate:"Dead before the story",
-  role:"Harry's pureblood father, descended from Ignotus Peverell; a Chaser, and a school bully in Snape's memory.",
-  quote:"You father was a talented Chaser, also in Gryffindor…"},
- {id:"sirius",name:"Sirius Black",sex:"M",age:"~33",group:"other",house:"Gryffindor",fate:"Dead",
-  role:"Harry's godfather; reminds him the world isn't split into good people and Death Eaters.",
-  quote:"Sirius has to remind Harry that the world isn't cleanly separated…"},
- {id:"lupin",name:"Remus Lupin",sex:"M",age:"~33",group:"other",house:"Gryffindor",fate:"Dead",
-  role:"One of the people Harry loved and learned from.",
-  quote:"…how he loved Sirius and Lupin, how he learned the hard spells."},
- {id:"myrtle",name:"Moaning Myrtle",sex:"F",age:"†~14",group:"other",house:"Ravenclaw",fate:"Ghost",
-  role:"The only one Lyra can cry to before the bathroom duel.",
-  quote:"…crying to Moaning Myrtle because she had nobody else to talk to."}
-];
+function start(D){
+$("load").remove();
+const CH=D.chapters, NCH=CH.length, G=D.groups;
+$("nch").textContent=NCH; $("ch").max=NCH; $("ch").value=NCH;
+const gc = g=>`var(--g${(G[g]||G.other).slot})`;
+const byId = Object.fromEntries(D.people.map(p=>[p.id,p]));
+const cum = {}; D.people.forEach(p=>{let a=0;cum[p.id]=p.men.map(v=>a+=v);});
+const men = (id,n)=>cum[id][n-1]||0;
+D.people.forEach(p=>{p.ageN=parseFloat(String(p.age).replace(/[^\d.]/g,""))||(p.age==="adult"?40:-1); p.groupL=(G[p.group]||G.other).label;});
+const stageAt=(e,n)=>{let s=null;for(const st of e[2]) if(st[0]<=n) s=st; return s;};
 
-// relationship stages: [chapter revealed, type, note]
-const E = [
- ["lyra","harry",[[1,"hostile","School rivals, Seekers on opposing teams"],[4,"love","She chose him at eleven; he confesses after Dumbledore's funeral"],[10,"love","Married; three children"]]],
- ["lyra","lucius",[[3,"family","Father"]]],
- ["lyra","narcissa",[[2,"family","Mother; teaches her who's who"],[5,"family","Mother; trains her in wards and curses"]]],
- ["lucius","narcissa",[[3,"family","Married"]]],
- ["narcissa","bellatrix",[[2,"family","Sisters"]]],
- ["lyra","bellatrix",[[5,"family","\"Aunt Bella\""]]],
- ["lyra","hermione",[[2,"hostile","Lyra insults her as a muggle-born"],[11,"friend","Apology after the war; maid of honour"]]],
- ["lyra","ron",[[2,"hostile","Insults him along with Hermione"]]],
- ["lyra","voldemort",[[1,"hostile","Holds her family hostage; orders her to kill Dumbledore"]]],
- ["lyra","dumbledore",[[1,"hostile","Her assigned target"],[4,"mentor","She begs him to save her family"]]],
- ["lyra","snape",[[1,"mentor","Saves her life after Sectumsempra"]]],
- ["lyra","fenrir",[[5,"hostile","Threatens her at the Manor; she swears vengeance"]]],
- ["lyra","alecto",[[6,"hostile","Mocks and threatens her at the Manor"]]],
- ["lyra","myrtle",[[4,"friend","The one she cries to"]]],
- ["lyra","mcgonagall",[[14,"mentor","Lyra makes her stand back, earns twenty points"]]],
- ["lyra","cho",[[4,"hostile","Jealousy; no direct contact"]]],
- ["lyra","ginny",[[4,"hostile","Jealousy; no direct contact"]]],
- ["harry","hermione",[[2,"friend","Best friend"],[11,"friend","Advises him to confess to Lyra"]]],
- ["harry","ron",[[2,"friend","Best friend"]]],
- ["hermione","ron",[[2,"friend","Friends"]]],
- ["harry","ginny",[[1,"dated","Dated in sixth year"]]],
- ["harry","cho",[[4,"dated","Dated after the Triwizard Tournament"]]],
- ["harry","voldemort",[[1,"hostile","Killed his parents; Harry kills him in the end"]]],
- ["harry","dumbledore",[[4,"mentor","Private lessons; Harry is his protégé"]]],
- ["harry","snape",[[11,"hostile","One of the four people Harry finds scary"]]],
- ["harry","bellatrix",[[5,"hostile","He cornered her at the Ministry"]]],
- ["harry","sirius",[[3,"mentor","Godfather"]]],
- ["harry","lupin",[[12,"mentor","Loved him; learned hard spells"]]],
- ["harry","mcgonagall",[[14,"mentor","Head of his House"]]],
- ["harry","lily",[[4,"family","Mother"]]],
- ["harry","james",[[15,"family","Father"]]],
- ["lily","james",[[15,"family","Married"]]],
- ["voldemort","lily",[[4,"hostile","Killed her"]]],
- ["voldemort","james",[[15,"hostile","Killed him"]]],
- ["voldemort","lucius",[[5,"hostile","Lucius serves him; falls from favour"]]],
- ["voldemort","narcissa",[[7,"hostile","Hostage in her own home"]]],
- ["snape","dumbledore",[[1,"hostile","Kills him"]]],
- ["snape","lily",[[3,"friend","Childhood friends"],[4,"love","Cries holding her body"]]],
- ["hermione","fenrir",[[11,"hostile","Kills him in battle"]]],
- ["hermione","snape",[[9,"friend","She imitates him, teasing Lyra and Harry"]]]
-];
+let N=NCH, sel="lyra", focus="core", tab="net";
+const on=Object.fromEntries(Object.keys(TYPES).map(k=>[k,true]));
 
-const firstCh = id => MEN[id].findIndex(v=>v>0)+1;
-P.forEach(p=>{p.first=firstCh(p.id); p.ageN=parseFloat(p.age.replace(/[^\d.]/g,""))||(p.age==="?"?50:0)});
-const byId = Object.fromEntries(P.map(p=>[p.id,p]));
-const men = (id,n)=>MEN[id].slice(0,n).reduce((a,b)=>a+b,0);
-const stageAt = (e,n)=>{let s=null;for(const st of e[2]) if(st[0]<=n) s=st; return s;};
-const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-let N = 15, sel = "lyra";
-const on = Object.fromEntries(Object.keys(TYPES).map(k=>[k,true]));
-
-// type filter chips + key
-const lineSvg = t=>`<svg width="28" height="10"><line x1="1" y1="5" x2="27" y2="5" stroke="${TYPES[t].c}" stroke-width="${Math.min(TYPES[t].w,3)}" ${TYPES[t].dash?`stroke-dasharray="${TYPES[t].dash}"`:""} stroke-linecap="round"/></svg>`;
-const chips = document.getElementById("types");
-chips.innerHTML = Object.keys(TYPES).map(t=>`<button class="chip" data-t="${t}" aria-pressed="true">${lineSvg(t)}${TYPES[t].label}</button>`).join("");
-chips.addEventListener("click",ev=>{const b=ev.target.closest(".chip"); if(!b) return; const t=b.dataset.t; on[t]=!on[t]; b.setAttribute("aria-pressed",on[t]); update();});
-document.getElementById("key").innerHTML =
- Object.values(GROUPS).map(g=>`<span><i class="dot" style="background:${g.c}"></i>${g.label}</span>`).join("") +
- `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Female</span>` +
- `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Male</span>` +
+// controls
+const lineSvg=t=>`<svg width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" stroke="${TYPES[t].c}" stroke-width="${Math.min(TYPES[t].w,3)}" ${TYPES[t].dash?`stroke-dasharray="${TYPES[t].dash}"`:""} stroke-linecap="round"/></svg>`;
+$("types").innerHTML=Object.keys(TYPES).map(t=>`<button class="chip" data-t="${t}" aria-pressed="true">${lineSvg(t)}${TYPES[t].label}</button>`).join("");
+$("types").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;on[b.dataset.t]=!on[b.dataset.t];b.setAttribute("aria-pressed",on[b.dataset.t]);update();});
+$("focus").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;focus=b.dataset.f;$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));update();});
+const usedGroups=[...new Set(D.people.map(p=>p.group))];
+$("key").innerHTML=Object.entries(G).filter(([k])=>usedGroups.includes(k)).map(([k,g])=>`<span><i class="dot" style="background:${gc(k)}"></i>${esc(g.label)}</span>`).join("")+
+ `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Female</span>`+
+ `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Male</span>`+
+ `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/></svg>Other / unknown</span>`+
  `<span>Bigger name = more mentions</span>`;
+const setTab=t=>{tab=t;$("t-net").setAttribute("aria-selected",t==="net");$("t-tree").setAttribute("aria-selected",t==="tree");$("net").style.display=t==="net"?"":"none";$("tree").style.display=t==="tree"?"block":"none";if(t==="tree")drawTree();else fit();};
+$("t-net").onclick=()=>setTab("net"); $("t-tree").onclick=()=>setTab("tree");
 
 // graph
-const svg = d3.select("#svg");
-const gL = svg.append("g"), gN = svg.append("g");
-const nodes = P.map(p=>({...p}));
-const nById = Object.fromEntries(nodes.map(n=>[n.id,n]));
-const links = E.map(e=>({source:nById[e[0]],target:nById[e[1]],e}));
-const fs = d=>Math.round(12+Math.sqrt(men(d.id,N))*0.9);
-const half = d=>(d.w||60)/2;
-const rad = d=>Math.max(half(d),(d.h||28)/2);
+const svg=d3.select("#svg"), graphEl=document.querySelector(".graph");
+const gL=svg.append("g"), gH=svg.append("g"), gN=svg.append("g");
+const nodes=D.people.map(p=>({...p})), nById=Object.fromEntries(nodes.map(n=>[n.id,n]));
+const links=D.edges.filter(e=>nById[e[0]]&&nById[e[1]]).map(e=>({source:nById[e[0]],target:nById[e[1]],e}));
+const fs=d=>Math.round(Math.min(19,11+Math.sqrt(men(d.id,N))*0.27));
+const rad=d=>Math.max((d.w||60)/2,(d.h||28)/2);
+// group anchors on a ring, Lyra & Harry pinned in the middle
+const ringKeys=Object.keys(G);
+const anchor=(d,W,H)=>{const i=ringKeys.indexOf(d.group),a=(i/ringKeys.length)*2*Math.PI-Math.PI/2;return[Math.cos(a)*W*.36,Math.sin(a)*H*.36];};
+const sim=d3.forceSimulation(nodes)
+ .force("link",d3.forceLink(links).distance(110).strength(l=>l.source.id==="lyra"||l.source.id==="harry"||l.target.id==="lyra"||l.target.id==="harry"?.08:.4))
+ .force("charge",d3.forceManyBody().strength(-200))
+ .force("collide",d3.forceCollide(d=>rad(d)+5))
+ .force("x",d3.forceX(d=>anchor(d,graphEl.clientWidth,graphEl.clientHeight)[0]).strength(.12))
+ .force("y",d3.forceY(d=>anchor(d,graphEl.clientWidth,graphEl.clientHeight)[1]).strength(.12));
+let linkSel=gL.selectAll("path"), hitSel=gH.selectAll("path"), nodeSel=gN.selectAll("g");
 
-const sim = d3.forceSimulation(nodes)
- .force("link",d3.forceLink(links).distance(l=>l.e[0]==="lyra"&&l.e[1]==="harry"?90:120).strength(.5))
- .force("charge",d3.forceManyBody().strength(-420))
- .force("collide",d3.forceCollide(d=>rad(d)+6))
- .force("x",d3.forceX().strength(.06)).force("y",d3.forceY().strength(.08));
+function shape(g){g.each(function(d){
+ const s=d3.select(this), t=s.select(".nm").style("font-size",fs(d)+"px"), tw=t.node().getComputedTextLength();
+ const h=fs(d)*1.9, w=Math.max(tw+fs(d)*1.4,h); d.w=w; d.h=h;
+ const rx=d.sex==="F"?h/2:3;
+ s.selectAll("rect").remove();
+ s.insert("rect",":first-child").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",rx).attr("fill","var(--bg2)");
+ s.insert("rect",".nm").attr("class","shape").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",rx).attr("fill",gc(d.group))
+  .attr("stroke",d.sex==="F"||d.sex==="M"?null:"var(--ink)").attr("stroke-dasharray",d.sex==="F"||d.sex==="M"?null:"4 3");
+});}
 
-let linkSel = gL.selectAll("path"), nodeSel = gN.selectAll("g");
-
-function shape(g){
- g.each(function(d){
-  const s=d3.select(this); s.selectAll(".shape").remove();
-  const t=s.select(".nm").style("font-size",fs(d)+"px"), tw=t.node().getComputedTextLength();
-  const h=fs(d)*1.9, w=Math.max(tw+fs(d)*1.4, h);
-  d.w=w; d.h=h;
-  s.selectAll(".bg").remove();
-  s.insert("rect",":first-child").attr("class","bg").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",d.sex==="F"?h/2:3).attr("fill","var(--bg2)");
-  s.insert("rect",".nm").attr("class","shape").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h)
-   .attr("rx",d.sex==="F"?h/2:3).attr("fill",GROUPS[d.group].c);
- });
+function visibleSet(){
+ let vis=nodes.filter(d=>d.first<=N&&men(d.id,N)>0||d.id==="lyra"||d.id==="harry");
+ vis=vis.filter(d=>d.first<=N);
+ const wide=graphEl.clientWidth>700, top=(arr,n)=>new Set([...arr].sort((a,b)=>men(b.id,N)-men(a.id,N)).slice(0,n).map(d=>d.id).concat(["lyra","harry"]));
+ if(focus==="main"){const t=top(vis,wide?35:20);vis=vis.filter(d=>t.has(d.id));}
+ if(focus==="core"){const ok=new Set();links.forEach(l=>{const s=stageAt(l.e,N);if(!s||!on[s[1]])return;if(l.e[0]==="lyra"||l.e[0]==="harry")ok.add(l.e[1]);if(l.e[1]==="lyra"||l.e[1]==="harry")ok.add(l.e[0]);});
+  const t=top(vis.filter(d=>ok.has(d.id)),wide?24:14);vis=vis.filter(d=>t.has(d.id));}
+ return vis;
 }
 
 function update(){
- document.getElementById("chnum").textContent=N;
- document.getElementById("chname").textContent=CH[N-1];
- const vis = nodes.filter(d=>d.first<=N);
- const visSet = new Set(vis.map(d=>d.id));
- const vl = links.filter(l=>{const s=stageAt(l.e,N); return s&&on[s[1]]&&visSet.has(l.e[0])&&visSet.has(l.e[1]);});
-
- linkSel = gL.selectAll("path").data(vl,l=>l.e[0]+"-"+l.e[1]).join("path").attr("class","link");
- linkSel.each(function(l){const t=TYPES[stageAt(l.e,N)[1]]; d3.select(this).attr("stroke",t.c).attr("stroke-width",t.w).attr("stroke-dasharray",t.dash).attr("stroke-linecap","round");});
-
- nodeSel = gN.selectAll("g.node").data(vis,d=>d.id).join(enter=>{
-  const g=enter.append("g").attr("class","node").attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.name);
-  g.append("text").attr("class","nm").attr("text-anchor","middle").attr("dy","0.35em").text(d=>d.id==="myrtle"?"Myrtle":d.id==="voldemort"?"Voldemort":d.name.split(" ")[0]);
-  g.on("click",(ev,d)=>{select(d.id)}).on("keydown",(ev,d)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(d.id)}});
-  g.call(d3.drag().on("start",(ev,d)=>{if(!ev.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y})
-   .on("drag",(ev,d)=>{d.fx=ev.x;d.fy=ev.y}).on("end",(ev,d)=>{if(!ev.active)sim.alphaTarget(0);d.fx=null;d.fy=null}));
+ $("chnum").textContent=N; $("chname").textContent=`"${CH[N-1]}"`;
+ const vis=visibleSet(), vs=new Set(vis.map(d=>d.id));
+ const vl=links.filter(l=>{const s=stageAt(l.e,N);if(!s||!on[s[1]]||!vs.has(l.e[0])||!vs.has(l.e[1]))return false;
+   if(focus==="core")return ["lyra","harry"].includes(l.e[0])||["lyra","harry"].includes(l.e[1]);return true;});
+ const key=l=>l.e[0]+"-"+l.e[1];
+ linkSel=gL.selectAll("path").data(vl,key).join("path").attr("class","link");
+ linkSel.each(function(l){const t=TYPES[stageAt(l.e,N)[1]];d3.select(this).attr("stroke",t.c).attr("stroke-width",t.w).attr("stroke-dasharray",t.dash).attr("stroke-linecap","round");});
+ hitSel=gH.selectAll("path").data(vl,key).join(en=>en.append("path").attr("class","hit").on("click",(ev,l)=>showPop(ev,l)));
+ nodeSel=gN.selectAll("g.node").data(vis,d=>d.id).join(en=>{
+  const g=en.append("g").attr("class","node").attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.name);
+  g.append("text").attr("class","nm").attr("text-anchor","middle").attr("dy","0.35em").text(d=>d.label);
+  g.on("click",(ev,d)=>select(d.id)).on("keydown",(ev,d)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(d.id);}});
+  g.call(d3.drag().on("start",(ev,d)=>{if(!ev.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+   .on("drag",(ev,d)=>{d.fx=ev.x;d.fy=ev.y;}).on("end",(ev,d)=>{if(!ev.active)sim.alphaTarget(0);if(d.id!=="lyra"&&d.id!=="harry"){d.fx=null;d.fy=null;}}));
   return g;});
- nodeSel.call(shape);
- if(!visSet.has(sel)) sel="lyra";
- sim.nodes(vis); sim.force("link").links(vl); sim.force("collide").radius(d=>rad(d)+6); sim.alpha(.5).restart();
- highlight(); card(); table();
+ nodeSel.call(shape); pin();
+ if(!vs.has(sel))sel="lyra";
+ sim.nodes(vis); sim.force("link").links(vl); sim.force("collide").radius(d=>rad(d)+5); sim.alpha(.6).restart();
+ hidePop(); highlight(); card(); table(); if(tab==="tree")drawTree();
 }
 
+function pin(){const L=nById.lyra,H=nById.harry;L.fx=-((L.w||90)/2+10);L.fy=0;H.fx=(H.w||90)/2+10;H.fy=0;}
+
 function highlight(){
- const nb = new Set([sel]);
- linkSel.each(l=>{ if(l.source.id===sel) nb.add(l.target.id); if(l.target.id===sel) nb.add(l.source.id); });
+ const nb=new Set([sel]);
+ linkSel.each(l=>{if(l.source.id===sel)nb.add(l.target.id);if(l.target.id===sel)nb.add(l.source.id);});
  nodeSel.classed("sel",d=>d.id===sel).classed("dim",d=>!nb.has(d.id));
  linkSel.classed("dim",l=>l.source.id!==sel&&l.target.id!==sel);
 }
+function select(id){sel=id;highlight();card();hidePop();}
 
-function select(id){ sel=id; highlight(); card(); }
+const relHtml=(e,showNames)=>{const st=e[2].filter(s=>s[0]<=N);return st.map(s=>`ch ${s[0]}: ${esc(TYPES[s[1]].label.toLowerCase())}, ${esc(s[2])}`).join("<br>");};
+function showPop(ev,l){
+ const p=$("pop"), r=graphEl.getBoundingClientRect();
+ linkSel.classed("on",x=>x===l);
+ p.innerHTML=`<button aria-label="Close">×</button><b>${lineSvg(stageAt(l.e,N)[1])} ${esc(l.source.name)} – ${esc(l.target.name)}</b><span class="rt">${relHtml(l.e)}</span>`;
+ p.style.display="block";
+ const x=Math.min(ev.clientX-r.left+8,r.width-p.offsetWidth-8), y=Math.min(ev.clientY-r.top+8,r.height-p.offsetHeight-8);
+ p.style.left=Math.max(8,x)+"px"; p.style.top=Math.max(8,y)+"px";
+ p.querySelector("button").onclick=hidePop;
+}
+function hidePop(){$("pop").style.display="none";linkSel.classed("on",false);}
+svg.on("click",ev=>{if(ev.target===svg.node())hidePop();});
 
 function card(){
- const p = byId[sel];
- const rel = E.filter(e=>(e[0]===sel||e[1]===sel)&&byId[e[0]===sel?e[1]:e[0]].first<=N).map(e=>{
-   const st=e[2].filter(s=>s[0]<=N); if(!st.length) return "";
-   const other = byId[e[0]===sel?e[1]:e[0]];
-   const hist = st.map(s=>`ch ${s[0]}: ${esc(TYPES[s[1]].label.toLowerCase())}, ${esc(s[2])}`).join("<br>");
-   return `<li>${lineSvg(st[st.length-1][1])} <b>${esc(other.name)}</b><br><span class="rt">${hist}</span></li>`;
- }).join("");
- document.getElementById("card").innerHTML = `
-  <h3>${esc(p.name)}</h3>
-  <div class="sub">${esc(GROUPS[p.group].label)} · first appears in ch ${p.first}, "${esc(CH[p.first-1])}"</div>
-  <dl><dt>Sex</dt><dd>${p.sex==="F"?"Female":"Male"}</dd><dt>Age</dt><dd>${esc(p.age)}</dd><dt>House</dt><dd>${esc(p.house)}</dd><dt>Fate</dt><dd>${esc(p.fate)}</dd><dt>Mentions</dt><dd>${men(p.id,N)} in ch 1–${N}</dd></dl>
+ const p=byId[sel];
+ const rel=D.edges.filter(e=>(e[0]===sel||e[1]===sel)&&e[2].some(s=>s[0]<=N)&&byId[e[0]===sel?e[1]:e[0]]).map(e=>{
+  const o=byId[e[0]===sel?e[1]:e[0]], st=stageAt(e,N);
+  return [men(o.id,N),`<li>${lineSvg(st[1])} <button data-id="${o.id}">${esc(o.name)}</button><br><span class="rt">${relHtml(e)}</span></li>`];
+ }).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join("");
+ const ages=(p.ages||[]).filter(a=>a[0]<=N);
+ $("card").innerHTML=`<h3>${esc(p.name)}</h3>
+  <div class="sub">${esc(p.groupL)} · first appears in ch ${p.first}, "${esc(CH[p.first-1])}"</div>
+  <dl><dt>Sex</dt><dd>${p.sex==="F"?"Female":p.sex==="M"?"Male":"Unknown"}</dd>
+  <dt>Age</dt><dd>${esc(p.age||"not given")}${ages.length?`<br><span class="rt">${ages.map(a=>`ch ${a[0]}: ${esc(a[1])}`).join("<br>")}</span>`:""}</dd>
+  ${p.species&&p.species!=="human"?`<dt>Species</dt><dd>${esc(p.species)}</dd>`:""}
+  <dt>House</dt><dd>${esc(p.house||"—")}</dd><dt>Fate</dt><dd>${esc(p.fate)}</dd><dt>Mentions</dt><dd>${men(p.id,N)} in ch 1–${N}</dd></dl>
   <div>${esc(p.role)}</div>
-  <blockquote>${esc(p.quote)}</blockquote>
-  ${rel?`<ul style="list-style:none;padding:0;margin-top:14px">${rel}</ul>`:""}`;
+  ${p.quote?`<blockquote>${esc(p.quote)}<small>ch ${p.qch}</small></blockquote>`:""}
+  ${rel?`<ul>${rel}</ul>`:""}`;
 }
+$("card").addEventListener("click",ev=>{const b=ev.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;
+ if(!nodeSel.data().some(d=>d.id===id)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=id;update();}else select(id);});
 
-let sortK="men", sortDir=-1;
+let sortK="men",sortDir=-1;
 function table(){
- const rows = P.filter(p=>p.first<=N).map(p=>({...p,men:men(p.id,N),groupL:GROUPS[p.group].label}));
- rows.sort((a,b)=>{const k=sortK==="group"?"groupL":sortK; const x=a[k],y=b[k]; return (typeof x==="number"?x-y:String(x).localeCompare(String(y)))*sortDir;});
- document.querySelector("#tbl tbody").innerHTML = rows.map(r=>`<tr data-id="${r.id}"><td data-l="Name"><i class="dot" style="background:${GROUPS[r.group].c}"></i> ${esc(r.name)}</td><td data-l="Sex">${r.sex==="F"?"Female":"Male"}</td><td data-l="Age" class="num">${esc(r.age)}</td><td data-l="Group">${esc(r.groupL)}</td><td data-l="House">${esc(r.house)}</td><td data-l="Fate in story">${esc(r.fate)}</td><td data-l="First chapter" class="num">${r.first}</td><td data-l="Mentions" class="num">${r.men}</td></tr>`).join("");
+ const rows=D.people.filter(p=>p.first<=N).map(p=>({...p,men:men(p.id,N)})).filter(p=>p.men>0||p.id==="lyra");
+ rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];return(typeof x==="number"?x-y:String(x).localeCompare(String(y)))*sortDir;});
+ document.querySelector("#tbl tbody").innerHTML=rows.map(r=>`<tr data-id="${r.id}"><td data-l="Name"><i class="dot" style="background:${gc(r.group)}"></i> ${esc(r.name)}</td><td data-l="Sex">${r.sex==="F"?"Female":r.sex==="M"?"Male":"—"}</td><td data-l="Age" class="num">${esc(r.age||"")}</td><td data-l="Group">${esc(r.groupL)}</td><td data-l="House">${esc(r.house||"")}</td><td data-l="Fate in story">${esc(r.fate)}</td><td data-l="First chapter" class="num">${r.first}</td><td data-l="Mentions" class="num">${r.men}</td></tr>`).join("");
  document.querySelectorAll("#tbl th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sortK?(sortDir>0?"ascending":"descending"):"none"));
 }
-const sortBy = th=>{const k=th.dataset.k; sortDir = k===sortK?-sortDir:(k==="men"||k==="ageN"?-1:1); sortK=k; table();};
-document.querySelector("#tbl thead").addEventListener("click",ev=>{const th=ev.target.closest("th"); if(th) sortBy(th);});
-document.querySelector("#tbl thead").addEventListener("keydown",ev=>{const th=ev.target.closest("th"); if(th&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();sortBy(th);}});
-document.querySelector("#tbl tbody").addEventListener("click",ev=>{const tr=ev.target.closest("tr"); if(tr){select(tr.dataset.id); document.querySelector(".graph").scrollIntoView({behavior:"smooth",block:"center"});}});
+const sortBy=th=>{const k=th.dataset.k;sortDir=k===sortK?-sortDir:(k==="men"||k==="ageN"?-1:1);sortK=k;table();};
+document.querySelector("#tbl thead").addEventListener("click",ev=>{const th=ev.target.closest("th");if(th)sortBy(th);});
+document.querySelector("#tbl thead").addEventListener("keydown",ev=>{const th=ev.target.closest("th");if(th&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();sortBy(th);}});
+document.querySelector("#tbl tbody").addEventListener("click",ev=>{const tr=ev.target.closest("tr");if(!tr)return;setTab("net");
+ if(!nodeSel.data().some(d=>d.id===tr.dataset.id)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=tr.dataset.id;update();}else select(tr.dataset.id);
+ graphEl.scrollIntoView({behavior:"smooth",block:"center"});});
 
 sim.on("tick",()=>{
  const W=graphEl.clientWidth/2,H=graphEl.clientHeight/2;
- nodeSel.each(d=>{const lx=half(d)+4,ly=(d.h||28)/2+4;d.x=Math.max(-W+lx,Math.min(W-lx,d.x));d.y=Math.max(-H+ly,Math.min(H-ly-22,d.y));});
- linkSel.attr("d",l=>`M${l.source.x},${l.source.y}L${l.target.x},${l.target.y}`);
+ nodeSel.each(d=>{const lx=(d.w||60)/2+4,ly=(d.h||28)/2+4;d.x=Math.max(-W+lx,Math.min(W-lx,d.x));d.y=Math.max(-H+ly,Math.min(H-ly-22,d.y));});
+ const dd=l=>`M${l.source.x},${l.source.y}L${l.target.x},${l.target.y}`;
+ linkSel.attr("d",dd); hitSel.attr("d",dd);
  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
 });
+function fit(){const w=graphEl.clientWidth,h=graphEl.clientHeight;if(!w)return;svg.attr("viewBox",`${-w/2} ${-h/2} ${w} ${h}`);pin();sim.alpha(.4).restart();}
+const ro=new ResizeObserver(fit); ro.observe(graphEl);
+$("ch").addEventListener("input",ev=>{N=+ev.target.value;update();});
 
-const graphEl = document.querySelector(".graph");
-const fit = ()=>{const w=graphEl.clientWidth,h=graphEl.clientHeight; svg.attr("viewBox",`${-w/2} ${-h/2} ${w} ${h}`); sim.force("x").strength(w<600?.12:.06); sim.alpha(.3).restart();};
-const ro = new ResizeObserver(fit); ro.observe(graphEl);
+// family tree: each family drawn separately, stacked; distant ancestors listed as text
+function drawTree(){
+ const F=D.family.filter(f=>f[3]<=N&&byId[f[1]]&&byId[f[2]]);
+ const tsvg=d3.select("#tsvg"); tsvg.selectAll("*").remove();
+ const anc=F.filter(f=>f[0]==="ancestor"), T=F.filter(f=>f[0]!=="ancestor");
+ const ancBy={}; anc.forEach(([,a,b,c])=>(ancBy[a]??=[]).push(b));
+ $("anc").innerHTML=Object.entries(ancBy).map(([a,bs])=>`<b>${esc(byId[a].name)}</b> is named as a distant ancestor of ${bs.map(b=>esc(byId[b].name)).join(", ")}.`).join(" ");
+ const ids=[...new Set(T.flatMap(f=>[f[1],f[2]]))];
+ if(!ids.length){tsvg.attr("width",300).attr("height",60).append("text").attr("x",16).attr("y",36).attr("fill","var(--ink2)").text("No family ties revealed yet.");return;}
+ const par={},kids={},sp={},sib={};ids.forEach(i=>{par[i]=[];kids[i]=[];sp[i]=[];sib[i]=[];});
+ T.forEach(([k,a,b])=>{if(k==="parent"){par[b].push(a);kids[a].push(b);}else if(k==="spouse"){sp[a].push(b);sp[b].push(a);}else{sib[a].push(b);sib[b].push(a);}});
+ // components
+ const comp={};let nc=0;ids.forEach(i=>{if(comp[i]!=null)return;const st=[i];comp[i]=nc;while(st.length){const x=st.pop();[...par[x],...kids[x],...sp[x],...sib[x]].forEach(y=>{if(comp[y]==null){comp[y]=nc;st.push(y);}});}nc++;});
+ const groups=[...Array(nc)].map((_,k)=>ids.filter(i=>comp[i]===k)).sort((a,b)=>Math.max(...b.map(i=>men(i,N)))-Math.max(...a.map(i=>men(i,N))));
+ const BW=104,BH=30,GAP=12,VG=78,PAD=16;
+ const X={},Y={};let y0=PAD,maxW=0;const frames=[];
+ groups.forEach(g=>{
+  const gen={};g.forEach(i=>gen[i]=0);
+  for(let it=0;it<40;it++){let ch=false;g.forEach(i=>{par[i].forEach(p=>{if(gen[i]<gen[p]+1){gen[i]=gen[p]+1;ch=true;}});[...sp[i],...sib[i]].forEach(s=>{if(gen[s]<gen[i]){gen[s]=gen[i];ch=true;}});});if(!ch)break;}
+  const rows={};g.forEach(i=>(rows[gen[i]]??=[]).push(i));const lv=Object.keys(rows).map(Number).sort((a,b)=>a-b);
+  const order=r=>{const out=[];r.sort((a,b)=>men(b,N)-men(a,N)).forEach(i=>{if(out.includes(i))return;out.push(i);sp[i].filter(s=>r.includes(s)&&!out.includes(s)).forEach(s=>out.push(s));});return out;};
+  lv.forEach(l=>rows[l]=order(rows[l]));
+  const cx={};const place=()=>lv.forEach(l=>rows[l].forEach((i,k)=>cx[i]=k));place();
+  for(let p=0;p<4;p++){lv.forEach(l=>{const bc=i=>{const q=par[i].length?par[i]:kids[i];return q.length?d3.mean(q,x=>cx[x]):cx[i];};
+   const units=[];rows[l].forEach(i=>{if(units.some(u=>u.includes(i)))return;units.push([i,...sp[i].filter(s=>rows[l].includes(s)&&!units.some(u=>u.includes(s)))]);});
+   units.sort((a,b)=>d3.mean(a,bc)-d3.mean(b,bc));rows[l]=units.flat();});place();}
+  lv.forEach((l,li)=>rows[l].forEach((i,k)=>{X[i]=PAD+k*(BW+GAP);Y[i]=y0+li*VG;}));
+  for(let p=0;p<3;p++)lv.forEach(l=>{let prev=-Infinity;rows[l].forEach((i,k)=>{let want=par[i].length?d3.mean(par[i],x=>X[x]):X[i];if(k&&sp[i].includes(rows[l][k-1]))want=prev+BW+GAP;X[i]=Math.max(want,prev+BW+GAP,PAD);prev=X[i];});});
+  const w=d3.max(g,i=>X[i])+BW+PAD;maxW=Math.max(maxW,w);frames.push(y0);y0+=lv.length*VG+18;
+ });
+ tsvg.attr("width",maxW).attr("height",y0);
+ const lines=tsvg.append("g"),boxes=tsvg.append("g"),midX=i=>X[i]+BW/2;
+ frames.slice(1).forEach(fy=>lines.append("line").attr("x1",PAD).attr("x2",maxW-PAD).attr("y1",fy-14).attr("y2",fy-14).attr("stroke","var(--line)"));
+ const done=new Set();
+ ids.forEach(a=>sp[a].forEach(b=>{const k=[a,b].sort().join();if(done.has(k))return;done.add(k);lines.append("line").attr("x1",midX(a)).attr("x2",midX(b)).attr("y1",Y[a]+BH/2).attr("y2",Y[b]+BH/2).attr("stroke","var(--accent)").attr("stroke-width",4);}));
+ ids.forEach(a=>sib[a].forEach(b=>{const k="s"+[a,b].sort().join();if(done.has(k)||par[a].length&&par[b].length)return;done.add(k);const yy=Y[a]-8;lines.append("path").attr("d",`M${midX(a)},${Y[a]}V${yy}H${midX(b)}V${Y[b]}`).attr("fill","none").attr("stroke","var(--silver)").attr("stroke-width",1.6);}));
+ const fam={};ids.forEach(c=>{if(!par[c].length)return;const k=[...par[c]].sort().join("+");(fam[k]??=[]).push(c);});
+ Object.entries(fam).forEach(([k,cs])=>{const ps=k.split("+");const px=d3.mean(ps,midX),py=d3.max(ps,p=>Y[p])+(ps.length>1?BH/2:BH);const ty=d3.min(cs,c=>Y[c])-14;const xs=cs.map(midX);
+  lines.append("path").attr("d",`M${px},${py}V${ty}M${Math.min(px,...xs)},${ty}H${Math.max(px,...xs)}`+xs.map(x=>`M${x},${ty}V${ty+14}`).join("")).attr("fill","none").attr("stroke","var(--silver)").attr("stroke-width",1.6);});
+ ids.forEach(i=>{const p=byId[i];const g=boxes.append("g").attr("transform",`translate(${X[i]},${Y[i]})`).attr("tabindex",0).attr("role","button").attr("aria-label",p.name);
+  g.append("rect").attr("width",BW).attr("height",BH).attr("rx",p.sex==="F"?BH/2:3).attr("fill",gc(p.group)).attr("stroke",i===sel?"var(--ink)":null).attr("stroke-width",3);
+  const t=g.append("text").attr("class","nm").attr("x",BW/2).attr("y",BH/2).attr("dy","0.35em").attr("text-anchor","middle").text(p.name);
+  if(t.node().getComputedTextLength()>BW-10)t.text(p.label);
+  const go=()=>{setTab("net");if(!nodeSel.data().some(d=>d.id===i)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=i;update();}else select(i);graphEl.scrollIntoView({block:"center"});};
+  g.on("click",go).on("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}});});
+}
 
-document.getElementById("ch").addEventListener("input",ev=>{N=+ev.target.value; update();});
+// static SVG export (resolves CSS variables so the file stands alone)
+function exportSvg(el,name,title){
+ const cs=getComputedStyle(document.documentElement), v=s=>s.replace(/var\((--[\w-]+)\)/g,(m,k)=>cs.getPropertyValue(k).trim()||m);
+ const c=el.cloneNode(true), vb=el.viewBox.baseVal, w=vb&&vb.width?vb.width:+el.getAttribute("width"), h=vb&&vb.height?vb.height:+el.getAttribute("height");
+ const x0=vb&&vb.width?vb.x:0, y0=vb&&vb.height?vb.y:0;
+ c.setAttribute("xmlns","http://www.w3.org/2000/svg"); c.setAttribute("width",w); c.setAttribute("height",h+40); c.setAttribute("viewBox",`${x0} ${y0-40} ${w} ${h+40}`);
+ c.querySelectorAll("*").forEach(n=>{for(const a of ["fill","stroke","style"]){const val=n.getAttribute(a);if(val&&val.includes("var("))n.setAttribute(a,v(val));}});
+ c.querySelectorAll(".hit").forEach(n=>n.remove());
+ const ns="http://www.w3.org/2000/svg", st=document.createElementNS(ns,"style");
+ st.textContent=`.nm{fill:#0d1714;font:600 13px Inter,Arial,sans-serif}.dim .shape,.dim .nm{opacity:.28}.link.dim{opacity:.12}`;
+ const bg=document.createElementNS(ns,"rect"); bg.setAttribute("x",x0);bg.setAttribute("y",y0-40);bg.setAttribute("width",w);bg.setAttribute("height",h+40);bg.setAttribute("fill",cs.getPropertyValue("--bg2").trim());
+ const t=document.createElementNS(ns,"text"); t.setAttribute("x",x0+16);t.setAttribute("y",y0-14);t.setAttribute("fill",cs.getPropertyValue("--ink").trim());t.setAttribute("style","font:700 20px Georgia,serif");t.textContent=title;
+ c.prepend(st,bg,t);
+ const blob=new Blob([new XMLSerializer().serializeToString(c)],{type:"image/svg+xml"}), a=document.createElement("a");
+ a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+$("dl-net").onclick=()=>exportSvg($("svg"),`lyra-malfoy-network-ch${N}.svg`,`Lyra Malfoy: who's who, chapters 1–${N}`);
+$("dl-tree").onclick=()=>exportSvg($("tsvg"),`lyra-malfoy-family-ch${N}.svg`,`Lyra Malfoy: family tree, chapters 1–${N}`);
+
 update();
+}
 }
 </script>
 </body>
