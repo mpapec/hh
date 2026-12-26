@@ -243,7 +243,7 @@ function setOrder(o){ord=o;
 }
 const men = (id,n)=>cum[id][n-1]||0;
 D.people.forEach(p=>{p.ageN=parseFloat(String(p.age).replace(/[^\d.]/g,""))||(p.age==="adult"?40:-1); p.groupL=(G[p.group]||G.other).label;});
-const stageAt=(e,n)=>{let s=null;for(const st of e[2]) if(pos[st[0]]<=n&&(!s||pos[st[0]]>pos[s[0]])) s=st; return s;};
+const stageAt=(e,n)=>{let s=null;for(const st of e[2]) if(pos[st[0]]<=n&&(!s||pos[st[0]]>=pos[s[0]])) s=st; return s;};
 
 let N=NCH, sel="lyra", focus="chap", tab="tree";
 const on=Object.fromEntries(Object.keys(TYPES).map(k=>[k,true]));
