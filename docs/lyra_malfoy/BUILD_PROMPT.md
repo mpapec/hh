@@ -157,7 +157,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
    - One sentence: "All 174 chapters of *Lyra Malfoy* by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife."
    - **One chapter slider** (1–174, starts at 174) labelled "Up to chapter **N**".
    - A line below it: `ch N "Title" · <era name>`.
-   - Two tabs, in this order: **Family tree** (selected, shown on load) and **Network**.
+   - Two tabs, in this order: **Family tree** (selected, shown on load) and **Network**. They are big, clearly separate buttons: each takes half the width (max 280px), 52px tall, 14px rounded corners, 17px text, with a 10px gap. The selected tab is filled `--accent` with dark text; the other is `--bg2` with a 2px `--line` border.
 2. **Loader**, shown until the data arrives. It streams `data.json` with `fetch` + `body.getReader()` and computes progress from a hard-coded total byte size; update that number whenever `data.json` changes. It shows a progress bar and "Loading the book's data: X of Y KB, about N s left". Put this script before the d3 script tag so loading starts immediately, and expose the promise as `window.DATA_P`. On failure it shows "Couldn't load the data: …".
 3. **Family tree tab**
    - **Note:** "Blood and marriage ties stated in the book up to the chosen chapter. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card."
@@ -218,7 +218,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
   - **Charge:** −200. **Collide:** half the box size + 5.
   - **Group anchors:** each group is pulled to a point on a ring at 36% of the width and height (`forceX`/`forceY`, strength 0.12).
   - **Lyra and Harry** are pinned side by side in the centre (`fx`/`fy` from their box widths).
-  - **Clamping:** on each tick, keep every box inside the frame, leaving 22px at the bottom for the hint.
+  - **Clamping:** on each tick, keep every box inside the frame.
 - **Nodes:** a box with the short name **inside** it. Font size `min(19, 11 + √mentions × 0.27)` px.
   - **Height:** 1.9 × the font size. **Width:** text width + 1.4 × the font size.
   - **Shape:** female = pill, male = rx 3, unknown = dashed `--ink` outline.
@@ -236,11 +236,13 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
 - **Views:**
   - **This chapter:** the people mentioned in chapter N itself.
     - **With "+ family":** their parents, spouses, children and siblings (not ancestors) are added, if revealed. They are drawn as relatives: a light fill (fill-opacity 0.2), a dashed outline "5 3" 2.5px in their **group colour**, and the name in `--ink`.
-    - **Fewer than 3 people mentioned:** a note at the top of the graph says "Chapter N mentions only A and B." (or "…mentions none of the listed characters.").
+    - **Fewer than 3 people mentioned:** a note says "Chapter N mentions only A and B." (or "…mentions none of the listed characters.").
   - **Lyra & Harry:** the people tied to Lyra or Harry (by enabled types), limited to the top 24 by mentions on wide screens (over 700px) or 14 on narrow ones. Only lines touching Lyra or Harry are drawn.
   - **Main cast:** the top 35 (wide) or 20 (narrow) by mentions, plus Lyra and Harry.
   - **Everyone:** all people revealed by chapter N.
   - **Default selection:** if the selected person isn't visible, select Lyra; if Lyra isn't visible either, the most-mentioned visible person.
+- **Note above the graph** (between the filters and the graph, never on top of it): a `--bg3` box with a 3px `--silver` left border. Besides the "This chapter" case above, it appears in any view that shows people but no lines: "No relationships have started by chapter N (an essay chapter), so there are no lines yet. Move the slider right." Include the part in brackets only for essay chapters. Example: Main cast at chapter 1 shows 12 names and no lines.
+- **Hint below the graph** (not inside it, so it never covers a name): "Tap a name to see only their ties · tap empty space to see everyone again · tap a line for its story". Boxes are clamped to the full frame.
 - **No zoom and no search box:** both were tried and removed at the user's request.
 - **The card** (shared by both tabs):
   - **Heading:** the name, in Cormorant 28px.

@@ -35,9 +35,10 @@ input[type=range]{flex:1 1 200px;accent-color:var(--silver);height:44px}
 .seg .chip[aria-pressed=true]{background:var(--silver);color:var(--bg);border-color:var(--silver)}
 .seg .chip[aria-pressed=false]{opacity:1}
 .chip svg{flex:none}
-.tabs{display:flex;gap:4px;margin-top:22px;border-bottom:1px solid var(--line)}
-.tab{min-height:44px;padding:0 18px;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink2);font:600 16px Inter,sans-serif;cursor:pointer}
-.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs{display:flex;gap:10px;margin-top:22px}
+.tab{flex:1 1 0;max-width:280px;min-height:52px;padding:0 18px;background:var(--bg2);border:2px solid var(--line);border-radius:14px;color:var(--ink2);font:600 17px Inter,sans-serif;cursor:pointer}
+.tab:hover{border-color:var(--silver);color:var(--ink)}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:16px}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
@@ -49,13 +50,13 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;cursor:pointer;font-size:15px}
 .chk input{width:20px;height:20px;accent-color:var(--silver)}
 .chk[hidden],.gnote[hidden]{display:none}
-.gnote{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:80%;text-align:center;font-size:14px;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.gnote{margin:14px 0 0;font-size:14px;color:var(--ink);background:var(--bg3);border-left:3px solid var(--silver);border-radius:6px;padding:8px 12px}
 .node.rel .shape{fill-opacity:.2;stroke-width:2.5px;stroke-dasharray:5 3}
 .node.rel .nm{fill:var(--ink)}
 #zall{position:absolute;left:8px;top:8px;background:var(--bg)}
 #zall[hidden]{display:none}
 .node.gone,.link.gone{display:none}
-.hint{position:absolute;left:12px;bottom:8px;font-size:13px;color:var(--ink2);pointer-events:none}
+.hint{margin:8px 0 0;font-size:13px;color:var(--ink2)}
 .pop{position:absolute;max-width:min(320px,90%);background:var(--bg);border:1px solid var(--silver);border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 6px 24px #0008;display:none}
 .pop b{display:block;margin-bottom:4px}
 .pop .rt{color:var(--ink2)}
@@ -155,10 +156,12 @@ td.num{font-variant-numeric:tabular-nums}
     <label class="chk" id="famwrap"><input type="checkbox" id="fam" checked> + family</label>
     <div class="chips" id="types"></div>
    </div>
+   <p class="gnote" id="gnote" hidden></p>
    <div class="stage">
-    <div class="graph"><svg id="svg" role="img" aria-label="Character relationship network"></svg><div class="pop" id="pop" role="dialog"></div><div class="gnote" id="gnote" hidden></div><button class="chip" id="zall" hidden>← Show everyone</button><div class="hint" id="hint">Tap a name to see only their ties · tap empty space to see everyone again</div></div>
+    <div class="graph"><svg id="svg" role="img" aria-label="Character relationship network"></svg><div class="pop" id="pop" role="dialog"></div><button class="chip" id="zall" hidden>← Show everyone</button></div>
     <aside class="card" id="card" aria-live="polite"></aside>
    </div>
+   <p class="hint">Tap a name to see only their ties · tap empty space to see everyone again · tap a line for its story</p>
    <div class="key" id="key"></div>
    <p><button class="chip" id="dl-net">Open network as SVG</button></p>
   </div>
@@ -345,8 +348,10 @@ function update(){
  if(!vs.has(sel))sel=vs.has("lyra")||!vis.length?"lyra":[...vis].sort((a,b)=>men(b.id,N)-men(a.id,N))[0].id;
  nodeSel.classed("rel",d=>d.rel); nodeSel.select(".shape").style("stroke",d=>d.rel?gc(d.group):null);
  const c0=order[N-1], nIn=vis.filter(d=>!d.rel).length;
- $("gnote").hidden=focus!=="chap"||nIn>=3;
- $("gnote").textContent=nIn===0?`Chapter ${c0} mentions none of the listed characters.`:`Chapter ${c0} mentions only ${vis.filter(d=>!d.rel).map(d=>d.label).join(" and ")}.`;
+ const few=focus==="chap"&&nIn<3, noLines=vis.length>1&&!vl.length;
+ $("gnote").hidden=!few&&!noLines;
+ $("gnote").textContent=few?(nIn===0?`Chapter ${c0} mentions none of the listed characters.`:`Chapter ${c0} mentions only ${vis.filter(d=>!d.rel).map(d=>d.label).join(" and ")}.`)
+  :`No relationships have started by chapter ${N}${chera[c0-1]===0?" (an essay chapter)":""}, so there are no lines yet. Move the slider right.`;
  curVis=vis; curVl=vl; sim.force("r",null); sim.force("x").strength(.12); sim.force("y").strength(.12);
  sim.nodes(vis); sim.force("link").links(vl); sim.force("collide").radius(d=>rad(d)+5); sim.alpha(.6).restart();
  hidePop(); if(iso){iso=false;nodes.forEach(d=>{if(d.id!=="lyra"&&d.id!=="harry"){d.fx=null;d.fy=null;}});pin();} $("zall").hidden=true; highlight(); card(); table(); if(tab==="tree")drawTree();
@@ -417,7 +422,7 @@ document.querySelector("#tbl tbody").addEventListener("click",ev=>{const tr=ev.t
 
 sim.on("tick",()=>{
  const W=graphEl.clientWidth/2,H=graphEl.clientHeight/2;
- nodeSel.each(d=>{const lx=(d.w||60)/2+4,ly=(d.h||28)/2+4;d.x=Math.max(-W+lx,Math.min(W-lx,d.x));d.y=Math.max(-H+ly,Math.min(H-ly-22,d.y));});
+ nodeSel.each(d=>{const lx=(d.w||60)/2+4,ly=(d.h||28)/2+4;d.x=Math.max(-W+lx,Math.min(W-lx,d.x));d.y=Math.max(-H+ly,Math.min(H-ly,d.y));});
  const dd=l=>`M${l.source.x},${l.source.y}L${l.target.x},${l.target.y}`;
  linkSel.attr("d",dd); hitSel.attr("d",dd);
  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
