@@ -47,8 +47,9 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 .chk input{width:20px;height:20px;accent-color:var(--silver)}
 .chk[hidden],.gnote[hidden]{display:none}
 .gnote{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:80%;text-align:center;font-size:14px;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
-.node.rel .shape{opacity:.65;stroke:var(--ink);stroke-width:1.5px;stroke-dasharray:2 3}
-.node.rel .nm{opacity:.75}
+.node.rel .shape{fill-opacity:.2;stroke-width:2.5px;stroke-dasharray:5 3}
+.node.rel .nm{fill:var(--ink)}
+.node.dim.rel .shape,.node.dim.rel .nm{opacity:.6}
 #zall{position:absolute;left:8px;top:8px;background:var(--bg)}
 #zall[hidden]{display:none}
 .node.gone,.link.gone{display:none}
@@ -193,7 +194,7 @@ td.num{font-variant-numeric:tabular-nums}
 <script>
 // start loading data right away, with real progress and time left
 window.DATA_P=(async()=>{
- const total=95592, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
+ const total=96433, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
  const r=await fetch("data.json"); if(!r.ok) throw new Error("HTTP "+r.status);
  const rd=r.body.getReader(), parts=[]; let got=0;
  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
@@ -344,7 +345,7 @@ function update(){
   return g;});
  nodeSel.call(shape); pin();
  if(!vs.has(sel))sel=vs.has("lyra")||!vis.length?"lyra":[...vis].sort((a,b)=>men(b.id,N)-men(a.id,N))[0].id;
- nodeSel.classed("rel",d=>d.rel);
+ nodeSel.classed("rel",d=>d.rel); nodeSel.select(".shape").style("stroke",d=>d.rel?gc(d.group):null);
  const c0=order[N-1], nIn=vis.filter(d=>!d.rel).length;
  $("gnote").hidden=focus!=="chap"||nIn>=3;
  $("gnote").textContent=nIn===0?`Chapter ${c0} mentions none of the listed characters.`:`Chapter ${c0} mentions only ${vis.filter(d=>!d.rel).map(d=>d.label).join(" and ")}.`;
