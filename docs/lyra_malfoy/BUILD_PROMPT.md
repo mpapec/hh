@@ -216,7 +216,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
    - **Sorting:** click or press Enter on a header to sort (▲/▼, `aria-sort`). The default is Mentions, descending.
    - **Visible rows:** only people revealed by chapter N.
    - **On phones:** every cell gets `data-l` labels and is shown as label: value.
-   - **Tapping a row** opens that person's card **in the current tab**, without switching tabs, and scrolls to the card. In the tree tab it also outlines them in the tree; in the network it isolates them.
+   - **Tapping a row** opens that person's card **in the current tab**, without switching tabs, and scrolls to the card. In the tree tab it also outlines them in the tree; in the network it highlights them.
 6. **Notes** below the table:
    - Ages are what the book states, with chapters in the card.
    - The chapters are not in time order (dated blog-style entries; early ones are essays). The slider shows what the book has revealed by chapter N, not where the story's clock stands.
@@ -239,11 +239,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
 - **Lines:** a straight path styled by the type of the **latest stage** revealed by chapter N.
   - **Tap target:** a transparent 16px-wide `.hit` path on top of each line.
   - **Tapping a line** opens a popover (with a × close button) showing "A – B" and every stage so far: "ch N: type, note".
-- **Selection:** tapping a node, or a name in the card, **isolates** it:
-  - Only that person and their direct ties stay visible; the others get `display:none`.
-  - The visible people are laid out in a ring around them (the selected person is fixed at 0,0, others get a `forceRadial` at 36% of the smaller side, strength 0.9, starting on the ring sorted by group).
-  - A **"← Show everyone"** chip appears in the graph's top-left corner. It, or tapping empty space in the graph, restores everyone and the normal forces.
-- **When not isolated:** lines not touching the selected person are faded (opacity 0.12). Other boxes are only slightly faded (shape opacity 0.85, names untouched), so every name stays readable. The selected box gets a 3px `--ink` outline.
+- **Selection:** tapping a node, or a name in the card, only **highlights** it; the graph does not rearrange and nobody is hidden (the user asked for no separate isolated view). Lines not touching the selected person are faded (opacity 0.12). Other boxes are only slightly faded (shape opacity 0.85, names untouched), so every name stays readable. The selected box gets a 3px `--ink` outline, and their card opens below the graph. (The old isolate code — ring layout and a "← Show everyone" chip — may remain unused.)
 - **Who can appear at all:** a person shows up in the graph only when they were revealed by chapter N **and** at least one of their relationships (any type, including the family-tie lines) has started by chapter N. Lyra and Harry are always shown. So at chapter 1, an essay that names 12 characters, every view shows just Lyra and Harry. The table still lists everyone revealed.
 - **Views:**
   - **This chapter:** the people mentioned in chapter N itself.
@@ -290,7 +286,7 @@ There is no JS runtime in the build environment. These checks were run in a real
   - the Family tree tab is shown with about 47 boxes;
   - the table has 96 rows;
   - the Network tab in "This chapter" view at chapter 86 shows 12 people (7 mentioned + 5 relatives: Lucius, Narcissa, Igor, Lily Potter, James Potter);
-  - tapping Hermione isolates her ties and "Show everyone" restores them;
+  - tapping Hermione highlights her ties without moving or hiding anyone;
   - at chapter 205, tapping Lady Lakshmi shows a pink line to Lord Vishnu;
   - tapping a table row while on the tree tab opens the card beside the tree.
 - **Screenshot** the graph on a phone-width screen and look for unreadable names, overlaps and overflow.

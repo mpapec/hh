@@ -399,7 +399,8 @@ function highlight(){
  linkSel.classed("dim",l=>!iso&&off(l)).classed("gone",l=>iso&&off(l)); hitSel.style("display",l=>iso&&off(l)?"none":null);
  return nb;
 }
-function select(id){const was=iso;if(was){iso=false;pin();}sel=id;iso=true;const nb=highlight();card();hidePop();isoLayout(nb);$("zall").hidden=false;}
+// tap = highlight the person and their ties and show the card; the graph does not rearrange
+function select(id){unIso();sel=id;highlight();card();hidePop();}
 
 const relHtml=(e,showNames)=>{const st=e[2].filter(s=>inN(s[0])).sort((a,b)=>pos[a[0]]-pos[b[0]]);return st.map(s=>`ch ${s[0]}: ${esc(TYPES[s[1]].label.toLowerCase())}, ${esc(s[2])}`).join("<br>");};
 function showPop(ev,l){
