@@ -451,7 +451,10 @@ function drawTree(){
  T.forEach(([k,a,b])=>{if(k==="parent"){par[b].push(a);kids[a].push(b);}else if(k==="spouse"){sp[a].push(b);sp[b].push(a);}else{sib[a].push(b);sib[b].push(a);}});
  // components
  const comp={};let nc=0;ids.forEach(i=>{if(comp[i]!=null)return;const st=[i];comp[i]=nc;while(st.length){const x=st.pop();[...par[x],...kids[x],...sp[x],...sib[x]].forEach(y=>{if(comp[y]==null){comp[y]=nc;st.push(y);}});}nc++;});
- const groups=[...Array(nc)].map((_,k)=>ids.filter(i=>comp[i]===k)).sort((a,b)=>Math.max(...b.map(i=>men(i,N)))-Math.max(...a.map(i=>men(i,N))));
+ let groups=[...Array(nc)].map((_,k)=>ids.filter(i=>comp[i]===k)).sort((a,b)=>Math.max(...b.map(i=>men(i,N)))-Math.max(...a.map(i=>men(i,N))));
+ // keep the gods' families together, at the place of the first one
+ const isGod=g=>g.filter(i=>byId[i].group==="divine").length*2>=g.length, gods=groups.filter(isGod);
+ if(gods.length>1){const at=groups.findIndex(isGod),rest=groups.filter(g=>!isGod(g));rest.splice(at,0,...gods);groups=rest;}
  const BW=104,BH=30,GAP=12,VG=78,PAD=16;
  const X={},Y={};let y0=PAD,maxW=0;const frames=[];
  groups.forEach(g=>{

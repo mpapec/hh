@@ -164,7 +164,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
    - **Note:** "Blood and marriage ties stated anywhere in the book. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card."
    - **Layout:** a two-column grid, with the tree on the left (scrollable box, max 80vh) and the character card on the right (340px). It becomes one column below 900px wide.
    - **The tree** (`drawTree`) uses the family ties revealed so far:
-     - **Families:** split the ties into connected components, one per family, and stack them vertically with a thin line between them. The family with the most-mentioned person comes first.
+     - **Families:** split the ties into connected components, one per family, and stack them vertically with a thin line between them. The family with the most-mentioned person comes first. Families whose members are mostly gods (group `divine`) are then moved together, all placed where the first of them was, so Calypso–Hecate–Philemon, Vishnu–Lakshmi and Shiva–Shakti appear one after another.
      - **Generations:** a child's generation is its parent's + 1. Spouses and siblings are moved to the same generation (iterate up to 40 times).
      - **Order within a row:** by mentions, with spouses kept next to each other. Then 4 barycentric passes order each row by the mean position of the parents or children. Finally, 3 passes put children under their parents' mean x, without overlaps.
      - **Boxes:** 104×30 with a 12px gap and 78px between generations. The fill is the group colour. Female = pill shape (rx 15), male = square corners (rx 3). Show the full name, or the short label if it doesn't fit. The selected person gets a 3px `--ink` outline.
