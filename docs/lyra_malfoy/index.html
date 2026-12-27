@@ -27,6 +27,10 @@ header p{color:var(--ink2);margin:8px 0 0;max-width:70ch}
 .slider label{white-space:nowrap;color:var(--ink2);font-size:14px}
 input[type=range]{flex:1 1 200px;accent-color:var(--silver);height:44px}
 #chname{font-weight:600}
+.stepper{display:flex;align-items:center;gap:10px;flex:1 1 240px}
+.stepper input{flex:1 1 auto}
+.step{width:44px;justify-content:center;padding:0;font-size:24px;flex:none}
+.step:disabled{opacity:.35;cursor:default}
 .slider.off{opacity:.5}
 .slider .eras{flex:1 1 100%}
 .chips,.seg{display:flex;flex-wrap:wrap;gap:8px}
@@ -142,7 +146,7 @@ td.num{font-variant-numeric:tabular-nums}
    <div class="controls" style="margin-top:16px">
    <div class="slider" id="sb">
     <label for="ch" id="chlab">Up to chapter <b id="chnum">205</b></label>
-    <input id="ch" type="range" min="1" max="205" value="205" step="1">
+    <div class="stepper"><button class="chip step" id="chprev" aria-label="Previous chapter">‹</button><input id="ch" type="range" min="1" max="205" value="205" step="1"><button class="chip step" id="chnext" aria-label="Next chapter">›</button></div>
    </div>
    <div id="chname"></div>
   </div>
@@ -194,7 +198,7 @@ td.num{font-variant-numeric:tabular-nums}
 <script>
 // start loading data right away, with real progress and time left
 window.DATA_P=(async()=>{
- const total=124195, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
+ const total=124129, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
  const r=await fetch("data.json"); if(!r.ok) throw new Error("HTTP "+r.status);
  const rd=r.body.getReader(), parts=[]; let got=0;
  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
@@ -328,7 +332,7 @@ function visibleSet(){
 
 function update(){
  const c=order[N-1];
- $("chlab").innerHTML=`Up to chapter <b>${N}</b>`;
+ $("chlab").innerHTML=`Up to chapter <b>${N}</b>`; $("chprev").disabled=+$("ch").value<=1; $("chnext").disabled=+$("ch").value>=NCH;
  $("chname").textContent=`ch ${c} "${CH[c-1]}" · ${ERAS[chera[c-1]]||""}`;
 
  const vis=visibleSet(), vs=new Set(vis.map(d=>d.id));
@@ -430,6 +434,8 @@ sim.on("tick",()=>{
 });
 function fit(){const w=graphEl.clientWidth,h=graphEl.clientHeight;if(!w)return;svg.attr("viewBox",`${-w/2} ${-h/2} ${w} ${h}`);pin();sim.alpha(.4).restart();}
 const ro=new ResizeObserver(fit); ro.observe(graphEl);
+const stepCh=d=>{const sl=$("ch"),v=Math.min(NCH,Math.max(1,+sl.value+d));if(v===+sl.value)return;sl.value=v;sl.dispatchEvent(new Event("input"));};
+$("chprev").onclick=()=>stepCh(-1); $("chnext").onclick=()=>stepCh(1);
 $("ch").addEventListener("input",ev=>{if(ord!=="book")setOrder("book");N=+ev.target.value;update();});
 
 // family tree: each family drawn separately, stacked; distant ancestors listed as text

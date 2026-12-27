@@ -19,11 +19,11 @@ DROP = {"sariputra", "buddha", "christ", "joseph", "magdalene", "maryam", "yosef
 def fix(ch, i):
     return PER.get((ch, i), GLOBAL.get(i, i))
 
-NAMEFIX = {"jamesmp": "James Malfoy-Potter", "lilyk": "Lily Krum", "lucia": "Lucia Malfoy-Potter", "mira": "Mira Malfoy-Potter", "draco": "Draco Malfoy-Potter", "igor": "Igor Krum", "albus": "Albus Krum", "irina": "Irina Krum"}
+NAMEFIX = {"jamesmp": "James Malfoy-Potter", "lilyk": "Lily Krum", "lucia": "Lucia Malfoy-Potter", "mira": "Mira Malfoy-Potter", "draco": "Draco Malfoy-Potter", "igor": "Igor Krum", "albus": "Albus Krum", "irina": "Irina Krum", "shiva": "Lord Shiva", "parvati": "Lady Shakti"}
 ROLEFIX = {"lilyk": "Hermione and Viktor's daughter, raised in the shared Malfoy-Potter household; James's constant playmate.",
            "jamesmp": "Lyra and Harry's son, raised in the shared household; Lily's constant playmate."}
 LABEL = {"voldemort": "Voldemort", "myrtle": "Myrtle", "jamesmp": "James jr", "lilyk": "Lily jr", "mcgonagall": "McGonagall",
-         "dumbledore": "Dumbledore", "kingsley": "Kingsley", "padmasambhava": "Padmasambhava"}
+         "dumbledore": "Dumbledore", "kingsley": "Kingsley", "padmasambhava": "Padmasambhava", "shiva": "Lord Shiva", "parvati": "Lady Shakti"}
 
 EXTRA_AKA = {"lyra": ["the scary girl"]}
 GROUPS = {"malfoy": {"label": "Malfoy & Black families", "slot": 1},
@@ -196,7 +196,7 @@ for (a, b), st in edges.items():
         ded.append(s)
     out_edges.append([a, b, ded[:6]])
 SIB = {("bellatrix", "narcissa"), ("andromeda", "narcissa"), ("andromeda", "bellatrix"), ("regulus", "sirius"), ("ginny", "ron"), ("george", "ron"), ("aberforth", "dumbledore"), ("bill", "ron"), ("charlie", "ron"),
-       ("alice", "lorena"), ("louis", "victoire"), ("shiva", "vishnu"), ("parvati", "vishnu")}
+       ("alice", "lorena"), ("louis", "victoire")}
 family[("sibling", "andromeda", "bellatrix")] = min(family.get(("sibling", "andromeda", "bellatrix"), 999), family.get(("sibling", "andromeda", "narcissa"), 999))
 for k in list(family):
     if k[0] == "sibling" and (k[1], k[2]) not in SIB and (k[2], k[1]) not in SIB: del family[k]

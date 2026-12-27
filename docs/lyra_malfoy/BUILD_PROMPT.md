@@ -76,7 +76,7 @@ The agents disagree on the children's ids and parents. Step 4 fixes that from fa
 
 ### 4. Merge into data.json
 
-Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and run `python3 -I merge.py data.json`. Expected output: `9 chunks; 96 people; 229 edges; 65 family`. The script is the specification, but these are the rules it applies:
+Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and run `python3 -I merge.py data.json`. Expected output: `9 chunks; 96 people; 229 edges; 63 family`. The script is the specification, but these are the rules it applies:
 
 - **Ids:**
   - Merge duplicates:
@@ -107,7 +107,7 @@ Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and 
     - From the new chapters: Lorena, Alice, Amy, Luna, Kate Brindlemore, Slughorn, Barney and Charles in Hogwarts; Louis, Michael and Victoire in Weasley; Theodore and Daphne in Others; Satan, the Jewel, Shiva and Parvati in Gods.
   - **Everyone else** is bucketed by keywords in their group and species.
 - **Weasley parents:** the extraction gave Bill and George only Arthur as parent (the book never names their mother); add Molly as parent wherever Arthur is, as in the original series, so all four children hang from the couple. 
-- **Siblings:** only this whitelist is kept: Bellatrix, Narcissa and Andromeda with one another; Regulus and Sirius; Ron with Ginny, George, Bill and Charlie; Aberforth and Dumbledore; Alice and Lorena Huxley; Louis and Victoire; Vishnu with Shiva and with Parvati. Figurative "siblings" (Hermione called Harry's sister, Lucia and Lily jr in the shared household) are dropped this way.
+- **Siblings:** only this whitelist is kept: Bellatrix, Narcissa and Andromeda with one another; Regulus and Sirius; Ron with Ginny, George, Bill and Charlie; Aberforth and Dumbledore; Alice and Lorena Huxley; Louis and Victoire. (Shiva and Shakti are deliberately not tied to Vishnu or anyone else in the family tree; only their own marriage stays.) Figurative "siblings" (Hermione called Harry's sister, Lucia and Lily jr in the shared household) are dropped this way.
 - **Ancestors:** an "ancestor" tie is dropped when a chain of parents already covers it.
 - **Mentions per chapter:** regex over every name and alias, plus first names that aren't titles or surnames. Ambiguous tokens are resolved by chapter:
   - James: James Potter or the child James jr
@@ -116,7 +116,7 @@ Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and 
   - Draco: only the child Draco
   - "Potter" counts for Harry, "Dark Lord" for Voldemort, and "Headmaster" for Dumbledore.
 - **People kept:** anyone with at least 2 mentions or at least 1 relationship. Lyra and Harry are always kept.
-  - **Name:** the longest name of at most 3 words. The children's names are fixed (`NAMEFIX`).
+  - **Name:** the longest name of at most 3 words. The children's names are fixed (`NAMEFIX`). The user also fixed `shiva` = **Lord Shiva** and `parvati` = **Lady Shakti** (the book calls them "the Great Lord"/"Lord Shiva" and "the Great Lady"/"Parvati"; those stay as other names).
   - **Short label:** the first name, unless it's a title. Fixed labels: Voldemort, Myrtle, James jr, Lily jr, McGonagall, Dumbledore, Kingsley.
 - **Age:** the stated numbers as a min–max range ("2–25"), "adult" when only that is stated, otherwise blank. Up to 6 age statements are kept as `[ch, "age (\"quote\")"]`.
 - **Also known as (`aka`):** aliases and names other than the main name. Each must contain a capital letter or start with "the". Single words of the main name and family words (mom, dad and so on) are dropped. At most 40 characters each, at most 12 per person. Lyra gets "the scary girl" first.
@@ -176,7 +176,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
    - **Tapping** a box (click, Enter or Space) selects that person, shows their card beside the tree and redraws the outline. On narrow screens it also scrolls to the card. It **does not** switch to the Network tab. Names in the card's relationship list do the same thing.
    - **Button:** "Open family tree as SVG".
 4. **Network tab**
-   - **Chapter slider, only in this tab, at its top:** one slider (1–205, starts at 205) labelled "Up to chapter **N**", with a line below it: `ch N "Title" · <era name>`. Switching to the tree sets N to 205; switching back restores the slider's value.
+   - **Chapter slider, only in this tab, at its top:** one slider (1–205, starts at 205) labelled "Up to chapter **N**", with **‹ and › buttons** (44px round chips) on either side that step one chapter back or forward and are disabled at 1 and 205, and a line below it: `ch N "Title" · <era name>`. Switching to the tree sets N to 205; switching back restores the slider's value.
    - **First row:** a segmented control with three buttons, in this order:
      - **This chapter** (default)
      - **Main cast**
