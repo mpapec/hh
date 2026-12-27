@@ -296,7 +296,7 @@ $("t-net").onclick=()=>setTab("net"); $("t-tree").onclick=()=>setTab("tree");
 // graph
 const svg=d3.select("#svg"), graphEl=document.querySelector(".graph");
 const gZ=svg.append("g"), gL=gZ.append("g"), gH=gZ.append("g"), gN=gZ.append("g");
-let iso=false, curVis=[], curVl=[];
+let iso=false, curVis=[], curVl=[], lastGk="";
 // isolate: only the chosen person and their ties, laid out in a ring around them
 function isoLayout(nb){
  const W=graphEl.clientWidth,H=graphEl.clientHeight,c=nById[sel];
@@ -362,6 +362,9 @@ function update(){
  $("chsum").textContent=(D.summ&&D.summ[c-1])||"";
  $("chname").textContent=`ch ${c} "${CH[c-1]}" · ${ERAS[chera[c-1]]||""}`;
 
+ // rebuild the graph only when what it shows has changed (not on a tab switch)
+ const gk=JSON.stringify([N,ord,focus,$("fam").checked,on]);
+ if(tab==="net"&&gk!==lastGk){lastGk=gk;
  const vis=visibleSet(), vs=new Set(vis.map(d=>d.id));
  const vl=links.filter(l=>{const s=stageAt(l.e,N);if(!s||!on[s[1]]||!vs.has(l.e[0])||!vs.has(l.e[1]))return false;
    if(focus==="core")return ["lyra","harry"].includes(l.e[0])||["lyra","harry"].includes(l.e[1]);return true;});
@@ -386,6 +389,7 @@ function update(){
   :`No relationships have started by chapter ${N}${chera[c0-1]===0?" (an essay chapter)":""}, so there are no lines yet. Move the slider right.`;
  curVis=vis; curVl=vl; sim.force("r",null); sim.force("x").strength(.12); sim.force("y").strength(.12);
  sim.nodes(vis); sim.force("link").links(vl); sim.force("collide").radius(d=>rad(d)+5); sim.alpha(.6).restart();
+ }
  hidePop(); if(iso){iso=false;nodes.forEach(d=>{if(d.id!=="lyra"&&d.id!=="harry"){d.fx=null;d.fy=null;}});pin();} $("zall").hidden=true; highlight(); card(); table(); if(tab==="tree")drawTree();
 }
 
@@ -460,7 +464,8 @@ sim.on("tick",()=>{
  linkSel.attr("d",dd); hitSel.attr("d",dd);
  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
 });
-function fit(){const w=graphEl.clientWidth,h=graphEl.clientHeight;if(!w)return;svg.attr("viewBox",`${-w/2} ${-h/2} ${w} ${h}`);pin();sim.alpha(.4).restart();}
+let fitW=0,fitH=0;
+function fit(){const w=graphEl.clientWidth,h=graphEl.clientHeight;if(!w||(w===fitW&&h===fitH))return;fitW=w;fitH=h;svg.attr("viewBox",`${-w/2} ${-h/2} ${w} ${h}`);pin();sim.alpha(.4).restart();}
 const ro=new ResizeObserver(fit); ro.observe(graphEl);
 const stepCh=d=>{const sl=$("ch"),v=Math.min(NCH,Math.max(1,+sl.value+d));if(v===+sl.value)return;sl.value=v;sl.dispatchEvent(new Event("input"));};
 $("chprev").onclick=()=>stepCh(-1); $("chnext").onclick=()=>stepCh(1);
