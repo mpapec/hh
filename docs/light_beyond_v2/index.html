@@ -294,67 +294,96 @@ $("types").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!
 $("focus").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;focus=b.dataset.f;$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));$("famwrap").hidden=focus!=="chap";update();});
 $("fam").addEventListener("change",()=>update());
 const usedGroups=[...new Set(D.people.map(p=>p.group))];
-$("key").innerHTML=Object.entries(G).filter(([k])=>usedGroups.includes(k)).map(([k,g])=>`<span><i class="dot" style="background:${gc(k)}"></i>${esc(g.label)}</span>`).join("")+
+$("key").innerHTML=Object.entries(G).filter(([k])=>usedGroups.includes(k)).map(([k,g])=>`<span><i class="dot" style="background:${gc(k)}"></i>${({shiva:"🔱",vishnu:"🪷",judges:"⚖️",earth:"🌍",demons:"🔥",church:"✝️",angels:"🕊️",other:"✨"})[k]||"✨"} ${esc(g.label)}</span>`).join("")+
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Female</span>`+
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Male</span>`+
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/></svg>Other / unknown</span>`+
- `<span>Bigger name = more mentions</span>`;
+ `<span>Bigger name = more mentions</span><span><svg width="24" height="14"><rect x="3" y="3" width="18" height="8" rx="4" fill="#ffd27a" style="filter:drop-shadow(0 0 3px #ffd27a)"/></svg>Golden glow = a God</span>`;
 const setTab=t=>{tab=t;$("t-net").setAttribute("aria-selected",t==="net");$("t-tree").setAttribute("aria-selected",t==="tree");$("net").style.display=t==="net"?"":"none";$("tree").style.display=t==="tree"?"block":"none";N=t==="tree"?NCH:+$("ch").value;
  if(t==="tree")update();else{fit();update();}};
 $("t-net").onclick=()=>setTab("net"); $("t-tree").onclick=()=>setTab("tree");
 
-// graph: AntV G6 (canvas), d3-force layout
+// graph: AntV G6 draws it; the layout is computed off-screen with d3-force, then shown once (no bouncing)
 const graphEl=document.querySelector(".graph"), gbox=$("g6");
 const CS=getComputedStyle(document.documentElement), cv=s=>String(s).replace(/var\((--[\w-]+)\)/g,(m,k)=>CS.getPropertyValue(k).trim()||m);
-const INK=cv("var(--ink)"), BG2=cv("var(--bg2)");
-let curVis=[], curVl=[], lastGk="", popEdge=null, graph=null, gp=Promise.resolve();
+const INK=cv("var(--ink)"), BG2=cv("var(--bg2)"), GOLD="#ffd27a";
+const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+let curVis=[], curVl=[], lastGk="", popEdge=null, graph=null, gp=Promise.resolve(), lastKey="";
 const nodes=D.people.map(p=>({...p})), nById=Object.fromEntries(nodes.map(n=>[n.id,n]));
 const links=D.edges.filter(e=>nById[e[0]]&&nById[e[1]]).map(e=>({source:nById[e[0]],target:nById[e[1]],e,id:e[0]+"~"+e[1]}));
 const lById=Object.fromEntries(links.map(l=>[l.id,l]));
+// one icon per group, shown in front of the name (and in the key)
+const ICON={shiva:"🔱",vishnu:"🪷",judges:"⚖️",earth:"🌍",demons:"🔥",church:"✝️",angels:"🕊️",other:"✨"};
+const icon=g=>ICON[g]||ICON.other;
+const isGod=d=>/^(Lord|Lady) /.test(d.name);
+const txt=d=>icon(d.group)+" "+d.label;
 const fs=d=>Math.round(Math.min(19,11+Math.sqrt(men(d.id,N))*0.27));
 const mctx=document.createElement("canvas").getContext("2d");
-const sizeOf=d=>{const f=fs(d);mctx.font=`600 ${f}px Inter,sans-serif`;const h=f*1.9;d.w=Math.max(mctx.measureText(d.label).width+f*1.4,h);d.h=h;};
+const sizeOf=d=>{const f=fs(d);mctx.font=`600 ${f}px Inter,sans-serif`;const h=f*1.9;d.w=Math.max(mctx.measureText(txt(d)).width+f*1.4,h);d.h=h;};
 const central=id=>id===P1||id===P2;
-// group anchors on a ring, the central pair held in the middle
+// group anchors on a ring around 0,0; the central pair is pinned in the middle
 const ringKeys=Object.keys(G);
-// G6 lays out in canvas coordinates (0,0 = top left), so everything is offset by the canvas centre
-const anchor=id=>{const W=Math.max(graphEl.clientWidth,320),H=Math.max(graphEl.clientHeight,320),cx=W/2,cy=H/2;
- if(id===P1)return[cx-((nById[P1].w||90)/2+10),cy];if(id===P2)return[cx+(nById[P2].w||90)/2+10,cy];
- const i=ringKeys.indexOf(nById[id].group),a=(i/ringKeys.length)*2*Math.PI-Math.PI/2;return[cx+Math.cos(a)*W*.36,cy+Math.sin(a)*H*.36];};
-const last={}; // last known positions, so a chapter step starts from the current picture
-const nid=n=>typeof n==="object"?n.id:n;
+const anchor=id=>{if(id===P1)return[-((nById[P1].w||90)/2+10),0];if(id===P2)return[(nById[P2].w||90)/2+10,0];
+ const W=Math.max(graphEl.clientWidth,320),H=Math.max(graphEl.clientHeight,320),i=ringKeys.indexOf(nById[id].group),a=(i/ringKeys.length)*2*Math.PI-Math.PI/2;return[Math.cos(a)*W*.36,Math.sin(a)*H*.36];};
+const last={}; // where each character was last shown (or dropped), so the next layout starts from the current picture
+function layout(vis,vl){
+ const warm=vis.some(d=>last[d.id]&&!central(d.id));
+ const sn=vis.map(d=>{let p=last[d.id];
+  if(!p){ // a newcomer starts next to someone already on screen it is tied to, else at its group's anchor
+   const nb=vl.find(l=>(l.e[0]===d.id&&last[l.e[1]])||(l.e[1]===d.id&&last[l.e[0]]));
+   const q=nb?last[nb.e[0]===d.id?nb.e[1]:nb.e[0]]:{x:anchor(d.id)[0],y:anchor(d.id)[1]};
+   p={x:q.x+(Math.random()-.5)*60,y:q.y+(Math.random()-.5)*60};}
+  const o={id:d.id,x:p.x,y:p.y,r:Math.max(d.w,d.h)/2};
+  if(central(d.id)){const [ax,ay]=anchor(d.id);o.fx=ax;o.fy=ay;}
+  return o;});
+ const by=Object.fromEntries(sn.map(o=>[o.id,o]));
+ const sl=vl.map(l=>({source:by[l.e[0]],target:by[l.e[1]]}));
+ const sim=d3.forceSimulation(sn).stop()
+  .force("link",d3.forceLink(sl).distance(110).strength(l=>central(l.source.id)||central(l.target.id)?.08:.4))
+  .force("charge",d3.forceManyBody().strength(-160))
+  .force("collide",d3.forceCollide(o=>o.r+5).strength(.8).iterations(2))
+  .force("x",d3.forceX(o=>anchor(o.id)[0]).strength(.12))
+  .force("y",d3.forceY(o=>anchor(o.id)[1]).strength(.12))
+  .velocityDecay(.6);
+ // warm start: a gentle settle from where everyone already is; cold start: a full layout
+ sim.alpha(warm?.3:1); for(let i=0,n=warm?160:320;i<n;i++)sim.tick();
+ sn.forEach(o=>{last[o.id]={x:o.x,y:o.y};});
+ return by;
+}
 function makeGraph(){
- graph=new G6.Graph({container:gbox,width:graphEl.clientWidth,height:graphEl.clientHeight,background:BG2,autoFit:"view",padding:24,
+ graph=new G6.Graph({container:gbox,width:graphEl.clientWidth,height:graphEl.clientHeight,background:BG2,padding:24,
   data:{nodes:[],edges:[]},
   node:{type:"rect",
-   style:d=>{const n=nById[d.id],known=n.sex==="F"||n.sex==="M",gcol=cv(gc(n.group));
+   style:d=>{const n=nById[d.id],known=n.sex==="F"||n.sex==="M",gcol=cv(gc(n.group)),god=isGod(n);
     return{size:[n.w,n.h],radius:n.sex==="F"?n.h/2:3,fill:gcol,fillOpacity:n.rel?.2:1,
      stroke:n.rel?gcol:known?gcol:INK,lineWidth:n.rel?2.5:known?0:1.5,lineDash:n.rel?[5,3]:known?0:[4,3],
-     labelText:n.label,labelPlacement:"center",labelFill:n.rel?INK:"#0d1714",labelFontSize:fs(n),labelFontWeight:600,labelFontFamily:"Inter, sans-serif",cursor:"pointer"};},
+     shadowColor:god?GOLD:undefined,shadowBlur:god?(central(n.id)?18:12):0,
+     labelText:txt(n),labelPlacement:"center",labelFill:n.rel?INK:"#0d1714",labelFontSize:fs(n),labelFontWeight:600,labelFontFamily:"Inter, sans-serif",cursor:"pointer"};},
    state:{selected:{stroke:INK,lineWidth:3,lineDash:0,halo:false},dim:{opacity:.85}}},
   edge:{type:"line",
    style:d=>{const l=lById[d.id],t=TYPES[stageAt(l.e,N)[1]];
     return{stroke:cv(t.c),lineWidth:t.w,lineDash:t.dash?t.dash.split(" ").map(Number):0,lineCap:"round",endArrow:false,cursor:"pointer",increasedLineWidthForHitTesting:14};},
    state:{dim:{opacity:.12},on:{shadowColor:"#ffffff",shadowBlur:8,opacity:1}}},
-  layout:{type:"d3-force",
-   link:{distance:110,strength:l=>central(nid(l.source))||central(nid(l.target))?.08:.4},
-   manyBody:{strength:-200},
-   collide:{radius:n=>{const d=nById[n.id];return Math.max(d.w,d.h)/2+5;},strength:.9},
-   x:{x:n=>anchor(n.id)[0],strength:n=>central(n.id)?1:.12},
-   y:{y:n=>anchor(n.id)[1],strength:n=>central(n.id)?1:.12}},
-  behaviors:["drag-canvas",{type:"zoom-canvas",sensitivity:.6},"drag-element-force"],
-  animation:false});
+  behaviors:["drag-canvas",{type:"zoom-canvas",sensitivity:.6},{type:"drag-element",shadow:false}],
+  animation:reduce()?false:{duration:450,easing:"ease-in-out"}});
  graph.on("node:click",ev=>select(ev.target.id));
  graph.on("edge:click",ev=>showPop(ev,lById[ev.target.id]));
  graph.on("canvas:click",()=>hidePop());
- graph.on("afterlayout",()=>graph.getNodeData().forEach(n=>{last[n.id]={x:n.style.x,y:n.style.y};}));
+ // a dragged name stays where it is dropped, and later layouts start from there
+ graph.on("node:dragend",ev=>{const n=graph.getNodeData(ev.target.id);if(n&&n.style)last[n.id]={x:n.style.x,y:n.style.y};});
 }
+const outOfView=()=>{const w=graphEl.clientWidth,h=graphEl.clientHeight;return graph.getNodeData().some(n=>{const nn=nById[n.id],[x,y]=graph.getViewportByCanvas([n.style.x,n.style.y]);
+ return x-nn.w/2<4||y-nn.h/2<4||x+nn.w/2>w-4||y+nn.h/2>h-4;});};
 function draw(vis,vl){
- if(!graph)makeGraph();
+ const first=!graph; if(first)makeGraph();
  vis.forEach(sizeOf);
- const data={nodes:vis.map(d=>{const p=last[d.id]||{x:anchor(d.id)[0]+(Math.random()-.5)*40,y:anchor(d.id)[1]+(Math.random()-.5)*40};if(central(d.id)){const [ax,ay]=anchor(d.id);return{id:d.id,fx:ax,fy:ay,data:{fx:ax,fy:ay},style:{x:ax,y:ay,fx:ax,fy:ay}};}return{id:d.id,style:{x:p.x,y:p.y}};}),
-  edges:vl.map(l=>({id:l.id,source:l.e[0],target:l.e[1]}))};
- gp=gp.then(()=>{graph.setData(data);return graph.render();}).catch(e=>console.error(e));
+ const by=layout(vis,vl);
+ const data={nodes:vis.map(d=>({id:d.id,style:{x:by[d.id].x,y:by[d.id].y}})),edges:vl.map(l=>({id:l.id,source:l.e[0],target:l.e[1]}))};
+ // refit when the view changed (first draw, another filter) or when someone would be off screen; a chapter step keeps your zoom
+ const key=JSON.stringify([focus,$("fam").checked,on]), refit=first||key!==lastKey; lastKey=key;
+ gp=gp.then(()=>{graph.setData(data);return graph.render();})
+  .then(()=>refit||outOfView()?graph.fitView({when:"always"},refit&&!first&&!reduce()?{duration:400}:false):null)
+  .catch(e=>console.error(e));
 }
 
 function visibleSet(){
