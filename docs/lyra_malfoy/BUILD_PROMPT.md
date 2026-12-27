@@ -263,8 +263,10 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
     - **House**
     - **Fate**
     - **Also known as**, only if there are any
-    - **This chapter**, only in the This chapter view: "mentioned 3 times in ch 86" (singular for 1), or "not mentioned; shown as family"
+    - **This chapter**, only in the This chapter view of the Network tab (never in the Family tree tab): "mentioned 3 times in ch 86" (singular for 1), or "not mentioned; shown as family"
     - **Mentions:** "N in ch 1–N"
+    (both definition lists use a fixed first column of 7.6em, so they line up)
+  - **Family** (only if any): a small uppercase heading "FAMILY" (13px, --ink2) and a second definition list with rows **Parents**, **Spouse**, **Children**, **Siblings**, each only if non-empty. Built from `family` ties known by chapter N; siblings are the stated sibling ties **plus everyone who shares a parent** (so the Malfoy-Potter and Krum children and the Weasleys list each other). Names are underlined buttons sorted by mentions; tapping one opens that person's card (staying in the current tab).
   - **Then:** the role, the characteristic quote as a blockquote with its chapter, and a list of relationships sorted by the other person's mentions. Each entry has a line sample, the other person's name as a button, and the stages so far.
 
 **SVG export:** clone the SVG and replace every `var(--x)` in fill, stroke and style with the computed value. Remove the `.hit` paths. Add a style block, a `--bg2` background and a 20px title line ("Lyra Malfoy: who's who, chapters 1–N" or "…: family tree, chapters 1–N"). Make it a Blob URL and **open it in a new tab** with `window.open`. Only if that's blocked, fall back to a download link. Revoke the URL after 60 s. Don't name a variable `w` near the existing width variable: a duplicate `const` once blanked the whole page.

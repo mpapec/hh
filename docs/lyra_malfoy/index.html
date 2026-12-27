@@ -83,7 +83,7 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 @media(max-width:900px){.card{max-height:none}}
 .card h3{font:700 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 4px}
 .card .sub{color:var(--ink2);font-size:14px;margin-bottom:12px}
-.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px;font-size:15px}
+.card dl{display:grid;grid-template-columns:7.6em 1fr;gap:4px 14px;margin:0 0 14px;font-size:15px}
 .card dt{color:var(--ink2)}
 .card dd{margin:0}
 .card blockquote{margin:12px 0 0;padding-left:12px;border-left:2px solid var(--line);color:var(--silver);font-style:italic;font-size:15px}
@@ -92,6 +92,9 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 .card li{margin:8px 0}
 .card li button{all:unset;cursor:pointer;font-weight:600}
 .card .rt{color:var(--ink2);font-size:13px}
+.card .fh{margin:0 0 6px;font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.card dl.fam dd button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;padding:2px 0}
+.card dl.fam dd button:focus-visible{outline:2px solid var(--silver)}
 .key{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;font-size:14px;color:var(--ink2)}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
@@ -426,12 +429,19 @@ function card(){
   return [men(o.id,N),`<li>${lineSvg(st[1])} <button data-id="${o.id}">${esc(o.name)}</button><br><span class="rt">${relHtml(e)}</span></li>`];
  }).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join("");
  const ages=(p.ages||[]).filter(a=>inN(a[0]));
+ // family known by chapter N: parents, spouse, children, siblings (stated, or sharing a parent)
+ const fam=D.family.filter(f=>inN(f[3])&&byId[f[1]]&&byId[f[2]]), par=new Set(), kid=new Set(), sp=new Set(), sib=new Set();
+ fam.forEach(([k,a,b])=>{if(k==="parent"){if(b===sel)par.add(a);if(a===sel)kid.add(b);}else if(k==="spouse"){if(a===sel)sp.add(b);if(b===sel)sp.add(a);}else if(k==="sibling"){if(a===sel)sib.add(b);if(b===sel)sib.add(a);}});
+ fam.forEach(([k,a,b])=>{if(k==="parent"&&par.has(a)&&b!==sel)sib.add(b);});
+ const who=ids=>[...ids].sort((a,b)=>men(b,N)-men(a,N)).map(i=>`<button data-id="${i}">${esc(byId[i].name)}</button>`).join(", ");
+ const famRows=[["Parents",par],["Spouse",sp],["Children",kid],["Siblings",sib]].filter(r=>r[1].size).map(([l,ids])=>`<dt>${l}</dt><dd>${who(ids)}</dd>`).join("");
  $("card").innerHTML=$("tcard").innerHTML=`<h3>${esc(p.name)}</h3>
   <div class="sub">${esc(p.groupL)} · first appears in ch ${p.first}, "${esc(CH[p.first-1])}"</div>
   <dl><dt>Sex</dt><dd>${p.sex==="F"?"Female":p.sex==="M"?"Male":"Unknown"}</dd>
   <dt>Age</dt><dd>${esc(p.age||"not given")}${ages.length?`<br><span class="rt">${ages.map(a=>`ch ${a[0]}: ${esc(a[1])}`).join("<br>")}</span>`:""}</dd>
   ${p.species&&p.species!=="human"?`<dt>Species</dt><dd>${esc(p.species)}</dd>`:""}
-  <dt>House</dt><dd>${esc(p.house||"—")}</dd><dt>Fate</dt><dd>${esc(p.fate)}</dd>${p.aka&&p.aka.length?`<dt>Also known as</dt><dd>${p.aka.map(esc).join(", ")}</dd>`:""}${focus==="chap"?`<dt>This chapter</dt><dd>${p.men[order[N-1]-1]?`mentioned ${p.men[order[N-1]-1]} time${p.men[order[N-1]-1]===1?"":"s"} in ch ${order[N-1]}`:"not mentioned; shown as family"}</dd>`:""}<dt>Mentions</dt><dd>${men(p.id,N)} ${ord==="book"?`in ch 1–${N}`:`in the first ${N} chapters by story order`}</dd></dl>
+  <dt>House</dt><dd>${esc(p.house||"—")}</dd><dt>Fate</dt><dd>${esc(p.fate)}</dd>${p.aka&&p.aka.length?`<dt>Also known as</dt><dd>${p.aka.map(esc).join(", ")}</dd>`:""}${focus==="chap"&&tab==="net"?`<dt>This chapter</dt><dd>${p.men[order[N-1]-1]?`mentioned ${p.men[order[N-1]-1]} time${p.men[order[N-1]-1]===1?"":"s"} in ch ${order[N-1]}`:"not mentioned; shown as family"}</dd>`:""}<dt>Mentions</dt><dd>${men(p.id,N)} ${ord==="book"?`in ch 1–${N}`:`in the first ${N} chapters by story order`}</dd></dl>
+  ${famRows?`<h4 class="fh">Family</h4><dl class="fam">${famRows}</dl>`:""}
   <div>${esc(p.role)}</div>
   ${p.quote?`<blockquote>${esc(p.quote)}<small>ch ${p.qch}</small></blockquote>`:""}
   ${rel?`<ul>${rel}</ul>`:""}`;
