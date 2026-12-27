@@ -221,7 +221,7 @@ td.num{font-variant-numeric:tabular-nums}
 <script>
 // start loading data right away, with real progress and time left
 window.DATA_P=(async()=>{
- const total=161645, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
+ const total=162709, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
  const r=await fetch("data.json"); if(!r.ok) throw new Error("HTTP "+r.status);
  const rd=r.body.getReader(), parts=[]; let got=0;
  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
@@ -270,7 +270,10 @@ function setOrder(o){ord=o;
 }
 const men = (id,n)=>cum[id][n-1]||0;
 D.people.forEach(p=>{p.ageN=parseFloat(String(p.age).replace(/[^\d.]/g,""))||(p.age==="adult"?40:-1); p.groupL=(G[p.group]||G.other).label;});
-const stageAt=(e,n)=>{let s=null;for(const st of e[2]) if(pos[st[0]]<=n&&(!s||pos[st[0]]>pos[s[0]])) s=st; return s;};
+// current status at n: the latest stage reached (later one wins within a chapter);
+// remembered past events (flag st[3]) never override a present-day status
+const stageAt=(e,n)=>{let s=null,p=null;for(const st of e[2]){if(pos[st[0]]>n)continue;
+ if(st[3]){if(!p||pos[st[0]]>=pos[p[0]])p=st;}else if(!s||pos[st[0]]>=pos[s[0]])s=st;} return s||p;};
 
 let N=NCH, sel="lyra", focus="chap", tab="tree";
 const on=Object.fromEntries(Object.keys(TYPES).map(k=>[k,true]));

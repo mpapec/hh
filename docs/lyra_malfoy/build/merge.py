@@ -191,10 +191,13 @@ out_edges = []
 for (a, b), st in edges.items():
     if a not in keep or b not in keep: continue
     st = sorted(st, key=lambda s: s[0]); ded = []
+    PAST = re.compile(r'^\s*(recall|recalled|recalls|past|remembered|memory|flashback|formerly|in the past|years ago)\b|\b(old|former) crush\b', re.I)
     for s in st:
-        if ded and ded[-1][1] == s[1]: continue
-        ded.append(s)
-    out_edges.append([a, b, ded[:6]])
+        past = bool(PAST.match(s[2]) or re.search(r'\b(old|former) crush\b', s[2], re.I))
+        if ded and ded[-1][1] == s[1] and not past: continue
+        ded.append(s + [1] if past else s)
+    # keep every status change (no cap), so the line always shows the latest one
+    out_edges.append([a, b, ded])
 SIB = {("bellatrix", "narcissa"), ("andromeda", "narcissa"), ("andromeda", "bellatrix"), ("regulus", "sirius"), ("ginny", "ron"), ("george", "ron"), ("aberforth", "dumbledore"), ("bill", "ron"), ("charlie", "ron"),
        ("alice", "lorena"), ("louis", "victoire")}
 family[("sibling", "andromeda", "bellatrix")] = min(family.get(("sibling", "andromeda", "bellatrix"), 999), family.get(("sibling", "andromeda", "narcissa"), 999))
@@ -234,6 +237,13 @@ for f in files:
     for x in json.load(open(f)).get("story_time") or []: when[int(x["ch"])] = x["when"]
 chera = [era(when.get(i + 1, "years later")) for i in range(NCH)]
 lh = json.load(open(S + "lyraharry.json")) if __import__("os").path.exists(S + "lyraharry.json") else []
+# a married couple's line ends as marriage (love), whatever earlier stages said
+for e in out_edges:
+    k = ("spouse",) + tuple(sorted(e[:2]))
+    if k in family and family[k] <= NCH:
+        cur = [x for x in e[2] if len(x) < 4]
+        last = max(cur, key=lambda x: x[0]) if cur else None
+        if last and last[1] != "love": last[1] = "love"
 summ = [""] * NCH
 for f in sorted(glob.glob(S + "summ*.json")):
     for x in json.load(open(f)): summ[int(x["ch"]) - 1] = x["summary"].strip()
