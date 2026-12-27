@@ -293,7 +293,9 @@ $("key").innerHTML=Object.entries(G).filter(([k])=>usedGroups.includes(k)).map((
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Male</span>`+
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/></svg>Other / unknown</span>`+
  `<span>Bigger name = more mentions</span>`;
-const setTab=t=>{tab=t;$("t-net").setAttribute("aria-selected",t==="net");$("t-tree").setAttribute("aria-selected",t==="tree");$("net").style.display=t==="net"?"":"none";$("tree").style.display=t==="tree"?"block":"none";N=t==="tree"?NCH:+$("ch").value;if(t==="tree")update();else{fit();update();}};
+const setTab=t=>{tab=t;$("t-net").setAttribute("aria-selected",t==="net");$("t-tree").setAttribute("aria-selected",t==="tree");$("net").style.display=t==="net"?"":"none";$("tree").style.display=t==="tree"?"block":"none";N=t==="tree"?NCH:+$("ch").value;
+ // pause the layout while the network is hidden; on return, only finish whatever motion was left (no new kick)
+ if(t==="tree"){sim.stop();update();}else{fit();update();if(sim.alpha()>sim.alphaMin())sim.restart();}};
 $("t-net").onclick=()=>setTab("net"); $("t-tree").onclick=()=>setTab("tree");
 
 // graph
@@ -468,6 +470,8 @@ document.querySelector("#tbl tbody").addEventListener("click",ev=>{const tr=ev.t
  $("card").scrollIntoView({behavior:"smooth",block:"start"});});
 
 sim.on("tick",()=>{
+ // hidden (Family tree tab): width is 0, clamping would squeeze every node into one spot
+ if(!graphEl.clientWidth){sim.stop();return;}
  const W=graphEl.clientWidth/2,H=graphEl.clientHeight/2;
  nodeSel.each(d=>{const lx=(d.w||60)/2+4,ly=(d.h||28)/2+4;d.x=Math.max(-W+lx,Math.min(W-lx,d.x));d.y=Math.max(-H+ly,Math.min(H-ly,d.y));});
  const dd=l=>`M${l.source.x},${l.source.y}L${l.target.x},${l.target.y}`;
