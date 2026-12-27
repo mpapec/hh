@@ -1,0 +1,1084 @@
+{
+ "characters": [
+  {
+   "id": "igor",
+   "name": "Igor Krum",
+   "aliases": [
+    "Igor",
+    "Igor Krum, of the House of Malfoy-Potter",
+    "bro"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Krum family",
+   "house": "Gryffindor",
+   "age_statements": [
+    {
+     "ch": 196,
+     "text": "even if it is from an eleven-year-old",
+     "age": "11"
+    },
+    {
+     "ch": 200,
+     "text": "And it made you a grown man at twelve",
+     "age": "12"
+    }
+   ],
+   "fate": "Teaches DADA, subdues McGonagall wandlessly and teaches her wandless magic; registered as wandless user; starts dating and gets engaged to Lorena Huxley.",
+   "role": "Hermione and Viktor's son, assistant DADA teacher at Hogwarts alongside Lucia; makes his first adult decision by teaching the Headmistress.",
+   "quote": {
+    "ch": 195,
+    "text": "I never wish to be in a fair fight, nor do I care about the concept one bit, and I will now tell you why."
+   },
+   "first_ch": 190,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lucia",
+   "name": "Lucia Malfoy-Potter",
+   "aliases": [
+    "Lucia",
+    "sis"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "Gryffindor",
+   "age_statements": [
+    {
+     "ch": 191,
+     "text": "despite the fact that the Gryffindor was a year younger",
+     "age": "~12, a year younger than a second-year"
+    },
+    {
+     "ch": 192,
+     "text": "Did you get your first period yet?... No",
+     "age": "pre-pubescent child"
+    }
+   ],
+   "fate": "Befriends and heals Lorena, teaches healing in DADA, registered as wandless user, becomes Gryffindor Seeker and catches the Snitch; witnesses Igor and Lorena's engagement.",
+   "role": "Lyra and Harry's daughter and assistant teacher at Hogwarts; a kind healer who rebuilds Lorena's confidence.",
+   "quote": {
+    "ch": 191,
+    "text": "You already are. I love you, and you don’t have to be like someone else"
+   },
+   "first_ch": 190,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lorena",
+   "name": "Lorena Huxley",
+   "aliases": [
+    "Lorena"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Huxley family",
+   "house": "Hufflepuff",
+   "age_statements": [
+    {
+     "ch": 191,
+     "text": "You are in your second year",
+     "age": "~12-13 (second year)"
+    }
+   ],
+   "fate": "Shy girl called a near-Squib by her mother; produces a corporeal Patronus, becomes Lucia's best friend, spends summer in Provence, then dates and gets engaged to Igor.",
+   "role": "Insecure Hufflepuff second-year whose suppressed magic blossoms after Lucia's friendship; becomes Igor's fiancée.",
+   "quote": {
+    "ch": 191,
+    "text": "I would like to be loved without having to be like someone else"
+   },
+   "first_ch": 190,
+   "mentions_note": "major"
+  },
+  {
+   "id": "alice",
+   "name": "Alice Huxley",
+   "aliases": [
+    "Alice",
+    "Ravenclaw"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Huxley family",
+   "house": "Ravenclaw",
+   "age_statements": [
+    {
+     "ch": 191,
+     "text": "She’s his star student in the OWL year",
+     "age": "~15-16 (OWL year)"
+    }
+   ],
+   "fate": "Lorena's high-achieving sister; matched with Louis Weasley over chess by Victoire and Teddy, later engaged to him.",
+   "role": "Top Ravenclaw student taught by James, burdened by her mother's conditional love; finds love with Louis.",
+   "quote": {
+    "ch": 199,
+    "text": "Let’s see if there’s substance behind all that bluster, Weasley"
+   },
+   "first_ch": 191,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "louis",
+   "name": "Louis Weasley",
+   "aliases": [
+    "Louis",
+    "Weasley"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Beats Alice at chess, dates her and gets engaged to her.",
+   "role": "Victoire's brother, a clever Gryffindor chess player who wins Alice Huxley.",
+   "quote": {
+    "ch": 203,
+    "text": "A Gryffindor will learn because he wants to rizz a Ravenclaw"
+   },
+   "first_ch": 199,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "amy",
+   "name": "Amanda Nott",
+   "aliases": [
+    "Amy",
+    "Amanda"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Nott family",
+   "house": "Slytherin",
+   "age_statements": [
+    {
+     "ch": 194,
+     "text": "Lily smiled at the older blonde",
+     "age": "older than Lily"
+    },
+    {
+     "ch": 201,
+     "text": "I guess we’ll survive until we’re eighteen",
+     "age": "~15 (three years from 18)"
+    }
+   ],
+   "fate": "Former antagonist now friend of James and Lily; dates Michael Weasley and expects to marry him at eighteen; spends summer with the family.",
+   "role": "Slytherin daughter of Theodore Nott and Daphne Greengrass, tutored by James and Lily and freed from her parents' scheming.",
+   "quote": {
+    "ch": 198,
+    "text": "it felt like removing shoes that were two numbers too tight"
+   },
+   "first_ch": 194,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "michael",
+   "name": "Michael Weasley",
+   "aliases": [
+    "Michael"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "Gryffindor",
+   "age_statements": [
+    {
+     "ch": 201,
+     "text": "I guess we’ll survive until we’re eighteen. Barely",
+     "age": "~15"
+    }
+   ],
+   "fate": "Amy's boyfriend, effectively betrothed to her; reports Lucia's Seeker trial.",
+   "role": "George Weasley's son, grew up around the Malfoy-Potter household with Teddy.",
+   "quote": {
+    "ch": 201,
+    "text": "You’re mine forever, and it’s certain to happen"
+   },
+   "first_ch": 198,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "victoire",
+   "name": "Victoire",
+   "aliases": [
+    "Victoire"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Matchmakes her brother Louis with Alice together with Teddy.",
+   "role": "Teddy's girlfriend and Louis's sister.",
+   "quote": {
+    "ch": 199,
+    "text": "Mission accomplished"
+   },
+   "first_ch": 198,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "teddy",
+   "name": "Teddy",
+   "aliases": [
+    "Teddy"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Matchmakes Louis and Alice with Victoire.",
+   "role": "Victoire's boyfriend and Michael's childhood friend.",
+   "quote": {
+    "ch": 198,
+    "text": "Matchmaking time"
+   },
+   "first_ch": 198,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "jamesmp",
+   "name": "James Malfoy-Potter",
+   "aliases": [
+    "James"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Teaches OWL students, befriends Amy, registered as wandless user; heals Lily in a Quidditch match.",
+   "role": "Lyra and Harry's son, teacher and inseparable partner of Lily Krum.",
+   "quote": {
+    "ch": 194,
+    "text": "I don’t know how mom survived Slytherin"
+   },
+   "first_ch": 191,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lilyk",
+   "name": "Lily Krum",
+   "aliases": [
+    "Lily"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Krum family",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Tutors Amy in Transfiguration, feels God's presence, registered as wandless user; injured by a Bludger and healed by James.",
+   "role": "Hermione and Viktor's daughter, teacher at Hogwarts and James's partner.",
+   "quote": {
+    "ch": 194,
+    "text": "Our magical power more than doubled. Wordless magic is trivial."
+   },
+   "first_ch": 191,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "mcgonagall",
+   "name": "Minerva McGonagall",
+   "aliases": [
+    "McGonagall",
+    "Headmistress",
+    "Professor"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Hogwarts staff",
+   "house": "Gryffindor",
+   "age_statements": [
+    {
+     "ch": 196,
+     "text": "refuse to learn in my old age",
+     "age": "old"
+    }
+   ],
+   "fate": "Overpowered by Igor in a demonstration, learns wandless magic from him and Lyra, registered as wandless user; opens all common rooms to all students.",
+   "role": "Headmistress of Hogwarts who humbly becomes Igor's student.",
+   "quote": {
+    "ch": 197,
+    "text": "So, we feared wandless magic, while it’s the wands that caused all the trouble in the first place"
+   },
+   "first_ch": 193,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "neville",
+   "name": "Neville Longbottom",
+   "aliases": [
+    "Uncle Neville",
+    "Professor Longbottom"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Hogwarts staff",
+   "house": "Gryffindor",
+   "age_statements": [
+    {
+     "ch": 191,
+     "text": "I wish I had someone like you tell me all that when I was at her age",
+     "age": "adult"
+    }
+   ],
+   "fate": "Awards points to Lucia and Lorena; admits his own past insecurity.",
+   "role": "Herbology professor and family friend whom Lucia calls Uncle Neville.",
+   "quote": {
+    "ch": 191,
+    "text": "And I was as insecure and messed up as Lorena, at her age"
+   },
+   "first_ch": 191,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "charles",
+   "name": "Charles",
+   "aliases": [
+    "Charles"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 195,
+     "text": "the third year students laughed",
+     "age": "third year"
+    }
+   ],
+   "fate": "Plays assailant in Igor's demonstration and is instantly bound wandlessly.",
+   "role": "Third-year DADA student who tests Igor.",
+   "quote": {
+    "ch": 196,
+    "text": "What in heaven’s name just happened?"
+   },
+   "first_ch": 195,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "calypso",
+   "name": "Calypso",
+   "aliases": [
+    "Mother Calypso",
+    "Lady Calypso"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 200,
+     "text": "her incredibly ancient silver eyes",
+     "age": "ancient"
+    }
+   ],
+   "fate": "Brings Igor the Lord's message of approval and comforts him.",
+   "role": "Ancient goddess and co-mother of the children, healer who taught Lucia; married to Hecate.",
+   "quote": {
+    "ch": 200,
+    "text": "That’s called being an adult, sweetheart"
+   },
+   "first_ch": 191,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "hecate",
+   "name": "Hecate",
+   "aliases": [
+    "Mother Hecate"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 191,
+     "text": "Hecate, as, the Ancient Goddess of Magic?",
+     "age": "ancient"
+    }
+   ],
+   "fate": "Recalled comforting Lucia; with Calypso looks after the little ones in Bulgaria.",
+   "role": "Ancient Goddess of Magic, a loving mother figure to the children.",
+   "quote": {
+    "ch": 191,
+    "text": "and told me she loves me"
+   },
+   "first_ch": 191,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lyra",
+   "name": "Lyra Malfoy",
+   "aliases": [
+    "Lyra",
+    "Mother Lyra",
+    "mom"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "Slytherin",
+   "age_statements": [
+    {
+     "ch": 201,
+     "text": "that kind young woman is the Head of the Auror office",
+     "age": "young adult"
+    }
+   ],
+   "fate": "Finishes McGonagall's wandless training, keeps the method within the family; hosts summer guests.",
+   "role": "Head of the Auror Office, inventor of modern wandless magic, mother of Lucia and second mother of Igor.",
+   "quote": {
+    "ch": 197,
+    "text": "I’m not willing to bet the future of the world on my understanding of evil, however."
+   },
+   "first_ch": 191,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "harry",
+   "name": "Harry Potter",
+   "aliases": [
+    "Harry",
+    "Potter"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Aurors",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Hosts the summer gathering, expands the Hogsmeade house with Viktor; reflects on his lonely summers.",
+   "role": "Lucia's father, Auror head who killed Voldemort.",
+   "quote": {
+    "ch": 201,
+    "text": "This is so much better than how my summer holidays used to be"
+   },
+   "first_ch": 191,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "viktor",
+   "name": "Viktor Krum",
+   "aliases": [
+    "Viktor"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Krum family",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Hosts guests, plays cards with the Minister, reads Igor's engagement letter.",
+   "role": "Igor's father, Hermione's husband.",
+   "quote": {
+    "ch": 205,
+    "text": "I thought Lucia was going to marry Lorena"
+   },
+   "first_ch": 198,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "hermione",
+   "name": "Hermione Granger",
+   "aliases": [
+    "Hermione",
+    "Granger"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Krum family",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Makes wands in Dorset; approves of Lorena as Igor's fiancée.",
+   "role": "Igor's mother, wandmaker and Auror, twice ambushed and survived.",
+   "quote": {
+    "ch": 205,
+    "text": "It’s just that her mother is a village idiot"
+   },
+   "first_ch": 195,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "theodore",
+   "name": "Theodore Nott",
+   "aliases": [],
+   "sex": "M",
+   "species": "human",
+   "group": "Nott family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Formally apologises via Amy and drops scheming against James and Lily.",
+   "role": "Amy's scheming, socially ambitious father.",
+   "quote": null,
+   "first_ch": 194,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "daphne",
+   "name": "Daphne Greengrass",
+   "aliases": [],
+   "sex": "F",
+   "species": "human",
+   "group": "Nott family",
+   "house": "Slytherin",
+   "age_statements": [],
+   "fate": "Once played gossip strategies against Lyra at school; now courts the family through Amy.",
+   "role": "Amy's mother, Lyra's former Slytherin rival.",
+   "quote": null,
+   "first_ch": 194,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "slughorn",
+   "name": "Horace Slughorn",
+   "aliases": [
+    "Slughorn",
+    "Professor Slughorn"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Hogwarts staff",
+   "house": "Slytherin",
+   "age_statements": [],
+   "fate": "Plays chess with McGonagall at the summer gathering.",
+   "role": "Slytherin professor praised by Lucia for fighting Voldemort.",
+   "quote": null,
+   "first_ch": 191,
+   "mentions_note": "cameo"
+  }
+ ],
+ "relationships": [
+  {
+   "a": "lucia",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 191,
+     "type": "friend",
+     "note": "Lucia comforts her, unlocks her Patronus, offers friendship"
+    },
+    {
+     "ch": 192,
+     "type": "mentor",
+     "note": "Lucia heals her cramps, agrees to teach her healing"
+    },
+    {
+     "ch": 197,
+     "type": "friend",
+     "note": "Summer together in Provence; 'You're my best friend'"
+    },
+    {
+     "ch": 205,
+     "type": "friend",
+     "note": "Lucia witnesses Lorena's engagement to her brother"
+    }
+   ]
+  },
+  {
+   "a": "igor",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 204,
+     "type": "love",
+     "note": "Rose at Quidditch match; becomes his girlfriend, Greek beach date"
+    },
+    {
+     "ch": 205,
+     "type": "love",
+     "note": "Igor proposes; promise to marry when of age"
+    }
+   ]
+  },
+  {
+   "a": "igor",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 190,
+     "type": "family",
+     "note": "Siblings co-teach second-year DADA"
+    },
+    {
+     "ch": 205,
+     "type": "family",
+     "note": "Siblings, not partners; Lucia witnesses his engagement"
+    }
+   ]
+  },
+  {
+   "a": "alice",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 193,
+     "type": "family",
+     "note": "Sisters; Alice amazed by Lorena's Patronus, angry at mother"
+    },
+    {
+     "ch": 202,
+     "type": "family",
+     "note": "Alice tells Lorena she is engaged to Louis"
+    }
+   ]
+  },
+  {
+   "a": "louis",
+   "b": "alice",
+   "stages": [
+    {
+     "ch": 199,
+     "type": "dated",
+     "note": "Chess match, Louis wins; new couple"
+    },
+    {
+     "ch": 202,
+     "type": "love",
+     "note": "Alice announces engagement to Louis"
+    }
+   ]
+  },
+  {
+   "a": "victoire",
+   "b": "teddy",
+   "stages": [
+    {
+     "ch": 198,
+     "type": "love",
+     "note": "Couple; plot to matchmake Louis and Alice"
+    }
+   ]
+  },
+  {
+   "a": "victoire",
+   "b": "louis",
+   "stages": [
+    {
+     "ch": 198,
+     "type": "family",
+     "note": "Siblings; she matchmakes him with Alice"
+    }
+   ]
+  },
+  {
+   "a": "michael",
+   "b": "amy",
+   "stages": [
+    {
+     "ch": 198,
+     "type": "love",
+     "note": "Amy introduces Michael as her boyfriend"
+    },
+    {
+     "ch": 201,
+     "type": "love",
+     "note": "Plan to marry at eighteen"
+    }
+   ]
+  },
+  {
+   "a": "michael",
+   "b": "teddy",
+   "stages": [
+    {
+     "ch": 198,
+     "type": "friend",
+     "note": "Childhood friends at the Malfoy-Potter house"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "jamesmp",
+   "stages": [
+    {
+     "ch": 194,
+     "type": "friend",
+     "note": "Former trouble, now friends; he tutors her"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "lilyk",
+   "stages": [
+    {
+     "ch": 194,
+     "type": "mentor",
+     "note": "Lily tests and praises her transfiguration"
+    },
+    {
+     "ch": 198,
+     "type": "friend",
+     "note": "Amy says James and Lily saved her life"
+    }
+   ]
+  },
+  {
+   "a": "jamesmp",
+   "b": "lilyk",
+   "stages": [
+    {
+     "ch": 194,
+     "type": "love",
+     "note": "Inseparable partners, both feel God's presence"
+    },
+    {
+     "ch": 204,
+     "type": "love",
+     "note": "James heals Lily's shoulder mid-match"
+    }
+   ]
+  },
+  {
+   "a": "igor",
+   "b": "mcgonagall",
+   "stages": [
+    {
+     "ch": 196,
+     "type": "mentor",
+     "note": "Igor overpowers her, agrees to teach her wandless magic"
+    },
+    {
+     "ch": 197,
+     "type": "mentor",
+     "note": "She learns wandless magic; registered with the children"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "mcgonagall",
+   "stages": [
+    {
+     "ch": 197,
+     "type": "mentor",
+     "note": "Lyra finishes her wandless training"
+    }
+   ]
+  },
+  {
+   "a": "igor",
+   "b": "charles",
+   "stages": [
+    {
+     "ch": 195,
+     "type": "mentor",
+     "note": "Igor binds him wandlessly in demonstration"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 200,
+     "type": "family",
+     "note": "Mother Calypso comforts him after first adult decision"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 191,
+     "type": "family",
+     "note": "Mother Hecate comforted her, said she loves her"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 192,
+     "type": "mentor",
+     "note": "Calypso taught her healing spells"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "hecate",
+   "stages": [
+    {
+     "ch": 200,
+     "type": "love",
+     "note": "Calypso recalls marrying Hecate"
+    }
+   ]
+  },
+  {
+   "a": "neville",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 191,
+     "type": "friend",
+     "note": "'Uncle Neville', family friend awards her points"
+    }
+   ]
+  },
+  {
+   "a": "neville",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 191,
+     "type": "friend",
+     "note": "Neville says Harry helped him when insecure"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 201,
+     "type": "love",
+     "note": "Harry recalls last school year looking forward to marrying"
+    }
+   ]
+  },
+  {
+   "a": "viktor",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 205,
+     "type": "love",
+     "note": "Couple read Igor's engagement letter together"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 201,
+     "type": "friend",
+     "note": "Old friends reminisce about lonely summers"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "daphne",
+   "stages": [
+    {
+     "ch": 194,
+     "type": "hostile",
+     "note": "Daphne played gossip strategies against Lyra at school"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 198,
+     "type": "friend",
+     "note": "Lyra hugs Amy, invites her parents"
+    }
+   ]
+  },
+  {
+   "a": "michael",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 198,
+     "type": "friend",
+     "note": "Grew up visiting Lyra and Harry's house"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 195,
+     "type": "friend",
+     "note": "Lyra killed five ambushers to save Hermione"
+    }
+   ]
+  }
+ ],
+ "family": [
+  {
+   "kind": "parent",
+   "a": "hermione",
+   "b": "igor",
+   "note": "Hermione is Igor's mother",
+   "ch": 205
+  },
+  {
+   "kind": "parent",
+   "a": "viktor",
+   "b": "igor",
+   "note": "Viktor is Igor's father",
+   "ch": 205
+  },
+  {
+   "kind": "parent",
+   "a": "lyra",
+   "b": "lucia",
+   "note": "Lyra is Lucia's mother",
+   "ch": 191
+  },
+  {
+   "kind": "parent",
+   "a": "harry",
+   "b": "lucia",
+   "note": "Harry is Lucia's father (killed Voldemort)",
+   "ch": 191
+  },
+  {
+   "kind": "sibling",
+   "a": "lucia",
+   "b": "jamesmp",
+   "note": "Lucia is James's younger sibling",
+   "ch": 191
+  },
+  {
+   "kind": "sibling",
+   "a": "lucia",
+   "b": "lilyk",
+   "note": "Lucia calls herself younger sibling of James and Lily (raised together)",
+   "ch": 191
+  },
+  {
+   "kind": "sibling",
+   "a": "alice",
+   "b": "lorena",
+   "note": "Alice is Lorena's older sister",
+   "ch": 191
+  },
+  {
+   "kind": "sibling",
+   "a": "victoire",
+   "b": "louis",
+   "note": "Victoire calls Louis 'a certain brother of mine'",
+   "ch": 198
+  },
+  {
+   "kind": "parent",
+   "a": "theodore",
+   "b": "amy",
+   "note": "Theodore Nott is Amy's father",
+   "ch": 194
+  },
+  {
+   "kind": "parent",
+   "a": "daphne",
+   "b": "amy",
+   "note": "Daphne Greengrass is Amy's mother",
+   "ch": 194
+  },
+  {
+   "kind": "spouse",
+   "a": "theodore",
+   "b": "daphne",
+   "note": "Parents of Amanda Nott",
+   "ch": 194
+  },
+  {
+   "kind": "parent",
+   "a": "george",
+   "b": "michael",
+   "note": "Michael's father was Harry's school friend, twin of Fred",
+   "ch": 198
+  },
+  {
+   "kind": "spouse",
+   "a": "calypso",
+   "b": "hecate",
+   "note": "Calypso married Hecate",
+   "ch": 200
+  },
+  {
+   "kind": "spouse",
+   "a": "viktor",
+   "b": "hermione",
+   "note": "Igor's parents",
+   "ch": 205
+  }
+ ],
+ "story_time": [
+  {
+   "ch": 190,
+   "when": "years later (children teaching at Hogwarts)"
+  },
+  {
+   "ch": 191,
+   "when": "years later (children teaching at Hogwarts)"
+  },
+  {
+   "ch": 192,
+   "when": "years later (children teaching at Hogwarts)"
+  },
+  {
+   "ch": 193,
+   "when": "years later (children teaching at Hogwarts)"
+  },
+  {
+   "ch": 194,
+   "when": "years later (children teaching at Hogwarts)"
+  },
+  {
+   "ch": 195,
+   "when": "years later (children teaching at Hogwarts)"
+  },
+  {
+   "ch": 196,
+   "when": "years later (children teaching at Hogwarts)"
+  },
+  {
+   "ch": 197,
+   "when": "years later (end of school year, start of summer)"
+  },
+  {
+   "ch": 198,
+   "when": "years later (summer holidays)"
+  },
+  {
+   "ch": 199,
+   "when": "years later (summer holidays)"
+  },
+  {
+   "ch": 200,
+   "when": "years later (summer holidays)"
+  },
+  {
+   "ch": 201,
+   "when": "years later (summer holidays, then next school year)"
+  },
+  {
+   "ch": 202,
+   "when": "years later (next school year)"
+  },
+  {
+   "ch": 203,
+   "when": "years later (next school year)"
+  },
+  {
+   "ch": 204,
+   "when": "years later (next school year)"
+  },
+  {
+   "ch": 205,
+   "when": "years later (next school year)"
+  }
+ ]
+}
