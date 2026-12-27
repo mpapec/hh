@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Light Beyond character map (v4)</title>
+<meta name="description" content="Interactive character network and family tree for The Light Beyond by Danijel Turina: who is related to whom, with age, sex, group and earthly origin, and a chapter slider that reveals the network as the book goes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d1714; --bg2:#13211d; --bg3:#1a2b26; --line:#2a3b36;
+  --ink:#eef2f0; --ink2:#a9b8b3; --silver:#cfd8dc; --accent:#ff8fa3; --hostile:#39ff14;
+  --g1:#338ced; --g2:#c98262; --g3:#00a888; --g4:#d28e05; --g5:#e24d8b; --g6:#0aac23; --g7:#9887ef; --g8:#8a9a95;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header p{color:var(--ink2);margin:8px 0 0;max-width:70ch}
+.controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px}
+.slider{display:flex;align-items:center;gap:12px;flex:1 1 100%;flex-wrap:wrap}
+.slider label{white-space:nowrap;color:var(--ink2);font-size:14px}
+input[type=range]{flex:1 1 200px;accent-color:var(--silver);height:44px}
+#chname{font-weight:600}
+.chsum{flex:1 1 100%;margin:-6px 0 0;color:var(--ink2);font-size:15px;max-width:75ch}
+.chsum:empty{display:none}
+#chapters details{border-top:1px solid var(--line)}
+#chapters summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:600;list-style:none}
+#chapters summary::-webkit-details-marker{display:none}
+#chapters summary::before{content:"▸";color:var(--ink2);width:14px}
+#chapters details[open] summary::before{content:"▾"}
+#chapters summary span{color:var(--ink2);font-weight:400;font-size:14px}
+#chapters ol{list-style:none;margin:0 0 12px;padding:0}
+#chapters li{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:8px 0;border-top:1px solid var(--bg3)}
+#chapters li button{all:unset;cursor:pointer;font-weight:600;color:var(--ink);grid-row:span 2;align-self:start;min-width:3.2em;padding:2px 0}
+#chapters li button:focus-visible{outline:2px solid var(--silver)}
+#chapters li b{font-weight:600}
+#chapters li p{margin:0;color:var(--ink2);font-size:14px}
+.stepper{display:flex;align-items:center;gap:10px;flex:1 1 240px}
+.stepper input{flex:1 1 auto}
+.step{width:44px;justify-content:center;padding:0;font-size:24px;flex:none}
+.step:disabled{opacity:.35;cursor:default}
+.slider.off{opacity:.5}
+.slider .eras{flex:1 1 100%}
+.chips,.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=false]{opacity:.45}
+.seg .chip[aria-pressed=true]{background:var(--silver);color:var(--bg);border-color:var(--silver)}
+.seg .chip[aria-pressed=false]{opacity:1}
+.chip svg{flex:none}
+.tabs{display:flex;gap:10px;margin-top:22px;border-bottom:1px solid var(--line)}
+.tab{flex:1 1 0;max-width:280px;min-height:52px;padding:0 18px;background:none;border:0;border-bottom:4px solid transparent;color:var(--ink2);font:600 19px Inter,sans-serif;cursor:pointer}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:16px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.graph{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:12px;height:min(76vh,720px);min-height:460px;overflow:hidden}
+#cy{position:absolute;inset:0;touch-action:none}
+.pathf{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:15px}
+.pathf select{min-height:44px;max-width:46vw;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0 10px;font:500 15px Inter,sans-serif}
+#pres{flex:1 1 100%;margin:0;color:var(--ink)}
+#pres .rt{color:var(--ink2)}
+#pclr[hidden]{display:none}
+.zoom{position:absolute;right:8px;top:8px;display:flex;gap:6px}
+.zoom .chip{min-height:36px;min-width:36px;padding:0 10px;justify-content:center;background:var(--bg);font-size:18px}
+.zoom #zfit{font-size:13px}
+#types{gap:6px}
+#types .chip{font-size:11px;min-height:30px;padding:0 9px;gap:6px}
+#types .chip svg{width:18px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;cursor:pointer;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--silver)}
+.chk[hidden],.gnote[hidden]{display:none}
+.gnote{margin:14px 0 0;font-size:14px;color:var(--ink);background:var(--bg3);border-left:3px solid var(--silver);border-radius:6px;padding:8px 12px}
+.node.rel .shape{fill-opacity:.2;stroke-width:2.5px;stroke-dasharray:5 3}
+.node.rel .nm{fill:var(--ink)}
+.node.gone,.link.gone{display:none}
+.hint{margin:8px 0 0;font-size:13px;color:var(--ink2)}
+.pop{position:absolute;max-width:min(320px,90%);background:var(--bg);border:1px solid var(--silver);border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 6px 24px #0008;display:none}
+.pop b{display:block;margin-bottom:4px}
+.pop .rt{color:var(--ink2)}
+.pop button{position:absolute;top:2px;right:2px;width:36px;height:36px;background:none;border:0;color:var(--ink2);font-size:20px;cursor:pointer}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px;max-height:min(76vh,720px);overflow:auto}
+@media(max-width:900px){.card{max-height:none}}
+.card h3{font:700 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 4px}
+.card .sub{color:var(--ink2);font-size:14px;margin-bottom:12px}
+.card dl{display:grid;grid-template-columns:7.6em 1fr;gap:4px 14px;margin:0 0 14px;font-size:15px}
+.card dt{color:var(--ink2)}
+.card dd{margin:0}
+.card blockquote{margin:12px 0 0;padding-left:12px;border-left:2px solid var(--line);color:var(--silver);font-style:italic;font-size:15px}
+.card blockquote small{display:block;font-style:normal;color:var(--ink2)}
+.card ul{list-style:none;padding:0;margin:14px 0 0;font-size:15px}
+.card li{margin:8px 0}
+.card li button{all:unset;cursor:pointer;font-weight:600}
+.card .rt{color:var(--ink2);font-size:13px}
+.card .fh{margin:0 0 6px;font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.card dl.fam dd button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;padding:2px 0}
+.card dl.fam dd button:focus-visible{outline:2px solid var(--silver)}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;font-size:14px;color:var(--ink2)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.node text{pointer-events:none}
+.node .nm{fill:#0d1714;font:600 13px Inter,sans-serif}
+.node{cursor:pointer;outline:none}
+.node:focus-visible .shape{stroke:var(--silver);stroke-width:3px;stroke-dasharray:3 3}
+.node.sel .shape{stroke:var(--ink);stroke-width:3px}
+.node.dim .shape{opacity:.85}
+.link{fill:none;pointer-events:none}
+.hit{fill:none;stroke:transparent;stroke-width:16px;cursor:pointer}
+.link.dim{opacity:.12}
+.link.on{opacity:1;filter:drop-shadow(0 0 3px #fff8)}
+#tree{display:none}
+.treebox{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:auto;margin-top:16px;max-height:80vh}
+.stage .treebox{margin-top:0}
+#tsvg{display:block}
+#tsvg .nm{fill:#0d1714;font:600 13px Inter,sans-serif}
+#tsvg g{cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--ink2);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+th[aria-sort=ascending]::after{content:" ▲";font-size:11px}
+th[aria-sort=descending]::after{content:" ▼";font-size:11px}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--bg2)}
+td.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.notes{color:var(--ink2);font-size:14px;max-width:80ch}
+.notes p{margin:6px 0}
+.eras{display:flex;width:100%;gap:2px;margin-top:4px}
+.eras span{flex:var(--n) 1 0;min-width:0;height:28px;border-radius:4px;background:var(--bg3);color:var(--ink2);font-size:12px;line-height:28px;padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.eras span.on{background:var(--silver);color:var(--bg)}
+.eras span.done{background:#3a4d47;color:var(--ink)}
+.lhwrap{display:flex;align-items:center;gap:8px}
+.lhnav{flex:none;width:44px;justify-content:center;font-size:22px;padding:0}
+.lh{flex:1;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+.lh article{flex:0 0 min(300px,80%);scroll-snap-align:start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.lh article.later{opacity:.4}
+.lh .w{color:var(--ink2);font-size:13px;display:flex;align-items:center;gap:8px}
+.lh h3{font:700 22px/1.1 "Cormorant Garamond",Georgia,serif;margin:6px 0}
+.lh blockquote{margin:8px 0;font-style:italic;color:var(--silver);font-size:15px}
+.lh p{margin:0;font-size:14px;color:var(--ink2)}
+#load{color:var(--ink2);padding:40px 0;font-size:15px}
+#load .bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:10px;max-width:480px}
+#load i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink2)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>The Light Beyond: who's who</h1>
+  <p>All <span id="nch">89</span> chapters of <i>The Light Beyond</i> by Danijel Turina, a visionary novel about Gods, angels, demons and the souls of the dead. Everything runs through Kay and Azazel (Zee): a young goddess's maid and the oldest demon, who meet, marry and become Gods themselves.</p>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="t-tree" aria-selected="true">Family tree</button>
+   <button class="tab" role="tab" id="t-net" aria-selected="false">Network</button>
+  </div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:0">
+ <div class="wrap">
+  <div id="net">
+   <div class="controls" style="margin-top:16px">
+   <div class="slider" id="sb">
+    <label for="ch" id="chlab">Up to chapter <b id="chnum">89</b></label>
+    <div class="stepper"><button class="chip step" id="chprev" aria-label="Previous chapter">‹</button><input id="ch" type="range" min="1" max="89" value="89" step="1"><button class="chip step" id="chnext" aria-label="Next chapter">›</button></div>
+   </div>
+   <div id="chname"></div>
+   <p id="chsum" class="chsum"></p>
+  </div>
+   <div class="controls" style="margin-top:16px">
+    <div class="seg" id="focus" aria-label="Who to show">
+     <button class="chip" data-f="chap" aria-pressed="true">This chapter</button>
+     <button class="chip" data-f="main" aria-pressed="false">Main cast</button>
+     <button class="chip" data-f="all" aria-pressed="false">Everyone</button>
+    </div>
+    <label class="chk" id="famwrap"><input type="checkbox" id="fam" checked> + family</label>
+    <div class="chips" id="types"></div>
+   </div>
+   <p class="gnote" id="gnote" hidden></p>
+   <div class="stage">
+    <div class="graph"><div id="cy" role="img" aria-label="Character relationship network"></div><div class="pop" id="pop" role="dialog"></div><div class="zoom"><button class="chip" id="zin" aria-label="Zoom in">+</button><button class="chip" id="zout" aria-label="Zoom out">−</button><button class="chip" id="zfit">Fit</button></div></div>
+    <aside class="card" id="card" aria-live="polite"></aside>
+   </div>
+   <p class="hint">Tap a name to highlight their ties · tap a line for its story · drag a name or a couple to move it · pinch, scroll or + − to zoom</p><div class="pathf"><span>How are</span><select id="pa" aria-label="First character"></select><span>and</span><select id="pb" aria-label="Second character"></select><span>connected?</span><button class="chip" id="pclr" hidden>Clear</button><p id="pres" aria-live="polite"></p></div>
+   <div class="key" id="key"></div>
+   <p><button class="chip" id="dl-net">Open network as PNG</button></p>
+  </div>
+  <div id="tree">
+   <p class="notes" style="margin:0">Blood and marriage ties stated anywhere in the book. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card.</p>
+   <div class="stage"><div class="treebox"><svg id="tsvg" role="img" aria-label="Family tree"></svg></div><aside class="card" id="tcard" aria-live="polite"></aside></div>
+   <p class="notes" id="anc"></p>
+   <p><button class="chip" id="dl-tree">Open family tree as SVG</button></p>
+  </div>
+  <div id="load" role="status"><div class="bar"><i id="lbar"></i></div><span id="ltxt">Loading the book's data…</span></div>
+ </div>
+</main>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Characters</h2>
+  <div class="scroll">
+   <table class="stack" id="tbl"><thead><tr>
+    <th data-k="name" tabindex="0">Name</th><th data-k="sex" tabindex="0">Sex</th><th data-k="ageN" tabindex="0">Age</th><th data-k="groupL" tabindex="0">Group</th><th data-k="house" tabindex="0">Earthly origin</th><th data-k="akaN" tabindex="0">Other names</th><th data-k="fate" tabindex="0">Fate in story</th><th data-k="first" tabindex="0">First chapter</th><th data-k="men" tabindex="0">Mentions</th>
+   </tr></thead><tbody></tbody></table>
+  </div>
+  <div class="notes">
+   <p><b>Gods</b>, including souls who reach godhood in the book, are listed with their title, Lord or Lady.</p>
+   <p><b>Ages</b> are what the book states or clearly implies, with the chapter in the character card. Most characters are Gods, angels or old souls, so they show "ancient" or nothing.</p>
+   <p><b>The chapters run roughly in time order:</b> from the creation of souls and the astral nursery, through the ancient world, Christ and the Roman era, the Middle Ages, up to the French and American revolutions. The era is shown next to the chapter title. Chapter 1 is the author's introduction. Most of the story takes place in Heaven, watching Earth.</p>
+   <p><b>Mentions</b> count names and their common forms in chapters 1 to N. They set the size of each name. "Main cast" shows the 22 most mentioned characters (14 on phones).</p>
+   <p><b>Family</b> includes spiritual kinship the book states outright, such as Shakti calling Yeshe Tsogyal and Mandarava her daughters, or Christ being the son of Vishnu and Lakshmi. Kay, Azazel, Zina and Buddha are shown as couples without parents, although the Gods who raised them are sometimes called Father and Mother. Earthly families of souls (Berfrid's, Zina's) are included too.</p>
+   <p>Characters, relationships and family ties were extracted from the book text with AI help and checked against it; treat small details as approximate.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0" id="chapters">
+ <div class="wrap">
+  <h2>Chapters</h2>
+  <p class="notes" style="margin-top:0">Short summaries, grouped by when they happen in the story; book order within each group. Tap a chapter number to see its network.</p>
+  <div id="chlist"></div>
+ </div>
+</section>
+
+<script>
+// start loading data right away, with real progress and time left
+window.DATA_P=(async()=>{
+ const total=76917, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
+ const r=await fetch("data.json"); if(!r.ok) throw new Error("HTTP "+r.status);
+ const rd=r.body.getReader(), parts=[]; let got=0;
+ for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
+  const secs=(performance.now()-t0)/1000, rate=got/Math.max(secs,.05), left=Math.max(0,(total-got)/rate);
+  bar.style.width=Math.min(100,got/total*100)+"%";
+  txt.textContent=`Loading the book's data: ${(got/1024).toFixed(0)} of ${(total/1024).toFixed(0)} KB, about ${left<1?"under a second":Math.ceil(left)+" s"} left`;}
+ bar.style.width="100%"; txt.textContent="Drawing the network…";
+ const buf=new Uint8Array(got); let o=0; for(const p of parts){buf.set(p,o);o+=p.length;}
+ return JSON.parse(new TextDecoder().decode(buf));
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.35.1/dist/cytoscape.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/layout-base@2.0.1/layout-base.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cose-base@2.2.0/cose-base.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape-fcose@2.2.0/cytoscape-fcose.js"></script>
+<script>
+{
+const TYPES = {
+ love:{label:"Love / marriage", c:"var(--accent)", w:3.5, dash:null},
+ dated:{label:"Dated", c:"var(--accent)", w:1.6, dash:"6 5"},
+ family:{label:"Family", c:"var(--silver)", w:2.6, dash:null},
+ friend:{label:"Friend / ally", c:"var(--silver)", w:1.6, dash:"10 5"},
+ mentor:{label:"Mentor / protector", c:"var(--silver)", w:1.8, dash:"1.5 5"},
+ hostile:{label:"Hostile / threat", c:"var(--hostile)", w:1.8, dash:"5 4"}
+};
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id=>document.getElementById(id);
+
+window.DATA_P.then(start).catch(e=>{$("ltxt").textContent="Couldn't load the data: "+e.message;});
+
+function start(D){
+$("load").remove();
+const CH=D.chapters, NCH=CH.length, G=D.groups;
+$("nch").textContent=NCH; $("ch").max=NCH; $("ch").value=NCH;
+const gc = g=>`var(--g${(G[g]||G.other).slot})`;
+const byId = Object.fromEntries(D.people.map(p=>[p.id,p]));
+// chapter order: book order, or story order (era, then book order)
+const ERAS=D.eras||[], chera=D.chera||CH.map(()=>0);
+let ord="book", order=[], pos=[], cum={}, fpos={};
+const inN=ch=>pos[ch]<=N;
+const storyOrder=CH.map((_,i)=>i+1).sort((a,b)=>chera[a-1]-chera[b-1]||a-b);
+
+
+function setOrder(o){ord=o;
+ order=CH.map((_,i)=>i+1); if(o==="story")order.sort((a,b)=>chera[a-1]-chera[b-1]||a-b);
+ pos=[];order.forEach((c,i)=>pos[c]=i+1);
+ cum={};fpos={};D.people.forEach(p=>{let a=0;cum[p.id]=order.map(c=>a+=p.men[c-1]);fpos[p.id]=Math.min(pos[p.first]||1e9,...order.map((c,i)=>p.men[c-1]?i+1:1e9));});
+
+}
+const men = (id,n)=>cum[id][n-1]||0;
+D.people.forEach(p=>{p.ageN=parseFloat(String(p.age).replace(/[^\d.]/g,""))||(p.age==="adult"?40:-1); p.groupL=(G[p.group]||G.other).label;});
+// current status at n: the latest stage reached (later one wins within a chapter);
+// remembered past events (flag st[3]) never override a present-day status
+const stageAt=(e,n)=>{let s=null,p=null;for(const st of e[2]){if(pos[st[0]]>n)continue;
+ if(st[3]){if(!p||pos[st[0]]>=pos[p[0]])p=st;}else if(!s||pos[st[0]]>=pos[s[0]])s=st;} return s||p;};
+
+const P1="kay", P2="azazel";
+const TREE_SIDE=new Set(["vishnu"]); // families drawn beside the previous family instead of below it
+let N=NCH, sel=P1, focus="chap", tab="tree";
+const on=Object.fromEntries(Object.keys(TYPES).map(k=>[k,true]));
+
+// controls
+const lineSvg=t=>`<svg width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" stroke="${TYPES[t].c}" stroke-width="${Math.min(TYPES[t].w,3)}" ${TYPES[t].dash?`stroke-dasharray="${TYPES[t].dash}"`:""} stroke-linecap="round"/></svg>`;
+$("types").innerHTML=Object.keys(TYPES).map(t=>`<button class="chip" data-t="${t}" aria-pressed="true">${lineSvg(t)}${TYPES[t].label}</button>`).join("");
+$("types").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;on[b.dataset.t]=!on[b.dataset.t];b.setAttribute("aria-pressed",on[b.dataset.t]);update();});
+$("focus").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;focus=b.dataset.f;$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));$("famwrap").hidden=focus!=="chap";update();});
+$("fam").addEventListener("change",()=>update());
+const usedGroups=[...new Set(D.people.map(p=>p.group))];
+$("key").innerHTML=Object.entries(G).filter(([k])=>usedGroups.includes(k)).map(([k,g])=>`<span><i class="dot" style="background:${gc(k)}"></i>${({shiva:"🔱",vishnu:"🪷",judges:"⚖️",earth:"🌍",demons:"🔥",church:"✝️",angels:"🕊️",other:"✨"})[k]||"✨"} ${esc(g.label)}</span>`).join("")+
+ `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Female</span>`+
+ `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Male</span>`+
+ `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/></svg>Other / unknown</span>`+
+ `<span>Bigger name = more mentions</span><span><svg width="24" height="14"><rect x="3" y="3" width="18" height="8" rx="4" fill="#ffd27a" style="filter:drop-shadow(0 0 3px #ffd27a)"/></svg>Golden glow = a God</span><span><svg width="30" height="16"><rect x="1" y="1" width="28" height="14" rx="7" fill="#ff8fa3" fill-opacity=".1" stroke="#ff8fa3" stroke-opacity=".7"/></svg>Pink capsule = married couple</span>`;
+const setTab=t=>{tab=t;$("t-net").setAttribute("aria-selected",t==="net");$("t-tree").setAttribute("aria-selected",t==="tree");$("net").style.display=t==="net"?"":"none";$("tree").style.display=t==="tree"?"block":"none";N=t==="tree"?NCH:+$("ch").value;
+ if(t==="tree")update();else{fit();update();}};
+$("t-net").onclick=()=>setTab("net"); $("t-tree").onclick=()=>setTab("tree");
+
+// graph: Cytoscape.js with the fCoSE layout; married couples share a capsule (a compound node).
+// The layout is computed first and the names then glide there once (no bouncing).
+cytoscape.use(cytoscapeFcose);
+const graphEl=document.querySelector(".graph"), cbox=$("cy");
+const CS=getComputedStyle(document.documentElement), cv=s=>String(s).replace(/var\((--[\w-]+)\)/g,(m,k)=>CS.getPropertyValue(k).trim()||m);
+const INK=cv("var(--ink)"), BG2=cv("var(--bg2)"), GOLD="#ffd27a", PINK=cv("var(--accent)");
+const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+let curVis=[], curVl=[], lastGk="", popEdge=null, cy=null, lastKey="", pathSet=null, layoutRun=null;
+const nodes=D.people.map(p=>({...p})), nById=Object.fromEntries(nodes.map(n=>[n.id,n]));
+const links=D.edges.filter(e=>nById[e[0]]&&nById[e[1]]).map(e=>({source:nById[e[0]],target:nById[e[1]],e,id:e[0]+"~"+e[1]}));
+const lById=Object.fromEntries(links.map(l=>[l.id,l]));
+// one icon per group, shown in front of the name (and in the key)
+const ICON={shiva:"🔱",vishnu:"🪷",judges:"⚖️",earth:"🌍",demons:"🔥",church:"✝️",angels:"🕊️",other:"✨"};
+const icon=g=>ICON[g]||ICON.other;
+const isGod=d=>/^(Lord|Lady) /.test(d.name);
+const txt=d=>icon(d.group)+" "+d.label;
+const fs=d=>Math.round(Math.min(19,11+Math.sqrt(men(d.id,N))*0.27));
+const mctx=document.createElement("canvas").getContext("2d");
+const sizeOf=d=>{const f=fs(d);mctx.font=`600 ${f}px Inter,sans-serif`;const h=Math.round(f*1.9);d.w=Math.round(Math.max(mctx.measureText(txt(d)).width+f*1.4,h));d.h=h;};
+const central=id=>id===P1||id===P2;
+const ringKeys=Object.keys(G);
+const ringPos=id=>{const i=ringKeys.indexOf(nById[id].group),a=(i/ringKeys.length)*2*Math.PI-Math.PI/2,W=Math.max(graphEl.clientWidth,320),H=Math.max(graphEl.clientHeight,320);return{x:Math.cos(a)*W*.36,y:Math.sin(a)*H*.36};};
+const last={}; // where each name was last shown (or dropped), so the next layout starts from the current picture
+// married couples among the shown people (the Padmasambhava triple is one capsule)
+function couples(vis){const vs=new Set(vis.map(d=>d.id)),par={},f=x=>par[x]===x?x:(par[x]=f(par[x]));
+ D.family.forEach(([k,a,b,ch])=>{if(k!=="spouse"||!inN(ch)||!vs.has(a)||!vs.has(b))return;par[a]??=a;par[b]??=b;par[f(a)]=f(b);});
+ const g={};Object.keys(par).forEach(x=>(g[f(x)]??=[]).push(x));return Object.values(g).filter(m=>m.length>1);}
+const TSTYLE=Object.entries(TYPES).map(([k,t])=>({selector:`edge[t="${k}"]`,style:{"line-color":cv(t.c),"width":t.w,"line-style":t.dash?"dashed":"solid","line-dash-pattern":t.dash?t.dash.split(" ").map(Number):[6,3]}}));
+function makeCy(){
+ cy=cytoscape({container:cbox,minZoom:.2,maxZoom:4,wheelSensitivity:.3,boxSelectionEnabled:false,autoungrabify:false,
+  style:[
+   {selector:"node",style:{"shape":"round-rectangle","corner-radius":3,"width":"data(w)","height":"data(h)","background-color":"data(col)","label":"data(txt)","color":"#0d1714",
+    "font-family":"Inter, sans-serif","font-weight":600,"font-size":"data(fs)","text-valign":"center","text-halign":"center","border-width":0,"overlay-opacity":0}},
+   {selector:"node[sex='F']",style:{"corner-radius":"data(rr)"}},
+   {selector:"node[sex='?']",style:{"border-width":1.5,"border-color":INK,"border-style":"dashed"}},
+   {selector:"node.god",style:{"underlay-color":GOLD,"underlay-padding":5,"underlay-opacity":.4,"underlay-shape":"round-rectangle","underlay-corner-radius":"data(ur)"}},
+   {selector:"node.rel",style:{"background-opacity":.2,"border-width":2.5,"border-style":"dashed","border-color":"data(col)","color":INK}},
+   {selector:"node.couple",style:{"shape":"round-rectangle","corner-radius":20,"background-color":PINK,"background-opacity":.07,"border-width":1.5,"border-color":PINK,"border-opacity":.6,"border-style":"solid","padding":7,"label":"","underlay-opacity":0}},
+   {selector:"edge",style:{"curve-style":"bezier","line-cap":"round","overlay-opacity":0}},
+   ...TSTYLE,
+   {selector:"node.sel",style:{"border-width":3,"border-color":INK,"border-style":"solid"}},
+   {selector:"node.dim",style:{"opacity":.7}},
+   {selector:"edge.dim",style:{"opacity":.12}},
+   {selector:"edge.on",style:{"underlay-color":"#ffffff","underlay-opacity":.35,"underlay-padding":5}},
+   {selector:"node.path",style:{"border-width":3,"border-color":GOLD,"border-style":"solid"}},
+   {selector:"edge.path",style:{"underlay-color":GOLD,"underlay-opacity":.45,"underlay-padding":5,"opacity":1}}]});
+ cy.on("tap","node",e=>{if(e.target.hasClass("couple"))return;select(e.target.id());});
+ cy.on("tap","edge",e=>showPop(e.renderedPosition,lById[e.target.id()]));
+ cy.on("tap",e=>{if(e.target===cy)hidePop();});
+ // a dragged name (or capsule) stays where it is dropped, and later layouts start from there
+ cy.on("dragfree","node",()=>cy.nodes().not(".couple").forEach(n=>{last[n.id()]={...n.position()};}));
+}
+function draw(vis,vl){
+ if(!cy)makeCy();
+ fillPath(); pathSet=findPath();
+ vis.forEach(sizeOf);
+ const cps=couples(vis), parentOf={};
+ cps.forEach(m=>{const id="cp:"+m.slice().sort().join("+");m.forEach(x=>parentOf[x]=id);});
+ const old={};cy.nodes().not(".couple").forEach(n=>{old[n.id()]={...n.position()};});
+ const start=d=>{if(old[d.id])return old[d.id];if(last[d.id])return last[d.id];
+  // a newcomer starts next to someone already on screen it is tied to, else at its group's spot on a ring
+  const e=vl.find(l=>(l.e[0]===d.id&&old[l.e[1]])||(l.e[1]===d.id&&old[l.e[0]]));const q=e?old[e.e[0]===d.id?e.e[1]:e.e[0]]:ringPos(d.id);
+  return{x:q.x+(Math.random()-.5)*40,y:q.y+(Math.random()-.5)*40};};
+ if(layoutRun){layoutRun.stop();layoutRun=null;}
+ cy.batch(()=>{cy.elements().remove();
+  cy.add(cps.map(m=>({group:"nodes",data:{id:"cp:"+m.slice().sort().join("+")},classes:"couple"})));
+  cy.add(vis.map(d=>({group:"nodes",position:start(d),data:{id:d.id,parent:parentOf[d.id],txt:txt(d),w:d.w,h:d.h,rr:d.h/2,ur:d.sex==="F"?d.h/2+5:6,fs:fs(d),col:cv(gc(d.group)),sex:d.sex==="F"||d.sex==="M"?d.sex:"?"},
+   classes:[d.rel?"rel":"",isGod(d)?"god":""].join(" ").trim()})));
+  cy.add(vl.map(l=>({group:"edges",data:{id:l.id,source:l.e[0],target:l.e[1],t:stageAt(l.e,N)[1]}})));});
+ highlight();
+ // refit when the view changed (first draw, another filter) or when someone would be off screen; a chapter step keeps your zoom
+ const key=JSON.stringify([focus,$("fam").checked,on]), first=!lastKey, refit=first||key!==lastKey; lastKey=key;
+ const rows=[],rel=[];cps.forEach(m=>{const r=m.slice().sort((a,b)=>men(b,N)-men(a,N));rows.push(r);
+  for(let i=1;i<r.length;i++)rel.push({left:r[i-1],right:r[i],gap:Math.round((nById[r[i-1]].w+nById[r[i]].w)/2+10)});});
+ const pin=[]; // Kay and Azazel are not pinned: as the most connected couple they settle in the middle anyway
+ const opts={name:"fcose",quality:"default",randomize:first&&!Object.keys(old).length&&!Object.keys(last).length,animate:!reduce()&&!first?"end":false,animationDuration:550,animationEasing:"ease-in-out-cubic",
+  fit:false,padding:24,nodeDimensionsIncludeLabels:false,idealEdgeLength:()=>85,nodeRepulsion:()=>6500,nodeSeparation:70,gravity:.3,gravityCompound:3,gravityRangeCompound:1.5,
+  numIter:2500,tile:true,packComponents:true,fixedNodeConstraint:pin.length?pin:undefined,
+  // each couple (or the triple) sits side by side on one row, so its capsule stays tight
+  alignmentConstraint:rows.length?{horizontal:rows}:undefined,relativePlacementConstraint:rel.length?rel:undefined};
+ const after=()=>{cy.nodes().not(".couple").forEach(n=>{last[n.id()]={...n.position()};});
+  const bb=cy.elements().boundingBox(),ex=cy.extent(),out=bb.x1<ex.x1||bb.y1<ex.y1||bb.x2>ex.x2||bb.y2>ex.y2;
+  if(refit||out){if(first||reduce())cy.fit(undefined,24);else cy.animate({fit:{padding:24}},{duration:350});}};
+ try{layoutRun=cy.layout(opts);layoutRun.one("layoutstop",after);layoutRun.run();}
+ catch(err){console.error(err);layoutRun=cy.layout({...opts,fixedNodeConstraint:undefined});layoutRun.one("layoutstop",after);layoutRun.run();}
+}
+// "How are A and B connected?": the shortest chain of ties known by chapter N
+const pairId={};links.forEach(l=>{pairId[l.e[0]+"|"+l.e[1]]=l.id;pairId[l.e[1]+"|"+l.e[0]]=l.id;});
+function fillPath(){const ppl=D.people.filter(p=>fpos[p.id]<=N).sort((a,b)=>a.label.localeCompare(b.label));
+ ["pa","pb"].forEach(k=>{const s=$(k),v=s.value;s.innerHTML=`<option value="">${k==="pa"?"someone":"someone else"}</option>`+ppl.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");if(ppl.some(p=>p.id===v))s.value=v;});}
+function findPath(){const a=$("pa").value,b=$("pb").value;if(!a||!b||a===b){$("pres").textContent="";$("pclr").hidden=!a&&!b;return null;}
+ const adj={};links.forEach(l=>{const s=stageAt(l.e,N);if(!s||fpos[l.e[0]]>N||fpos[l.e[1]]>N)return;(adj[l.e[0]]??=[]).push(l.e[1]);(adj[l.e[1]]??=[]).push(l.e[0]);});
+ const prev={[a]:null},q=[a];while(q.length&&!(b in prev)){const x=q.shift();(adj[x]||[]).forEach(y=>{if(!(y in prev)){prev[y]=x;q.push(y);}});}
+ $("pclr").hidden=false;
+ if(!(b in prev)){$("pres").textContent=`No chain of ties joins ${nById[a].name} and ${nById[b].name} by chapter ${N}.`;return null;}
+ const ids=[];for(let x=b;x!==null;x=prev[x])ids.unshift(x);
+ const set=new Set(ids);let html=`<b>${ids.length-1} step${ids.length>2?"s":""}:</b> `+esc(nById[ids[0]].name);
+ for(let i=1;i<ids.length;i++){const id=pairId[ids[i-1]+"|"+ids[i]];set.add(id);html+=` <span class="rt">— ${esc(TYPES[stageAt(lById[id].e,N)[1]].label.toLowerCase())} →</span> ${esc(nById[ids[i]].name)}`;}
+ $("pres").innerHTML=html;return set;}
+const pathChange=()=>{if($("pa").value&&$("pb").value&&focus!=="all"){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));$("famwrap").hidden=true;}lastGk="";update();};
+$("pa").onchange=pathChange; $("pb").onchange=pathChange;
+$("pclr").onclick=()=>{$("pa").value="";$("pb").value="";pathSet=null;$("pres").textContent="";$("pclr").hidden=true;highlight();};
+
+function visibleSet(){
+ // only people with at least one relationship started by now (the central pair always)
+ const tied=new Set([P1,P2]); links.forEach(l=>{if(stageAt(l.e,N)){tied.add(l.e[0]);tied.add(l.e[1]);}});
+ let vis=nodes.filter(d=>fpos[d.id]<=N&&tied.has(d.id));
+ nodes.forEach(d=>d.rel=false);
+ if(focus==="chap"){const c=order[N-1], inCh=new Set(vis.filter(d=>d.men[c-1]>0).map(d=>d.id)), all=new Set(inCh);
+  if($("fam").checked)D.family.forEach(([k,a,b,ch])=>{if(k==="ancestor"||!inN(ch))return;if(inCh.has(a)&&!inCh.has(b))all.add(b);if(inCh.has(b)&&!inCh.has(a))all.add(a);});
+  vis=vis.filter(d=>all.has(d.id)); vis.forEach(d=>d.rel=!inCh.has(d.id)); return vis;}
+ const wide=graphEl.clientWidth>700, top=(arr,n)=>new Set([...arr].sort((a,b)=>men(b.id,N)-men(a.id,N)).slice(0,n).map(d=>d.id).concat([P1,P2]));
+ if(focus==="main"){const t=top(vis,wide?22:14);vis=vis.filter(d=>t.has(d.id));}
+ if(focus==="core"){const ok=new Set();links.forEach(l=>{const s=stageAt(l.e,N);if(!s||!on[s[1]])return;if(l.e[0]===P1||l.e[0]===P2)ok.add(l.e[1]);if(l.e[1]===P1||l.e[1]===P2)ok.add(l.e[0]);});
+  const t=top(vis.filter(d=>ok.has(d.id)),wide?24:14);vis=vis.filter(d=>t.has(d.id));}
+ return vis;
+}
+
+function update(){
+ const c=order[N-1];
+ $("chlab").innerHTML=`Up to chapter <b>${N}</b>`; $("chprev").disabled=+$("ch").value<=1; $("chnext").disabled=+$("ch").value>=NCH;
+ $("chsum").textContent=(D.summ&&D.summ[c-1])||"";
+ $("chname").textContent=`ch ${c} "${CH[c-1]}" · ${ERAS[chera[c-1]]||""}`;
+
+ // rebuild the graph only when what it shows has changed (not on a tab switch)
+ const gk=JSON.stringify([N,ord,focus,$("fam").checked,on]);
+ if(tab==="net"&&gk!==lastGk){lastGk=gk;
+ const vis=visibleSet(), vs=new Set(vis.map(d=>d.id));
+ const vl=links.filter(l=>{const s=stageAt(l.e,N);if(!s||!on[s[1]]||!vs.has(l.e[0])||!vs.has(l.e[1]))return false;
+   if(focus==="core")return [P1,P2].includes(l.e[0])||[P1,P2].includes(l.e[1]);return true;});
+ if(!vs.has(sel))sel=vs.has(P1)||!vis.length?P1:[...vis].sort((a,b)=>men(b.id,N)-men(a.id,N))[0].id;
+ curVis=vis; curVl=vl; popEdge=null; draw(vis,vl);
+ const c0=order[N-1], nIn=vis.filter(d=>!d.rel).length;
+ const few=focus==="chap"&&nIn<3, noLines=vis.length>1&&!vl.length;
+ $("gnote").hidden=!few&&!noLines;
+ $("gnote").textContent=few?(nIn===0?`Chapter ${c0} mentions none of the listed characters.`:`Chapter ${c0} mentions only ${vis.filter(d=>!d.rel).map(d=>d.label).join(" and ")}.`)
+  :`No relationships have started by chapter ${N}${chera[c0-1]===0?" (an essay chapter)":""}, so there are no lines yet. Move the slider right.`;
+ }
+ hidePop(); highlight(); card(); table(); if(tab==="tree")drawTree();
+}
+
+function highlight(){
+ if(!cy)return;
+ cy.batch(()=>{cy.elements().removeClass("dim sel on path");
+  if(pathSet){cy.elements().forEach(el=>{if(el.hasClass("couple"))return;if(pathSet.has(el.id()))el.addClass("path");else el.addClass("dim");});}
+  else{const s=cy.getElementById(sel);if(s.nonempty()){s.addClass("sel");const keep=s.closedNeighborhood();cy.elements().not(keep).not(".couple").forEach(el=>el.addClass("dim"));}}
+  if(popEdge)cy.getElementById(popEdge).removeClass("dim").addClass("on");});
+}
+// tap = highlight the person and their ties and show the card; the graph does not rearrange
+function select(id){sel=id;popEdge=null;if(pathSet){pathSet=null;$("pa").value="";$("pb").value="";$("pres").textContent="";$("pclr").hidden=true;}highlight();card();hidePop(true);}
+
+const relHtml=(e,showNames)=>{const st=e[2].filter(s=>inN(s[0])).sort((a,b)=>pos[a[0]]-pos[b[0]]);return st.map(s=>`ch ${s[0]}: ${esc(TYPES[s[1]].label.toLowerCase())}, ${esc(s[2])}`).join("<br>");};
+function showPop(rp,l){
+ const p=$("pop"), r=graphEl.getBoundingClientRect();
+ popEdge=l.id; highlight();
+ p.innerHTML=`<button aria-label="Close">×</button><b>${lineSvg(stageAt(l.e,N)[1])} ${esc(l.source.name)} – ${esc(l.target.name)}</b><span class="rt">${relHtml(l.e)}</span>`;
+ p.style.display="block";
+ const x=Math.min(rp.x+8,r.width-p.offsetWidth-8), y=Math.min(rp.y+8,r.height-p.offsetHeight-8);
+ p.style.left=Math.max(8,x)+"px"; p.style.top=Math.max(8,y)+"px";
+ p.querySelector("button").onclick=()=>hidePop();
+}
+function hidePop(quiet){$("pop").style.display="none";if(popEdge){popEdge=null;if(!quiet)highlight();}}
+
+function card(){
+ const p=byId[sel];
+ const rel=D.edges.filter(e=>(e[0]===sel||e[1]===sel)&&e[2].some(s=>inN(s[0]))&&byId[e[0]===sel?e[1]:e[0]]).map(e=>{
+  const o=byId[e[0]===sel?e[1]:e[0]], st=stageAt(e,N);
+  return [men(o.id,N),`<li>${lineSvg(st[1])} <button data-id="${o.id}">${esc(o.name)}</button><br><span class="rt">${relHtml(e)}</span></li>`];
+ }).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join("");
+ const ages=(p.ages||[]).filter(a=>inN(a[0]));
+ // family known by chapter N: parents, spouse, children, siblings (stated, or sharing a parent)
+ const fam=D.family.filter(f=>inN(f[3])&&byId[f[1]]&&byId[f[2]]), par=new Set(), kid=new Set(), sp=new Set(), sib=new Set();
+ fam.forEach(([k,a,b])=>{if(k==="parent"){if(b===sel)par.add(a);if(a===sel)kid.add(b);}else if(k==="spouse"){if(a===sel)sp.add(b);if(b===sel)sp.add(a);}else if(k==="sibling"){if(a===sel)sib.add(b);if(b===sel)sib.add(a);}});
+ fam.forEach(([k,a,b])=>{if(k==="parent"&&par.has(a)&&b!==sel)sib.add(b);});
+ const who=ids=>[...ids].sort((a,b)=>men(b,N)-men(a,N)).map(i=>`<button data-id="${i}">${esc(byId[i].name)}</button>`).join(", ");
+ const famRows=[["Parents",par],["Spouse",sp],["Children",kid],["Siblings",sib]].filter(r=>r[1].size).map(([l,ids])=>`<dt>${l}</dt><dd>${who(ids)}</dd>`).join("");
+ $("card").innerHTML=$("tcard").innerHTML=`<h3>${esc(p.name)}</h3>
+  <div class="sub">${esc(p.groupL)} · first appears in ch ${p.first}, "${esc(CH[p.first-1])}"</div>
+  <dl><dt>Sex</dt><dd>${p.sex==="F"?"Female":p.sex==="M"?"Male":"Unknown"}</dd>
+  <dt>Age</dt><dd>${esc(p.age||"not given")}${ages.length?`<br><span class="rt">${ages.map(a=>`ch ${a[0]}: ${esc(a[1])}`).join("<br>")}</span>`:""}</dd>
+  ${p.species&&p.species!=="human"?`<dt>Species</dt><dd>${esc(p.species)}</dd>`:""}
+  <dt>Earthly origin</dt><dd>${esc(p.house||"—")}</dd><dt>Fate</dt><dd>${esc(p.fate)}</dd>${p.aka&&p.aka.length?`<dt>Also known as</dt><dd>${p.aka.map(esc).join(", ")}</dd>`:""}${focus==="chap"&&tab==="net"?`<dt>This chapter</dt><dd>${p.men[order[N-1]-1]?`mentioned ${p.men[order[N-1]-1]} time${p.men[order[N-1]-1]===1?"":"s"} in ch ${order[N-1]}`:"not mentioned; shown as family"}</dd>`:""}<dt>Mentions</dt><dd>${men(p.id,N)} ${ord==="book"?`in ch 1–${N}`:`in the first ${N} chapters by story order`}</dd></dl>
+  ${famRows?`<h4 class="fh">Family</h4><dl class="fam">${famRows}</dl>`:""}
+  <div>${esc(p.role)}</div>
+  ${p.quote?`<blockquote>${esc(p.quote)}<small>ch ${p.qch}</small></blockquote>`:""}
+  ${rel?`<ul>${rel}</ul>`:""}`;
+}
+// tree tab: tapping a box or a name in its card stays in the tree
+function treeSelect(id,always){sel=id;card();drawTree();if(always||matchMedia("(max-width:900px)").matches)$("tcard").scrollIntoView({behavior:"smooth",block:"start"});}
+$("tcard").addEventListener("click",ev=>{const b=ev.target.closest("button[data-id]");if(b)treeSelect(b.dataset.id);});
+$("card").addEventListener("click",ev=>{const b=ev.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;
+ if(!curVis.some(d=>d.id===id)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=id;update();}else select(id);});
+
+let sortK="men",sortDir=-1;
+function table(){
+ const rows=D.people.filter(p=>fpos[p.id]<=N).map(p=>({...p,men:men(p.id,N),akaN:(p.aka||[]).length}));
+ rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];return(typeof x==="number"?x-y:String(x).localeCompare(String(y)))*sortDir;});
+ document.querySelector("#tbl tbody").innerHTML=rows.map(r=>`<tr data-id="${r.id}"><td data-l="Name"><i class="dot" style="background:${gc(r.group)}"></i> ${esc(r.name)}</td><td data-l="Sex">${r.sex==="F"?"Female":r.sex==="M"?"Male":"—"}</td><td data-l="Age" class="num">${esc(r.age||"")}</td><td data-l="Group">${esc(r.groupL)}</td><td data-l="Earthly origin">${esc(r.house||"")}</td><td data-l="Other names">${esc((r.aka||[]).slice(0,3).join(", "))}${(r.aka||[]).length>3?` +${r.aka.length-3}`:""}</td><td data-l="Fate in story">${esc(r.fate)}</td><td data-l="First chapter" class="num">${r.first}</td><td data-l="Mentions" class="num">${r.men}</td></tr>`).join("");
+ document.querySelectorAll("#tbl th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sortK?(sortDir>0?"ascending":"descending"):"none"));
+}
+const sortBy=th=>{const k=th.dataset.k;sortDir=k===sortK?-sortDir:(k==="men"||k==="ageN"?-1:1);sortK=k;table();};
+document.querySelector("#tbl thead").addEventListener("click",ev=>{const th=ev.target.closest("th");if(th)sortBy(th);});
+document.querySelector("#tbl thead").addEventListener("keydown",ev=>{const th=ev.target.closest("th");if(th&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();sortBy(th);}});
+document.querySelector("#tbl tbody").addEventListener("click",ev=>{const tr=ev.target.closest("tr");if(!tr)return;
+ if(tab==="tree"){treeSelect(tr.dataset.id,true);return;}
+ if(!curVis.some(d=>d.id===tr.dataset.id)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=tr.dataset.id;update();}else select(tr.dataset.id);
+ $("card").scrollIntoView({behavior:"smooth",block:"start"});});
+
+let fitW=0,fitH=0;
+function fit(){const w=graphEl.clientWidth,h=graphEl.clientHeight;if(!w||!h||(w===fitW&&h===fitH))return;fitW=w;fitH=h;if(cy){cy.resize();cy.fit(undefined,24);}}
+const ro=new ResizeObserver(fit); ro.observe(graphEl);
+const zoomBy=f=>{if(!cy)return;const z=cy.zoom()*f,c={x:graphEl.clientWidth/2,y:graphEl.clientHeight/2};cy.animate({zoom:{level:Math.max(cy.minZoom(),Math.min(cy.maxZoom(),z)),renderedPosition:c}},{duration:250});};
+$("zin").onclick=()=>zoomBy(1.3);
+$("zout").onclick=()=>zoomBy(1/1.3);
+$("zfit").onclick=()=>cy&&cy.animate({fit:{padding:24}},{duration:300});
+const stepCh=d=>{const sl=$("ch"),v=Math.min(NCH,Math.max(1,+sl.value+d));if(v===+sl.value)return;sl.value=v;sl.dispatchEvent(new Event("input"));};
+$("chprev").onclick=()=>stepCh(-1); $("chnext").onclick=()=>stepCh(1);
+$("ch").addEventListener("input",ev=>{if(ord!=="book")setOrder("book");N=+ev.target.value;update();});
+
+// family tree: each family drawn separately, stacked; distant ancestors listed as text
+function drawTree(){
+ const F=D.family.filter(f=>inN(f[3])&&byId[f[1]]&&byId[f[2]]);
+ const tsvg=d3.select("#tsvg"); tsvg.selectAll("*").remove();
+ const anc=F.filter(f=>f[0]==="ancestor"), T=F.filter(f=>f[0]!=="ancestor");
+ const ancBy={}; anc.forEach(([,a,b,c])=>(ancBy[a]??=[]).push(b));
+ $("anc").innerHTML=Object.entries(ancBy).map(([a,bs])=>`<b>${esc(byId[a].name)}</b> is named as a distant ancestor of ${bs.map(b=>esc(byId[b].name)).join(", ")}.`).join(" ");
+ const ids=[...new Set(T.flatMap(f=>[f[1],f[2]]))];
+ if(!ids.length){tsvg.attr("width",300).attr("height",60).append("text").attr("x",16).attr("y",36).attr("fill","var(--ink2)").text("No family ties revealed yet.");return;}
+ const par={},kids={},sp={},sib={};ids.forEach(i=>{par[i]=[];kids[i]=[];sp[i]=[];sib[i]=[];});
+ T.forEach(([k,a,b])=>{if(k==="parent"){par[b].push(a);kids[a].push(b);}else if(k==="spouse"){sp[a].push(b);sp[b].push(a);}else{sib[a].push(b);sib[b].push(a);}});
+ // components
+ const comp={};let nc=0;ids.forEach(i=>{if(comp[i]!=null)return;const st=[i];comp[i]=nc;while(st.length){const x=st.pop();[...par[x],...kids[x],...sp[x],...sib[x]].forEach(y=>{if(comp[y]==null){comp[y]=nc;st.push(y);}});}nc++;});
+ let groups=[...Array(nc)].map((_,k)=>ids.filter(i=>comp[i]===k)).sort((a,b)=>Math.max(...b.map(i=>men(i,N)))-Math.max(...a.map(i=>men(i,N))));
+ // keep the gods' families together, at the place of the first one
+ const isGod=g=>g.filter(i=>byId[i].group==="divine").length*2>=g.length, gods=groups.filter(isGod);
+ if(gods.length>1){const at=groups.findIndex(isGod),rest=groups.filter(g=>!isGod(g));rest.splice(at,0,...gods);groups=rest;}
+ const BW=104,BH=30,GAP=12,VG=78,PAD=16;
+ const X={},Y={};let y0=PAD,maxW=0,prevY0=PAD,prevRight=0;const frames=[];
+ groups.forEach(g=>{
+  const gen={};g.forEach(i=>gen[i]=0);
+  for(let it=0;it<40;it++){let ch=false;g.forEach(i=>{par[i].forEach(p=>{if(gen[i]<gen[p]+1){gen[i]=gen[p]+1;ch=true;}});[...sp[i],...sib[i]].forEach(s=>{if(gen[s]<gen[i]){gen[s]=gen[i];ch=true;}});});if(!ch)break;}
+  const rows={};g.forEach(i=>(rows[gen[i]]??=[]).push(i));const lv=Object.keys(rows).map(Number).sort((a,b)=>a-b);
+  const order=r=>{const out=[];r.sort((a,b)=>men(b,N)-men(a,N)).forEach(i=>{if(out.includes(i))return;out.push(i);sp[i].filter(s=>r.includes(s)&&!out.includes(s)).forEach(s=>out.push(s));});return out;};
+  lv.forEach(l=>rows[l]=order(rows[l]));
+  const cx={};const place=()=>lv.forEach(l=>rows[l].forEach((i,k)=>cx[i]=k));place();
+  for(let p=0;p<4;p++){lv.forEach(l=>{const bc=i=>{const q=par[i].length?par[i]:kids[i];return q.length?d3.mean(q,x=>cx[x]):cx[i];};
+   const units=[];rows[l].forEach(i=>{if(units.some(u=>u.includes(i)))return;units.push([i,...sp[i].filter(s=>rows[l].includes(s)&&!units.some(u=>u.includes(s)))]);});
+   units.sort((a,b)=>d3.mean(a,bc)-d3.mean(b,bc));rows[l]=units.flat();});place();}
+  lv.forEach((l,li)=>rows[l].forEach((i,k)=>{X[i]=PAD+k*(BW+GAP);Y[i]=y0+li*VG;}));
+  for(let p=0;p<3;p++)lv.forEach(l=>{let prev=-Infinity;rows[l].forEach((i,k)=>{let want=par[i].length?d3.mean(par[i],x=>X[x]):X[i];if(k&&sp[i].includes(rows[l][k-1]))want=prev+BW+GAP;X[i]=Math.max(want,prev+BW+GAP,PAD);prev=X[i];});});
+  // straight vertical lines: each family's parents (the span between their centres) must sit over its children;
+  // when they don't, push the parents (or the children) and everyone right of them in that row
+  const gfam={};g.forEach(c=>{if(par[c].length){const k=[...par[c]].sort().join("+");(gfam[k]??=[]).push(c);}});
+  const shift=(l,ids,d)=>{const r=rows[l],from=Math.min(...ids.map(i=>r.indexOf(i)));r.slice(from).forEach(i=>X[i]+=d);};
+  for(let it=0;it<12;it++){let moved=false;
+   Object.entries(gfam).forEach(([k,cs])=>{const ps=k.split("+"),pm=ps.map(p=>X[p]),cm=cs.map(c=>X[c]);
+    const pMin=Math.min(...pm),pMax=Math.max(...pm),cMin=Math.min(...cm),cMax=Math.max(...cm);
+    if(pMax<cMin-0.5){shift(gen[ps[0]],ps,cMin-pMax);moved=true;}
+    else if(pMin>cMax+0.5){shift(gen[cs[0]],cs,pMin-cMax);moved=true;}});
+   if(!moved)break;}
+  // then, where it fits, centre each couple over its child(ren), so the line drops from the gap between the two parents
+  const famOk=()=>Object.entries(gfam).every(([k,cs])=>{const pm=k.split("+").map(p=>X[p]),cm=cs.map(c=>X[c]);return Math.max(...pm)>=Math.min(...cm)-0.5&&Math.min(...pm)<=Math.max(...cm)+0.5;});
+  const rowOk=()=>lv.every(l=>{const r=[...rows[l]].sort((a,b)=>X[a]-X[b]);
+   if(r.length&&X[r[0]]<PAD-0.5)return false;
+   for(let k=1;k<r.length;k++)if(X[r[k]]-X[r[k-1]]<BW+GAP-0.5)return false;
+   return r.every(i=>sp[i].every(o=>gen[o]!==l||r.indexOf(o)<0||Math.abs(r.indexOf(o)-r.indexOf(i))===1));});
+  const tryMove=(ids,d)=>{const old=ids.map(i=>X[i]);ids.forEach(i=>X[i]+=d);if(rowOk()&&famOk())return true;ids.forEach((i,k)=>X[i]=old[k]);return false;};
+  for(let it=0;it<6;it++){let moved=false;
+   Object.entries(gfam).forEach(([k,cs])=>{const ps=k.split("+");const pc=d3.mean(ps,p=>X[p]),cc=d3.mean(cs,c=>X[c]),d=cc-pc;if(Math.abs(d)<1)return;
+    const cu=[...new Set(cs.flatMap(c=>[c,...sp[c].filter(o=>gen[o]===gen[c])]))];
+    const restOf=(l,ids)=>{const r=[...rows[l]].sort((a,b)=>X[a]-X[b]),from=Math.min(...ids.map(i=>r.indexOf(i)));return r.slice(from);};
+    if(tryMove(ps,d)||tryMove(cu,-d)||(d>0&&tryMove(restOf(gen[ps[0]],ps),d))||(d<0&&tryMove(restOf(gen[cs[0]],cu),-d)))moved=true;});
+   if(!moved)break;}
+  if(frames.length&&g.some(i=>TREE_SIDE.has(i))){ // this family goes beside the previous one, same height
+   const dx=prevRight+3*GAP-PAD,dy=prevY0-y0;g.forEach(i=>{X[i]+=dx;Y[i]+=dy;});
+   const w=d3.max(g,i=>X[i])+BW+PAD;maxW=Math.max(maxW,w);prevRight=w-PAD;y0=Math.max(y0,prevY0+lv.length*VG+18);
+  }else{
+   const w=d3.max(g,i=>X[i])+BW+PAD;maxW=Math.max(maxW,w);prevY0=y0;prevRight=w-PAD;frames.push(y0);y0+=lv.length*VG+18;
+  }
+ });
+ tsvg.attr("width",maxW).attr("height",y0);
+ const lines=tsvg.append("g"),boxes=tsvg.append("g"),midX=i=>X[i]+BW/2;
+ frames.slice(1).forEach(fy=>lines.append("line").attr("x1",PAD).attr("x2",maxW-PAD).attr("y1",fy-14).attr("y2",fy-14).attr("stroke","var(--line)"));
+ const done=new Set();
+ ids.forEach(a=>sp[a].forEach(b=>{const k=[a,b].sort().join();if(done.has(k))return;done.add(k);lines.append("line").attr("x1",midX(a)).attr("x2",midX(b)).attr("y1",Y[a]+BH/2).attr("y2",Y[b]+BH/2).attr("stroke","var(--accent)").attr("stroke-width",4);}));
+ ids.forEach(a=>sib[a].forEach(b=>{const k="s"+[a,b].sort().join();if(done.has(k)||par[a].length&&par[b].length)return;done.add(k);const yy=Y[a]-8;lines.append("path").attr("d",`M${midX(a)},${Y[a]}V${yy}H${midX(b)}V${Y[b]}`).attr("fill","none").attr("stroke","var(--silver)").attr("stroke-width",1.6);}));
+ const fam={};ids.forEach(c=>{if(!par[c].length)return;const k=[...par[c]].sort().join("+");(fam[k]??=[]).push(c);});
+ Object.entries(fam).forEach(([k,cs])=>{const ps=k.split("+");const pxs=ps.map(midX),pMin=Math.min(...pxs),pMax=Math.max(...pxs);
+  const py=d3.max(ps,p=>Y[p])+(ps.length>1?BH/2:BH),ty=d3.min(cs,c=>Y[c])-14,xs=cs.map(midX),cMin=Math.min(...xs),cMax=Math.max(...xs);
+  const lo=Math.max(pMin,cMin),hi=Math.min(pMax,cMax);
+  let d;
+  if(lo<=hi+0.5){const x=Math.min(hi,Math.max(lo,(pMin+pMax)/2));
+   d=cs.length===1?`M${xs[0]},${py}V${Y[cs[0]]}`:`M${x},${py}V${ty}M${cMin},${ty}H${cMax}`+xs.map(x=>`M${x},${ty}V${ty+14}`).join("");}
+  else{const px=(pMin+pMax)/2;d=`M${px},${py}V${ty}M${Math.min(px,cMin)},${ty}H${Math.max(px,cMax)}`+xs.map(x=>`M${x},${ty}V${ty+14}`).join("");}
+  lines.append("path").attr("d",d).attr("fill","none").attr("stroke","var(--silver)").attr("stroke-width",1.6);});
+ ids.forEach(i=>{const p=byId[i];const g=boxes.append("g").attr("transform",`translate(${X[i]},${Y[i]})`).attr("tabindex",0).attr("role","button").attr("aria-label",p.name);
+  g.append("rect").attr("width",BW).attr("height",BH).attr("rx",p.sex==="F"?BH/2:3).attr("fill",gc(p.group)).attr("stroke",i===sel?"var(--ink)":null).attr("stroke-width",3);
+  const t=g.append("text").attr("class","nm").attr("x",BW/2).attr("y",BH/2).attr("dy","0.35em").attr("text-anchor","middle").text(p.name);
+  if(t.node().getComputedTextLength()>BW-10)t.text(p.label);
+  {const L=t.node().getComputedTextLength();if(L>BW-8){const fs=parseFloat(getComputedStyle(t.node()).fontSize)||13;t.style("font-size",(fs*(BW-8)/L).toFixed(1)+"px");}}
+  const go=()=>treeSelect(i);
+  g.on("click",go).on("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}});});
+}
+
+// static SVG export (resolves CSS variables so the file stands alone)
+function exportSvg(el,name,title){
+ const cs=getComputedStyle(document.documentElement), v=s=>s.replace(/var\((--[\w-]+)\)/g,(m,k)=>cs.getPropertyValue(k).trim()||m);
+ const c=el.cloneNode(true), vb=el.viewBox.baseVal, w=vb&&vb.width?vb.width:+el.getAttribute("width"), h=vb&&vb.height?vb.height:+el.getAttribute("height");
+ const x0=vb&&vb.width?vb.x:0, y0=vb&&vb.height?vb.y:0;
+ c.setAttribute("xmlns","http://www.w3.org/2000/svg"); c.setAttribute("width",w); c.setAttribute("height",h+40); c.setAttribute("viewBox",`${x0} ${y0-40} ${w} ${h+40}`);
+ c.querySelectorAll("*").forEach(n=>{for(const a of ["fill","stroke","style"]){const val=n.getAttribute(a);if(val&&val.includes("var("))n.setAttribute(a,v(val));}});
+ c.querySelectorAll(".hit").forEach(n=>n.remove());
+ const ns="http://www.w3.org/2000/svg", st=document.createElementNS(ns,"style");
+ st.textContent=`.nm{fill:#0d1714;font:600 13px Inter,Arial,sans-serif}.dim .shape{opacity:.85}.link.dim{opacity:.12}`;
+ const bg=document.createElementNS(ns,"rect"); bg.setAttribute("x",x0);bg.setAttribute("y",y0-40);bg.setAttribute("width",w);bg.setAttribute("height",h+40);bg.setAttribute("fill",cs.getPropertyValue("--bg2").trim());
+ const t=document.createElementNS(ns,"text"); t.setAttribute("x",x0+16);t.setAttribute("y",y0-14);t.setAttribute("fill",cs.getPropertyValue("--ink").trim());t.setAttribute("style","font:700 20px Georgia,serif");t.textContent=title;
+ c.prepend(st,bg,t);
+ const blob=new Blob([new XMLSerializer().serializeToString(c)],{type:"image/svg+xml"}), url=URL.createObjectURL(blob);
+ const win=window.open(url,"_blank");
+ if(!win){const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();}
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+$("dl-net").onclick=()=>{if(!cy)return;
+ const bu=URL.createObjectURL(cy.png({full:true,scale:2,bg:BG2,output:"blob"})), win=window.open(bu,"_blank");
+ if(!win){const a=document.createElement("a");a.href=bu;a.download=`light-beyond-network-${ord}-${N}.png`;document.body.append(a);a.click();a.remove();}
+ setTimeout(()=>URL.revokeObjectURL(bu),60000);};
+$("dl-tree").onclick=()=>exportSvg($("tsvg"),`light-beyond-family-${ord}-${N}.svg`,`The Light Beyond: family tree, ${ord==="book"?`chapters 1–${N}`:`story step ${N} of ${NCH}`}`);
+
+// chapter list with summaries, by era
+if(D.summ&&D.summ.some(Boolean)){
+ $("chlist").innerHTML=ERAS.map((e,k)=>{const cs=CH.map((_,i)=>i+1).filter(c=>chera[c-1]===k);if(!cs.length)return"";
+  return `<details><summary>${esc(e)} <span>${cs.length} chapter${cs.length>1?"s":""}</span></summary><ol>${cs.map(c=>`<li><button data-c="${c}" aria-label="Show chapter ${c} in the network">ch ${c}</button><b>${esc(CH[c-1])}</b><p>${esc(D.summ[c-1])}</p></li>`).join("")}</ol></details>`;}).join("");
+ $("chlist").addEventListener("click",ev=>{const b=ev.target.closest("button[data-c]");if(!b)return;
+  if(tab!=="net")setTab("net");const sl=$("ch");sl.value=b.dataset.c;sl.dispatchEvent(new Event("input"));
+  $("net").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
+}else $("chapters").remove();
+setOrder("book");
+update(); setTab("tree");
+}
+}
+</script>
+</body>
+</html>
