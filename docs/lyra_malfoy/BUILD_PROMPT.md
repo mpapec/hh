@@ -10,6 +10,7 @@ Files in this folder that the prompt refers to:
 | `data.json` | the finished data the page loads |
 | `build/epub2txt.py` | epub to plain text |
 | `build/split.py` | plain text to chapters, 7 chunks, `chtitles.json` |
+| `build/summ1.json` … `summ8.json` | chapter summaries (step 3b), `[{ch, summary}]` |
 | `build/chunk1.json` … `chunk9.json` | what the extraction agents produced (step 3): chunk1–7 = chapters 1–174 of the first edition, chunk8 = 174–189, chunk9 = 190–205 |
 | `build/merge.py` | chunk JSON + book text to `data.json` (step 4) |
 | `build/chtitles.json` | chapter titles |
@@ -74,6 +75,10 @@ Start one sub-agent per chunk, all at the same time, each with this prompt, repl
 
 The agents disagree on the children's ids and parents. Step 4 fixes that from facts checked in the text, so don't trust the agents there.
 
+### 3b. Chapter summaries (8 parallel agents)
+
+Split the chapters into 8 word-balanced parts (1–21, 22–52, 53–80, 81–109, 110–126, 127–149, 150–174, 175–205), each chapter marked `=== CHAPTER N: Title ===`, and give each part to one agent with this brief: read the whole part; write `summN.json`, a list with one `{"ch": N, "summary": "..."}` per chapter in order; 1–2 plain sentences, 15–35 words, saying what happens and who is involved; essay chapters start with "Essay:"; use the map's names (Lyra, Harry, James jr, Lily jr, Lord Shiva, Lady Shakti, …); say when a flashback or later scene is set ("In their third year, …", "Years later, …"); faithful to the text, no spoilers from other chapters, no quote longer than 6 words. `merge.py` reads every `summ*.json` into `summ`.
+
 ### 4. Merge into data.json
 
 Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and run `python3 -I merge.py data.json`. Expected output: `9 chunks; 96 people; 229 edges; 63 family`. The script is the specification, but these are the rules it applies:
@@ -126,7 +131,7 @@ Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and 
 
 `data.json` shape (compact, UTF-8, about 95 KB):
 ```
-{chapters:[205 titles], eras:[6 names], chera:[205 era indexes], when:[205 story_time strings], lyraharry:[…unused, may be empty],
+{chapters:[205 titles], summ:[205 summaries, 15–35 words each], eras:[6 names], chera:[205 era indexes], when:[205 story_time strings], lyraharry:[…unused, may be empty],
  groups:{key:{label,slot}},
  people:[{id,name,label,sex:"F|M|?",aka:[…],species,group,house,age,ages:[[ch,text]],fate,role,quote,qch,first,men:[205 counts]}]  (sorted by total mentions),
  edges:[[a,b,[[ch,type,note],…]]],
@@ -176,6 +181,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
    - **Tapping** a box (click, Enter or Space) selects that person, shows their card beside the tree and redraws the outline. On narrow screens it also scrolls to the card. It **does not** switch to the Network tab. Names in the card's relationship list do the same thing.
    - **Button:** "Open family tree as SVG".
 4. **Network tab**
+   - **Chapter summary:** a paragraph `#chsum` right under the `ch N "Title" · Era` line (15px, --ink2, max 75ch) shows `summ[N-1]`; it updates with the slider and the ‹ › buttons.
    - **Chapter slider, only in this tab, at its top:** one slider (1–205, starts at 205) labelled "Up to chapter **N**", with **‹ and › buttons** (44px round chips) on either side that step one chapter back or forward and are disabled at 1 and 205, and a line below it: `ch N "Title" · <era name>`. Switching to the tree sets N to 205; switching back restores the slider's value.
    - **First row:** a segmented control with three buttons, in this order:
      - **This chapter** (default)
@@ -290,3 +296,7 @@ There is no JS runtime in the build environment. These checks were run in a real
 ### 7. Publish
 
 Copy `index.html` and `data.json` to `docs/lyra_malfoy/` in `mpapec/hh` and push to `master`. GitHub Pages serves it at https://mpapec.github.io/hh/lyra_malfoy/ about a minute later. Don't use Claude artifacts for hosting.
+
+## Chapters section
+
+Below the Characters table, a section **Chapters** with the note "Short summaries, grouped by when they happen in the story; book order within each group. Tap a chapter number to see its network." It has one collapsed `<details>` per era (summary line: era name plus "N chapters" in --ink2, ▸/▾ marker, 48px tall). Inside, a list: per chapter a button "ch N" (bold, left column), the title in bold and the summary in --ink2 14px. Tapping "ch N" switches to the Network tab, sets the slider to N (fires its input event) and scrolls to the network. If the data has no summaries the section is removed.

@@ -234,7 +234,10 @@ for f in files:
     for x in json.load(open(f)).get("story_time") or []: when[int(x["ch"])] = x["when"]
 chera = [era(when.get(i + 1, "years later")) for i in range(NCH)]
 lh = json.load(open(S + "lyraharry.json")) if __import__("os").path.exists(S + "lyraharry.json") else []
-json.dump({"chapters": titles, "eras": ERAS, "chera": chera, "when": [when.get(i + 1, "") for i in range(NCH)], "lyraharry": lh, "groups": GROUPS, "people": sorted(out_people, key=lambda p: -sum(p["men"])),
+summ = [""] * NCH
+for f in sorted(glob.glob(S + "summ*.json")):
+    for x in json.load(open(f)): summ[int(x["ch"]) - 1] = x["summary"].strip()
+json.dump({"chapters": titles, "summ": summ, "eras": ERAS, "chera": chera, "when": [when.get(i + 1, "") for i in range(NCH)], "lyraharry": lh, "groups": GROUPS, "people": sorted(out_people, key=lambda p: -sum(p["men"])),
            "edges": out_edges, "family": out_family}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(files), "chunks;", len(out_people), "people;", len(out_edges), "edges;", len(out_family), "family")
 print(" ".join(f'{p["id"]}:{sum(p["men"])}' for p in sorted(out_people, key=lambda p: -sum(p["men"]))[:40]))

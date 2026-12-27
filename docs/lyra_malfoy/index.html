@@ -27,6 +27,20 @@ header p{color:var(--ink2);margin:8px 0 0;max-width:70ch}
 .slider label{white-space:nowrap;color:var(--ink2);font-size:14px}
 input[type=range]{flex:1 1 200px;accent-color:var(--silver);height:44px}
 #chname{font-weight:600}
+.chsum{flex:1 1 100%;margin:-6px 0 0;color:var(--ink2);font-size:15px;max-width:75ch}
+.chsum:empty{display:none}
+#chapters details{border-top:1px solid var(--line)}
+#chapters summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:600;list-style:none}
+#chapters summary::-webkit-details-marker{display:none}
+#chapters summary::before{content:"▸";color:var(--ink2);width:14px}
+#chapters details[open] summary::before{content:"▾"}
+#chapters summary span{color:var(--ink2);font-weight:400;font-size:14px}
+#chapters ol{list-style:none;margin:0 0 12px;padding:0}
+#chapters li{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:8px 0;border-top:1px solid var(--bg3)}
+#chapters li button{all:unset;cursor:pointer;font-weight:600;color:var(--ink);grid-row:span 2;align-self:start;min-width:3.2em;padding:2px 0}
+#chapters li button:focus-visible{outline:2px solid var(--silver)}
+#chapters li b{font-weight:600}
+#chapters li p{margin:0;color:var(--ink2);font-size:14px}
 .stepper{display:flex;align-items:center;gap:10px;flex:1 1 240px}
 .stepper input{flex:1 1 auto}
 .step{width:44px;justify-content:center;padding:0;font-size:24px;flex:none}
@@ -149,6 +163,7 @@ td.num{font-variant-numeric:tabular-nums}
     <div class="stepper"><button class="chip step" id="chprev" aria-label="Previous chapter">‹</button><input id="ch" type="range" min="1" max="205" value="205" step="1"><button class="chip step" id="chnext" aria-label="Next chapter">›</button></div>
    </div>
    <div id="chname"></div>
+   <p id="chsum" class="chsum"></p>
   </div>
    <div class="controls" style="margin-top:16px">
     <div class="seg" id="focus" aria-label="Who to show">
@@ -195,10 +210,18 @@ td.num{font-variant-numeric:tabular-nums}
  </div>
 </section>
 
+<section class="band" style="padding-top:0" id="chapters">
+ <div class="wrap">
+  <h2>Chapters</h2>
+  <p class="notes" style="margin-top:0">Short summaries, grouped by when they happen in the story; book order within each group. Tap a chapter number to see its network.</p>
+  <div id="chlist"></div>
+ </div>
+</section>
+
 <script>
 // start loading data right away, with real progress and time left
 window.DATA_P=(async()=>{
- const total=124129, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
+ const total=161645, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
  const r=await fetch("data.json"); if(!r.ok) throw new Error("HTTP "+r.status);
  const rd=r.body.getReader(), parts=[]; let got=0;
  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
@@ -333,6 +356,7 @@ function visibleSet(){
 function update(){
  const c=order[N-1];
  $("chlab").innerHTML=`Up to chapter <b>${N}</b>`; $("chprev").disabled=+$("ch").value<=1; $("chnext").disabled=+$("ch").value>=NCH;
+ $("chsum").textContent=(D.summ&&D.summ[c-1])||"";
  $("chname").textContent=`ch ${c} "${CH[c-1]}" · ${ERAS[chera[c-1]]||""}`;
 
  const vis=visibleSet(), vs=new Set(vis.map(d=>d.id));
@@ -538,6 +562,14 @@ function exportSvg(el,name,title){
 $("dl-net").onclick=()=>exportSvg($("svg"),`lyra-malfoy-network-${ord}-${N}.svg`,`Lyra Malfoy: who's who, ${ord==="book"?`chapters 1–${N}`:`story step ${N} of ${NCH}`}`);
 $("dl-tree").onclick=()=>exportSvg($("tsvg"),`lyra-malfoy-family-${ord}-${N}.svg`,`Lyra Malfoy: family tree, ${ord==="book"?`chapters 1–${N}`:`story step ${N} of ${NCH}`}`);
 
+// chapter list with summaries, by era
+if(D.summ&&D.summ.some(Boolean)){
+ $("chlist").innerHTML=ERAS.map((e,k)=>{const cs=CH.map((_,i)=>i+1).filter(c=>chera[c-1]===k);if(!cs.length)return"";
+  return `<details><summary>${esc(e)} <span>${cs.length} chapter${cs.length>1?"s":""}</span></summary><ol>${cs.map(c=>`<li><button data-c="${c}" aria-label="Show chapter ${c} in the network">ch ${c}</button><b>${esc(CH[c-1])}</b><p>${esc(D.summ[c-1])}</p></li>`).join("")}</ol></details>`;}).join("");
+ $("chlist").addEventListener("click",ev=>{const b=ev.target.closest("button[data-c]");if(!b)return;
+  if(tab!=="net")setTab("net");const sl=$("ch");sl.value=b.dataset.c;sl.dispatchEvent(new Event("input"));
+  $("net").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
+}else $("chapters").remove();
 setOrder("book");
 update(); setTab("tree");
 }
