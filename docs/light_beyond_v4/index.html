@@ -386,7 +386,7 @@ function draw(vis,vl){
  const rows=[],rel=[];cps.forEach(m=>{const r=m.slice().sort((a,b)=>men(b,N)-men(a,N));rows.push(r);
   for(let i=1;i<r.length;i++)rel.push({left:r[i-1],right:r[i],gap:Math.round((nById[r[i-1]].w+nById[r[i]].w)/2+10)});});
  const pin=[]; // Kay and Azazel are not pinned: as the most connected couple they settle in the middle anyway
- const opts={name:"fcose",quality:"default",randomize:first&&!Object.keys(old).length&&!Object.keys(last).length,animate:!reduce()&&!first?"end":false,animationDuration:550,animationEasing:"ease-in-out-cubic",
+ const opts={name:"fcose",quality:"default",randomize:first&&!Object.keys(old).length&&!Object.keys(last).length,animate:false,
   fit:false,padding:24,nodeDimensionsIncludeLabels:false,idealEdgeLength:()=>85,nodeRepulsion:()=>6500,nodeSeparation:70,gravity:.3,gravityCompound:3,gravityRangeCompound:1.5,
   numIter:2500,tile:true,packComponents:true,fixedNodeConstraint:pin.length?pin:undefined,
   // each couple (or the triple) sits side by side on one row, so its capsule stays tight
@@ -394,8 +394,17 @@ function draw(vis,vl){
  const after=()=>{cy.nodes().not(".couple").forEach(n=>{last[n.id()]={...n.position()};});
   const bb=cy.elements().boundingBox(),ex=cy.extent(),out=bb.x1<ex.x1||bb.y1<ex.y1||bb.x2>ex.x2||bb.y2>ex.y2;
   if(refit||out){if(first||reduce())cy.fit(undefined,24);else cy.animate({fit:{padding:24}},{duration:350});}};
- try{layoutRun=cy.layout(opts);layoutRun.one("layoutstop",after);layoutRun.run();}
- catch(err){console.error(err);layoutRun=cy.layout({...opts,fixedNodeConstraint:undefined});layoutRun.one("layoutstop",after);layoutRun.run();}
+ // 1) fCoSE works out the layout instantly, 2) it is stretched to the frame's shape (a tall phone frame gets a tall picture;
+ // only the spacing grows, so nothing new overlaps and couples stay on their rows), 3) the names glide there once
+ const startPos={};cy.nodes().not(".couple").forEach(n=>{startPos[n.id()]={...n.position()};});
+ try{cy.layout(opts).run();}catch(err){console.error(err);cy.layout({...opts,fixedNodeConstraint:undefined}).run();}
+ const ns=cy.nodes().not(".couple"),bb=ns.boundingBox(),W=graphEl.clientWidth||360,H=graphEl.clientHeight||560,cx=(bb.x1+bb.x2)/2,cyy=(bb.y1+bb.y2)/2;
+ const want=H/W,have=bb.h/Math.max(bb.w,1),fy=have<want?Math.min(want/have,2.6):1,fx=have>want?Math.min(have/want,2.6):1;
+ const target={};ns.forEach(n=>{const p=n.position();target[n.id()]={x:cx+(p.x-cx)*fx,y:cyy+(p.y-cyy)*fy};});
+ const animate=!reduce()&&!first;
+ if(animate)ns.forEach(n=>n.position(startPos[n.id()]));
+ layoutRun=cy.layout({name:"preset",positions:n=>target[n.id()],fit:false,animate,animationDuration:550,animationEasing:"ease-in-out-cubic"});
+ layoutRun.one("layoutstop",after);layoutRun.run();
 }
 // "How are A and B connected?": the shortest chain of ties known by chapter N
 const pairId={};links.forEach(l=>{pairId[l.e[0]+"|"+l.e[1]]=l.id;pairId[l.e[1]+"|"+l.e[0]]=l.id;});
