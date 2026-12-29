@@ -145,6 +145,10 @@ for i, txt in enumerate(chtext):
     men["james"][i] += len(re.findall(r'\bJames Potter\b', txt)) if "james" in men else 0
     men["lily"][i] += len(re.findall(r'\bLily (?:Potter|Evans)\b', txt)) if "lily" in men else 0
     if "dumbledore" in men: pass
+# someone with a relationship event in a chapter is in it, even if the text only says "she" there
+for ch, ids in present.items():
+    for pid in ids:
+        if pid in men and 1 <= ch <= NCH and men[pid][ch - 1] == 0: men[pid][ch - 1] = 1
 
 def pick(lst):
     return collections.Counter(lst).most_common(1)[0][0] if lst else ""
