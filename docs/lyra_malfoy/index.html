@@ -513,6 +513,8 @@ function drawTree(){
   const cx={};const place=()=>lv.forEach(l=>rows[l].forEach((i,k)=>cx[i]=k));place();
   for(let p=0;p<4;p++){lv.forEach(l=>{const bc=i=>{const q=par[i].length?par[i]:kids[i];return q.length?d3.mean(q,x=>cx[x]):cx[i];};
    const units=[];rows[l].forEach(i=>{if(units.some(u=>u.includes(i)))return;units.push([i,...sp[i].filter(s=>rows[l].includes(s)&&!units.some(u=>u.includes(s)))]);});
+   // inside a couple, each partner goes on the side of their own parents (Igor by the Krums, Lorena by her sister)
+   units.forEach(u=>u.sort((a,b)=>bc(a)-bc(b)));
    units.sort((a,b)=>d3.mean(a,bc)-d3.mean(b,bc));rows[l]=units.flat();});place();}
   lv.forEach((l,li)=>rows[l].forEach((i,k)=>{X[i]=PAD+k*(BW+GAP);Y[i]=y0+li*VG;}));
   for(let p=0;p<3;p++)lv.forEach(l=>{let prev=-Infinity;rows[l].forEach((i,k)=>{let want=par[i].length?d3.mean(par[i],x=>X[x]):X[i];if(k&&sp[i].includes(rows[l][k-1]))want=prev+BW+GAP;X[i]=Math.max(want,prev+BW+GAP,PAD);prev=X[i];});});
@@ -548,13 +550,16 @@ function drawTree(){
  ids.forEach(a=>sp[a].forEach(b=>{const k=[a,b].sort().join();if(done.has(k))return;done.add(k);lines.append("line").attr("x1",midX(a)).attr("x2",midX(b)).attr("y1",Y[a]+BH/2).attr("y2",Y[b]+BH/2).attr("stroke","var(--accent)").attr("stroke-width",4);}));
  ids.forEach(a=>sib[a].forEach(b=>{const k="s"+[a,b].sort().join();if(done.has(k)||par[a].length&&par[b].length)return;done.add(k);const yy=Y[a]-8;lines.append("path").attr("d",`M${midX(a)},${Y[a]}V${yy}H${midX(b)}V${Y[b]}`).attr("fill","none").attr("stroke","var(--silver)").attr("stroke-width",1.6);}));
  const fam={};ids.forEach(c=>{if(!par[c].length)return;const k=[...par[c]].sort().join("+");(fam[k]??=[]).push(c);});
+ // children bars of different families must not overlap at the same height (they would read as one family)
+ const bars=[];const barY=(y,a,b)=>{let yy=y;while(bars.some(r=>Math.abs(r[0]-yy)<1&&a<=r[2]+6&&b>=r[1]-6))yy-=10;bars.push([yy,a,b]);return yy;};
  Object.entries(fam).forEach(([k,cs])=>{const ps=k.split("+");const pxs=ps.map(midX),pMin=Math.min(...pxs),pMax=Math.max(...pxs);
-  const py=d3.max(ps,p=>Y[p])+(ps.length>1?BH/2:BH),ty=d3.min(cs,c=>Y[c])-14,xs=cs.map(midX),cMin=Math.min(...xs),cMax=Math.max(...xs);
+  const py=d3.max(ps,p=>Y[p])+(ps.length>1?BH/2:BH),xs=cs.map(midX),cMin=Math.min(...xs),cMax=Math.max(...xs);
+  const ty0=d3.min(cs,c=>Y[c])-14,ty=cs.length>1?barY(ty0,Math.min(cMin,(pMin+pMax)/2),Math.max(cMax,(pMin+pMax)/2)):ty0;
   const lo=Math.max(pMin,cMin),hi=Math.min(pMax,cMax);
   let d;
   if(lo<=hi+0.5){const x=Math.min(hi,Math.max(lo,(pMin+pMax)/2));
-   d=cs.length===1?`M${xs[0]},${py}V${Y[cs[0]]}`:`M${x},${py}V${ty}M${cMin},${ty}H${cMax}`+xs.map(x=>`M${x},${ty}V${ty+14}`).join("");}
-  else{const px=(pMin+pMax)/2;d=`M${px},${py}V${ty}M${Math.min(px,cMin)},${ty}H${Math.max(px,cMax)}`+xs.map(x=>`M${x},${ty}V${ty+14}`).join("");}
+   d=cs.length===1?`M${xs[0]},${py}V${Y[cs[0]]}`:`M${x},${py}V${ty}M${cMin},${ty}H${cMax}`+xs.map(x=>`M${x},${ty}V${ty0+14}`).join("");}
+  else{const px=(pMin+pMax)/2;d=`M${px},${py}V${ty}M${Math.min(px,cMin)},${ty}H${Math.max(px,cMax)}`+xs.map(x=>`M${x},${ty}V${ty0+14}`).join("");}
   lines.append("path").attr("d",d).attr("fill","none").attr("stroke","var(--silver)").attr("stroke-width",1.6);});
  ids.forEach(i=>{const p=byId[i];const g=boxes.append("g").attr("transform",`translate(${X[i]},${Y[i]})`).attr("tabindex",0).attr("role","button").attr("aria-label",p.name);
   g.append("rect").attr("width",BW).attr("height",BH).attr("rx",p.sex==="F"?BH/2:3).attr("fill",gc(p.group)).attr("stroke",i===sel?"var(--ink)":null).attr("stroke-width",3);
