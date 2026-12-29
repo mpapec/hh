@@ -386,6 +386,25 @@
    },
    "first_ch": 212,
    "mentions_note": "cameo"
+  },
+  {
+   "id": "vishnu",
+   "name": "Lord Vishnu",
+   "aliases": [
+    "the Lord",
+    "the Presence",
+    "Presence"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "gods",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Guides Igor's ritual for His own plan.",
+   "role": "God, called 'the Lord' or 'the Presence', who speaks in minds and orchestrates Igor and Lorena's apotheosis.",
+   "quote": null,
+   "first_ch": 207,
+   "mentions_note": "minor"
   }
  ],
  "relationships": [
@@ -740,6 +759,28 @@
      "ch": 214,
      "type": "love",
      "note": "Couple; suggested double date with Vasili"
+    }
+   ]
+  },
+  {
+   "a": "vishnu",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 210,
+     "type": "mentor",
+     "note": "The Lord guided Igor's ritual for His plan"
+    }
+   ]
+  },
+  {
+   "a": "vishnu",
+   "b": "calypso",
+   "stages": [
+    {
+     "ch": 210,
+     "type": "mentor",
+     "note": "Lord calls her sister, asks her to teach them"
     }
    ]
   }
