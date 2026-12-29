@@ -515,7 +515,8 @@ function drawTree(){
    const units=[];rows[l].forEach(i=>{if(units.some(u=>u.includes(i)))return;units.push([i,...sp[i].filter(s=>rows[l].includes(s)&&!units.some(u=>u.includes(s)))]);});
    // inside a couple, each partner goes on the side of their own parents (Igor by the Krums, Lorena by her sister)
    units.forEach(u=>u.sort((a,b)=>bc(a)-bc(b)));
-   units.sort((a,b)=>d3.mean(a,bc)-d3.mean(b,bc));rows[l]=units.flat();});place();}
+   units.sort((a,b)=>d3.mean(a,bc)-d3.mean(b,bc));rows[l]=units.flat();
+   rows[l].forEach((i,k)=>cx[i]=k);});} // update right away, so the next row follows this one (a stale update made parents and children swap sides forever)
   lv.forEach((l,li)=>rows[l].forEach((i,k)=>{X[i]=PAD+k*(BW+GAP);Y[i]=y0+li*VG;}));
   for(let p=0;p<3;p++)lv.forEach(l=>{let prev=-Infinity;rows[l].forEach((i,k)=>{let want=par[i].length?d3.mean(par[i],x=>X[x]):X[i];if(k&&sp[i].includes(rows[l][k-1]))want=prev+BW+GAP;X[i]=Math.max(want,prev+BW+GAP,PAD);prev=X[i];});});
   // straight vertical lines: each family's parents (the span between their centres) must sit over its children;
