@@ -1,0 +1,861 @@
+{
+ "characters": [
+  {
+   "id": "igor",
+   "name": "Igor Krum",
+   "aliases": [
+    "Igor"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Krum / Malfoy-Potter family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 206,
+     "text": "You will be thirteen soon, and she will be fourteen",
+     "age": "12"
+    },
+    {
+     "ch": 210,
+     "text": "suddenly he looked like a powerfully built twenty-year-old",
+     "age": "looks ~20 after apotheosis"
+    }
+   ],
+   "fate": "Engaged to Lorena, makes them both immortal gods in a reckless ritual, is married by it, chided by Calypso, becomes assistant teacher at Hogwarts and receives the Highlands castle as wedding gift.",
+   "role": "Son of Hermione and Viktor raised by all four parents; a gifted wandless mage and teacher who heals Lorena's soul by making her immortal.",
+   "quote": {
+    "ch": 208,
+    "text": "Trauma is overrated. It fixes easily. The stuff that's hard is sin."
+   },
+   "first_ch": 206,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lorena",
+   "name": "Lorena Huxley (Lorena Krum)",
+   "aliases": [
+    "Lorena",
+    "Lorena Krum"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Krum / Malfoy-Potter family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 206,
+     "text": "You will be thirteen soon, and she will be fourteen",
+     "age": "13"
+    },
+    {
+     "ch": 210,
+     "text": "I look… eighteen, I guess?",
+     "age": "looks ~18 after apotheosis"
+    }
+   ],
+   "fate": "Neglected daughter of Joan Huxley; becomes Igor's fiancée, then immortal goddess and his wife; registered at the Ministry, appointed assistant teacher at Hogwarts.",
+   "role": "Igor's bride and Lucia's best friend, emotionally scarred by her mother, who finds freedom and power through Igor and the family.",
+   "quote": {
+    "ch": 211,
+    "text": "Yay, I'm Lorena Krum, of the House of Malfoy-Potter"
+   },
+   "first_ch": 206,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lyra",
+   "name": "Lyra Malfoy-Potter",
+   "aliases": [
+    "Lyra",
+    "Mother",
+    "the lady"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy-Potter family",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Welcomes Lorena as a daughter, dresses her, forces the Ministry to register the marriage, gives the couple the Highlands castle and gold as dowry.",
+   "role": "Igor's mother figure and head of national security; the family matriarch.",
+   "quote": {
+    "ch": 211,
+    "text": "Register them so that both of us can go get drunk somewhere because I can't take this shit sober"
+   },
+   "first_ch": 206,
+   "mentions_note": "major"
+  },
+  {
+   "id": "calypso",
+   "name": "Calypso Malfoy-Potter",
+   "aliases": [
+    "Calypso",
+    "Mother Calypso",
+    "Lady Calypso"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy-Potter family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 209,
+     "text": "my goddess did it to me at seventeen",
+     "age": "made immortal at 17"
+    }
+   ],
+   "fate": "Summoned by Igor, completes the couple's immortality enchantments, chides him, teaches Lorena wandless magic, then forgives Igor.",
+   "role": "Igor's goddess 'Mother', a telepath and Hecate's wife who safeguards the apotheosis.",
+   "quote": {
+    "ch": 210,
+    "text": "Hello, idiots"
+   },
+   "first_ch": 206,
+   "mentions_note": "major"
+  },
+  {
+   "id": "hecate",
+   "name": "Hecate Malfoy-Potter",
+   "aliases": [
+    "Hecate",
+    "Mother Hecate",
+    "Lady Hecate"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy-Potter family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 208,
+     "text": "Her parents sold her when she was seven or something",
+     "age": "backstory 7"
+    },
+    {
+     "ch": 208,
+     "text": "lived with them until she was twenty",
+     "age": "backstory 20"
+    }
+   ],
+   "fate": "Not present; her tragic backstory and teachings inspire Igor's ritual.",
+   "role": "Goddess of Magic, God's sister, designer of the Hogsmeade rooms and the teacher whose lessons Igor follows.",
+   "quote": {
+    "ch": 208,
+    "text": "Hecate, the Goddess of Magic, God's beloved sister, the most powerful person who ever lived in this world"
+   },
+   "first_ch": 206,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "harry",
+   "name": "Harry Malfoy-Potter",
+   "aliases": [
+    "Harry"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Malfoy-Potter family / Aurors",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Accompanies the Ministry registration, discusses the couple's schooling with McGonagall, relieved Lucia has a boyfriend.",
+   "role": "Igor's 'second father', head of the Auror office; his abused childhood is Igor's model for loving Lorena.",
+   "quote": {
+    "ch": 214,
+    "text": "He has to be a good boy; we didn't raise our girl to be a fool"
+   },
+   "first_ch": 208,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "hermione",
+   "name": "Hermione Krum",
+   "aliases": [
+    "Hermione"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Krum / Malfoy-Potter family",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Deals with Lorena's mother with Viktor; praises Lorena.",
+   "role": "Igor's biological mother.",
+   "quote": {
+    "ch": 211,
+    "text": "She's an incredibly bright and beautiful mind, especially now that she's free of that warped pile of madness that is her mother"
+   },
+   "first_ch": 206,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "viktor",
+   "name": "Viktor Krum",
+   "aliases": [
+    "Viktor"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Krum / Malfoy-Potter family",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Deals with Joan Huxley; sees his own Seeker independence in Igor; teases Lyra about Lucia's engagement.",
+   "role": "Igor's biological father.",
+   "quote": {
+    "ch": 214,
+    "text": "Oh, so it's no longer gross now that she does it?"
+   },
+   "first_ch": 206,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lucia",
+   "name": "Lucia Malfoy-Potter",
+   "aliases": [
+    "Lucia",
+    "sis"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy-Potter family",
+   "house": "Gryffindor",
+   "age_statements": [
+    {
+     "ch": 212,
+     "text": "I'm a child and single",
+     "age": "child (~13)"
+    }
+   ],
+   "fate": "Feels left behind, then is injured by Vasili's Bludger, starts dating him and gets engaged to him.",
+   "role": "Daughter of Lyra and Harry, Igor's sister, Lorena's best friend, Gryffindor Seeker and teacher of three subjects.",
+   "quote": {
+    "ch": 213,
+    "text": "Me, the scary dragon girl, who's rumoured to eat boys for breakfast with pineapple chutney?"
+   },
+   "first_ch": 206,
+   "mentions_note": "major"
+  },
+  {
+   "id": "vasili",
+   "name": "Vasili Dolohov",
+   "aliases": [
+    "Vasili"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Hogwarts students / Dolohov family",
+   "house": "Slytherin",
+   "age_statements": [
+    {
+     "ch": 213,
+     "text": "the fourth-year Slytherin",
+     "age": "~14"
+    }
+   ],
+   "fate": "Apologises for hitting Lucia with a Bludger, asks her out, becomes her boyfriend and then fiancé.",
+   "role": "Slytherin Beater, great-nephew of Death Eater Antonin Dolohov, Lucia's boyfriend.",
+   "quote": {
+    "ch": 213,
+    "text": "I don't want to compare myself with you. I want to be your boyfriend"
+   },
+   "first_ch": 213,
+   "mentions_note": "major"
+  },
+  {
+   "id": "mcgonagall",
+   "name": "Headmistress McGonagall",
+   "aliases": [
+    "McGonagall",
+    "the Headmistress"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Hogwarts staff",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Stunned by the immortal married couple; gives them a teacher's room and makes Lorena assistant teacher.",
+   "role": "Headmistress who learned wandless magic from Igor.",
+   "quote": {
+    "ch": 211,
+    "text": "Go, I need an aspirin"
+   },
+   "first_ch": 206,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "alice",
+   "name": "Alice Huxley",
+   "aliases": [
+    "Alice"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Huxley family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 212,
+     "text": "This year, then the next, then wedding",
+     "age": "student, ~2 years before graduating"
+    }
+   ],
+   "fate": "Celebrates her transformed sister; looks forward to marrying Louis.",
+   "role": "Lorena's older sister, engaged to Louis.",
+   "quote": {
+    "ch": 212,
+    "text": "And what you truly are, is wonderful"
+   },
+   "first_ch": 210,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "joan",
+   "name": "Joan Huxley",
+   "aliases": [
+    "Lorena's mother",
+    "her mother"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Ministry / Huxley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Agrees to the engagement; Lorena frees herself from her; Hermione and Viktor must deal with her.",
+   "role": "Lorena and Alice's cold, neglectful mother, a Ministry secretary who married a muggle.",
+   "quote": {
+    "ch": 206,
+    "text": "I wish I had that with my mother"
+   },
+   "first_ch": 206,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "amy",
+   "name": "Amanda Nott",
+   "aliases": [
+    "Amy"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Nott family",
+   "house": "Slytherin",
+   "age_statements": [],
+   "fate": "Catches the Snitch against Slytherin's hopes; teases Vasili and encourages his engagement.",
+   "role": "Michael's girlfriend, friend of Vasili.",
+   "quote": {
+    "ch": 214,
+    "text": "So. You're dating a goddess"
+   },
+   "first_ch": 208,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "michael",
+   "name": "Michael Weasley",
+   "aliases": [
+    "Michael"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Mentioned as Amy's partner.",
+   "role": "Amy's boyfriend.",
+   "quote": {
+    "ch": 214,
+    "text": "You and Michael are fun"
+   },
+   "first_ch": 207,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "louis",
+   "name": "Louis Weasley",
+   "aliases": [
+    "Louis"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Alice's fiancé.",
+   "role": "Alice Huxley's intended husband.",
+   "quote": {
+    "ch": 212,
+    "text": "I can hardly wait to finish school and marry Louis"
+   },
+   "first_ch": 212,
+   "mentions_note": "cameo"
+  }
+ ],
+ "relationships": [
+  {
+   "a": "igor",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 206,
+     "type": "love",
+     "note": "Igor introduces Lorena as his fiancée"
+    },
+    {
+     "ch": 209,
+     "type": "love",
+     "note": "Ritual makes them immortal, bound by marital vow"
+    },
+    {
+     "ch": 211,
+     "type": "love",
+     "note": "Marriage registered; first night together"
+    },
+    {
+     "ch": 215,
+     "type": "love",
+     "note": "Given the Highlands castle as wedding gift"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 206,
+     "type": "family",
+     "note": "Igor apologises to his mother for usurping her authority"
+    },
+    {
+     "ch": 215,
+     "type": "family",
+     "note": "Lyra gives him the Highlands castle"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 206,
+     "type": "mentor",
+     "note": "Lyra comforts her; Lorena calls her mother"
+    },
+    {
+     "ch": 209,
+     "type": "mentor",
+     "note": "Lyra buys her a full wardrobe"
+    },
+    {
+     "ch": 215,
+     "type": "family",
+     "note": "Lyra as second mother gives gold dowry"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 209,
+     "type": "mentor",
+     "note": "Summoned, completes his ritual, chides him"
+    },
+    {
+     "ch": 210,
+     "type": "mentor",
+     "note": "Calls him idiot, then trains the couple"
+    },
+    {
+     "ch": 212,
+     "type": "family",
+     "note": "Forgives him with Delos flowers: 'my son'"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 209,
+     "type": "mentor",
+     "note": "Adds immortality enchantments to her body"
+    },
+    {
+     "ch": 210,
+     "type": "mentor",
+     "note": "Crash course in wandless magic and shapeshifting"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "hecate",
+   "stages": [
+    {
+     "ch": 210,
+     "type": "love",
+     "note": "Unbreakable marital vow formed between them"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 209,
+     "type": "mentor",
+     "note": "Igor follows Mother Hecate's lessons in ritual"
+    }
+   ]
+  },
+  {
+   "a": "lorena",
+   "b": "joan",
+   "stages": [
+    {
+     "ch": 206,
+     "type": "family",
+     "note": "Lorena laments mother never loved her"
+    },
+    {
+     "ch": 209,
+     "type": "hostile",
+     "note": "Lorena renounces her mother's claim over her"
+    },
+    {
+     "ch": 210,
+     "type": "hostile",
+     "note": "Lorena no longer cares what mother says"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "joan",
+   "stages": [
+    {
+     "ch": 210,
+     "type": "hostile",
+     "note": "Lyra fears she'd transfigure her; delegates to others"
+    }
+   ]
+  },
+  {
+   "a": "lorena",
+   "b": "alice",
+   "stages": [
+    {
+     "ch": 212,
+     "type": "family",
+     "note": "Sisters celebrate Lorena's transformation"
+    }
+   ]
+  },
+  {
+   "a": "alice",
+   "b": "louis",
+   "stages": [
+    {
+     "ch": 212,
+     "type": "love",
+     "note": "Alice plans to marry Louis after school"
+    }
+   ]
+  },
+  {
+   "a": "lucia",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 206,
+     "type": "friend",
+     "note": "Lucia introduced Lorena as her best friend"
+    },
+    {
+     "ch": 212,
+     "type": "friend",
+     "note": "Lorena comforts Lucia who feels left behind"
+    }
+   ]
+  },
+  {
+   "a": "igor",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 207,
+     "type": "family",
+     "note": "Raised together; he once pushed her onto rocks"
+    },
+    {
+     "ch": 212,
+     "type": "family",
+     "note": "Igor consoles his sister"
+    }
+   ]
+  },
+  {
+   "a": "lucia",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 213,
+     "type": "hostile",
+     "note": "His Bludger injures her in Quidditch"
+    },
+    {
+     "ch": 213,
+     "type": "love",
+     "note": "He apologises with roses; they start dating"
+    },
+    {
+     "ch": 214,
+     "type": "love",
+     "note": "Vasili proposes, Lucia accepts"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 206,
+     "type": "family",
+     "note": "Hermione is Igor's biological mother"
+    }
+   ]
+  },
+  {
+   "a": "viktor",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 206,
+     "type": "family",
+     "note": "Viktor is Igor's biological father"
+    },
+    {
+     "ch": 211,
+     "type": "family",
+     "note": "Viktor sees his own independence in Igor"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 208,
+     "type": "family",
+     "note": "Igor calls Harry his second father, his model"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 211,
+     "type": "love",
+     "note": "Recall staying in bed when freshly married"
+    },
+    {
+     "ch": 214,
+     "type": "love",
+     "note": "Harry praises Lyra's straightforwardness"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 214,
+     "type": "family",
+     "note": "Lucia writes parents of her engagement"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 214,
+     "type": "family",
+     "note": "Harry relieved his daughter has a boyfriend"
+    }
+   ]
+  },
+  {
+   "a": "mcgonagall",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 206,
+     "type": "mentor",
+     "note": "Igor taught the Headmistress wandless magic"
+    },
+    {
+     "ch": 212,
+     "type": "mentor",
+     "note": "She keeps him on as assistant teacher"
+    }
+   ]
+  },
+  {
+   "a": "mcgonagall",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 212,
+     "type": "mentor",
+     "note": "Appoints Lorena assistant teacher"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 214,
+     "type": "friend",
+     "note": "Amy encourages his engagement, proposes double date"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "michael",
+   "stages": [
+    {
+     "ch": 214,
+     "type": "love",
+     "note": "Couple; suggested double date with Vasili"
+    }
+   ]
+  }
+ ],
+ "family": [
+  {
+   "kind": "parent",
+   "a": "hermione",
+   "b": "igor",
+   "note": "Hermione is biological mother of Igor",
+   "ch": 206
+  },
+  {
+   "kind": "parent",
+   "a": "viktor",
+   "b": "igor",
+   "note": "Viktor is biological father of Igor",
+   "ch": 206
+  },
+  {
+   "kind": "parent",
+   "a": "lyra",
+   "b": "lucia",
+   "note": "Lyra is mother of Lucia",
+   "ch": 214
+  },
+  {
+   "kind": "parent",
+   "a": "harry",
+   "b": "lucia",
+   "note": "Harry is father of Lucia",
+   "ch": 214
+  },
+  {
+   "kind": "sibling",
+   "a": "igor",
+   "b": "lucia",
+   "note": "Igor and Lucia raised as brother and sister",
+   "ch": 212
+  },
+  {
+   "kind": "spouse",
+   "a": "igor",
+   "b": "lorena",
+   "note": "married by vow during apotheosis, registered at Ministry",
+   "ch": 211
+  },
+  {
+   "kind": "parent",
+   "a": "joan",
+   "b": "lorena",
+   "note": "Joan Huxley is mother of Lorena",
+   "ch": 210
+  },
+  {
+   "kind": "parent",
+   "a": "joan",
+   "b": "alice",
+   "note": "Joan Huxley is mother of Alice",
+   "ch": 210
+  },
+  {
+   "kind": "sibling",
+   "a": "alice",
+   "b": "lorena",
+   "note": "Alice is Lorena's older sister",
+   "ch": 212
+  },
+  {
+   "kind": "spouse",
+   "a": "calypso",
+   "b": "hecate",
+   "note": "marital vow between Calypso and Hecate",
+   "ch": 210
+  }
+ ],
+ "story_time": [
+  {
+   "ch": 206,
+   "when": "years later (Igor at Hogwarts, Christmas)"
+  },
+  {
+   "ch": 207,
+   "when": "years later"
+  },
+  {
+   "ch": 208,
+   "when": "years later"
+  },
+  {
+   "ch": 209,
+   "when": "years later"
+  },
+  {
+   "ch": 210,
+   "when": "years later"
+  },
+  {
+   "ch": 211,
+   "when": "years later"
+  },
+  {
+   "ch": 212,
+   "when": "years later"
+  },
+  {
+   "ch": 213,
+   "when": "years later"
+  },
+  {
+   "ch": 214,
+   "when": "years later"
+  },
+  {
+   "ch": 215,
+   "when": "years later"
+  }
+ ]
+}

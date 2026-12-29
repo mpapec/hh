@@ -10,8 +10,8 @@ Files in this folder that the prompt refers to:
 | `data.json` | the finished data the page loads |
 | `build/epub2txt.py` | epub to plain text |
 | `build/split.py` | plain text to chapters, 7 chunks, `chtitles.json` |
-| `build/summ1.json` … `summ8.json` | chapter summaries (step 3b), `[{ch, summary}]` |
-| `build/chunk1.json` … `chunk9.json` | what the extraction agents produced (step 3): chunk1–7 = chapters 1–174 of the first edition, chunk8 = 174–189, chunk9 = 190–205 |
+| `build/summ1.json` … `summ9.json` | chapter summaries (step 3b), `[{ch, summary}]` |
+| `build/chunk1.json` … `chunk10.json` | what the extraction agents produced (step 3): chunk1–7 = chapters 1–174 of the first edition, chunk8 = 174–189, chunk9 = 190–205, chunk10 = 206–215 |
 | `build/merge.py` | chunk JSON + book text to `data.json` (step 4) |
 | `build/chtitles.json` | chapter titles |
 | `build/lyraharry.json` | 14 verified Lyra–Harry quotes; merge.py copies them into data.json, but the page no longer shows them |
@@ -30,7 +30,7 @@ You are building a single-page, interactive character map for the novel **"Lyra 
 
 ### 0. Inputs and environment
 
-- The book: `lm_1_20261226_1.epub` (in `LyraMalfoy.zip`, Dropbox link from the user; a PDF of the same book is in the zip too, use the epub). It has 205 chapters plus a title page and contents page. The chapters are dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different times, **not in story order**.
+- The book: `lm_1_20261228_1.epub` (in `LyraMalfoy.zip`, Dropbox link from the user; a PDF of the same book is in the zip too, use the epub). It has 215 chapters plus a title page and contents page. The chapters are dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different times, **not in story order**.
 - Python 3 with no extra packages is enough for the data pipeline. The page uses d3 v7.8.5 from cdnjs and Google Fonts; there is no build step.
 - Use a scratch folder for the book text and never commit it.
 
@@ -41,11 +41,11 @@ Run `python3 -I build/epub2txt.py book.epub lyra.txt`. It walks the OPF spine in
 ### 2. Split into chapters and chunks
 
 Run `python3 -I build/split.py lyra.txt BUILD`. It does three things:
-- Drops `title-page.xhtml` and `contents.xhtml`. That leaves 205 chapters, and the first line of each is its title.
-- Writes `chtitles.json`, a list of the 205 titles.
+- Drops `title-page.xhtml` and `contents.xhtml`. That leaves 215 chapters, and the first line of each is its title.
+- Writes `chtitles.json`, a list of the 215 titles.
 - Writes 7 word-balanced files `chunk1.txt` … `chunk7.txt`, where each chapter starts with `=== CHAPTER N: Title ===` and N is the global number.
 
-**How the published data was made:** the book grew. The first edition (`lm_1_20261219_2.epub`, 174 chapters) was split into 7 chunks: 1–21, 22–52, 53–81, 82–109, 110–126, 127–149 and 150–174. When the 205-chapter edition arrived, chapters 1–173 were unchanged, so only chapters 174–205 were extracted again, as `chunk8` (174–189) and `chunk9` (190–205), with the same agent prompt plus the list of ids already in use (see step 3). To reproduce exactly, use the published `chunk1–9.json`. From scratch, run `split.py` on the new text and extract its 7 chunks; the results will differ slightly.
+**How the published data was made:** the book grew. The first edition (`lm_1_20261219_2.epub`, 174 chapters) was split into 7 chunks: 1–21, 22–52, 53–81, 82–109, 110–126, 127–149 and 150–174. When the 205-chapter edition arrived, chapters 1–173 were unchanged, so only chapters 174–205 were extracted again, as `chunk8` (174–189) and `chunk9` (190–205), with the same agent prompt plus the list of ids already in use (see step 3). To reproduce exactly, use the published `chunk1–9.json`. From scratch, run `split.py` on the new text and extract its 7 chunks; the results will differ slightly. The 2026-12-28 edition (`lm_1_20261228_1.epub`, 215 chapters, 1–205 unchanged) added `chunk10` (206–215) and `summ9`; `merge.py` reads chunk numbers with `chunk(\d+)` (a single-digit pattern would read chunk10 as chunk1). In chunk10 the agent mapped "the Lord"/"the Presence" to Lord Vishnu as a guess; those two ties (Igor, Calypso) were removed because the text never names Him.
 
 ### 3. Extract characters with 7 parallel agents
 
@@ -77,11 +77,11 @@ The agents disagree on the children's ids and parents. Step 4 fixes that from fa
 
 ### 3b. Chapter summaries (8 parallel agents)
 
-Split the chapters into 8 word-balanced parts (1–21, 22–52, 53–80, 81–109, 110–126, 127–149, 150–174, 175–205), each chapter marked `=== CHAPTER N: Title ===`, and give each part to one agent with this brief: read the whole part; write `summN.json`, a list with one `{"ch": N, "summary": "..."}` per chapter in order; 1–2 plain sentences, 15–35 words, saying what happens and who is involved; essay chapters start with "Essay:"; use the map's names (Lyra, Harry, James jr, Lily jr, Lord Shiva, Lady Shakti, …); say when a flashback or later scene is set ("In their third year, …", "Years later, …"); faithful to the text, no spoilers from other chapters, no quote longer than 6 words. `merge.py` reads every `summ*.json` into `summ`.
+Split the chapters into 8 word-balanced parts (1–21, 22–52, 53–80, 81–109, 110–126, 127–149, 150–174, 175–205; then 206–215 as `summ9`), each chapter marked `=== CHAPTER N: Title ===`, and give each part to one agent with this brief: read the whole part; write `summN.json`, a list with one `{"ch": N, "summary": "..."}` per chapter in order; 1–2 plain sentences, 15–35 words, saying what happens and who is involved; essay chapters start with "Essay:"; use the map's names (Lyra, Harry, James jr, Lily jr, Lord Shiva, Lady Shakti, …); say when a flashback or later scene is set ("In their third year, …", "Years later, …"); faithful to the text, no spoilers from other chapters, no quote longer than 6 words. `merge.py` reads every `summ*.json` into `summ`.
 
 ### 4. Merge into data.json
 
-Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and run `python3 -I merge.py data.json`. Expected output: `9 chunks; 96 people; 229 edges; 63 family`. The script is the specification, but these are the rules it applies:
+Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and run `python3 -I merge.py data.json`. Expected output: `10 chunks; 98 people; 240 edges; 66 family`. The script is the specification, but these are the rules it applies:
 
 - **Ids:**
   - Merge duplicates:
@@ -133,9 +133,9 @@ Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and 
 
 `data.json` shape (compact, UTF-8, about 95 KB):
 ```
-{chapters:[205 titles], summ:[205 summaries, 15–35 words each], eras:[6 names], chera:[205 era indexes], when:[205 story_time strings], lyraharry:[…unused, may be empty],
+{chapters:[215 titles], summ:[215 summaries, 15–35 words each], eras:[6 names], chera:[215 era indexes], when:[215 story_time strings], lyraharry:[…unused, may be empty],
  groups:{key:{label,slot}},
- people:[{id,name,label,sex:"F|M|?",aka:[…],species,group,house,age,ages:[[ch,text]],fate,role,quote,qch,first,men:[205 counts]}]  (sorted by total mentions),
+ people:[{id,name,label,sex:"F|M|?",aka:[…],species,group,house,age,ages:[[ch,text]],fate,role,quote,qch,first,men:[215 counts]}]  (sorted by total mentions),
  edges:[[a,b,[[ch,type,note],…]]],
  family:[[kind,a,b,ch]]   kind = parent (a is parent of b) | spouse | sibling | ancestor}
 ```
@@ -163,11 +163,11 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
 **Page layout, top to bottom:**
 1. **Header**
    - Title "Lyra Malfoy: who's who".
-   - One sentence: "All 205 chapters of *Lyra Malfoy* by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife."
+   - One sentence: "All 215 chapters of *Lyra Malfoy* by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife."
    - Two tabs, in this order: **Family tree** (selected, shown on load) and **Network**. They are big: each takes half the width (max 280px), 52px tall, 19px text, 10px gap, a 1px `--line` rule under the row. The selected tab has `--ink` text and a 4px `--accent` underline; the other has `--ink2` text and no fill or border.
 2. **Loader**, shown until the data arrives. It streams `data.json` with `fetch` + `body.getReader()` and computes progress from a hard-coded total byte size; update that number whenever `data.json` changes. It shows a progress bar and "Loading the book's data: X of Y KB, about N s left". Put this script before the d3 script tag so loading starts immediately, and expose the promise as `window.DATA_P`. On failure it shows "Couldn't load the data: …".
 3. **Family tree tab**
-   - **Whole book:** the tree (and the table and cards while this tab is open) always uses all 205 chapters; there is no slider here.
+   - **Whole book:** the tree (and the table and cards while this tab is open) always uses all 215 chapters; there is no slider here.
    - **Note:** "Blood and marriage ties stated anywhere in the book. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card."
    - **Layout:** a two-column grid, with the tree on the left (scrollable box, max 80vh) and the character card on the right (340px). It becomes one column below 900px wide.
    - **The tree** (`drawTree`) uses the family ties revealed so far:
@@ -184,7 +184,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
    - **Button:** "Open family tree as SVG".
 4. **Network tab**
    - **Chapter summary:** a paragraph `#chsum` right under the `ch N "Title" · Era` line (15px, --ink2, max 75ch) shows `summ[N-1]`; it updates with the slider and the ‹ › buttons.
-   - **Chapter slider, only in this tab, at its top:** one slider (1–205, starts at 205) labelled "Up to chapter **N**", with **‹ and › buttons** (44px round chips) on either side that step one chapter back or forward and are disabled at 1 and 205, and a line below it: `ch N "Title" · <era name>`. Switching to the tree sets N to 205; switching back restores the slider's value.
+   - **Chapter slider, only in this tab, at its top:** one slider (1–215, starts at 215) labelled "Up to chapter **N**", with **‹ and › buttons** (44px round chips) on either side that step one chapter back or forward and are disabled at 1 and 215, and a line below it: `ch N "Title" · <era name>`. Switching to the tree sets N to 205; switching back restores the slider's value.
    - **First row:** a segmented control with three buttons, in this order:
      - **This chapter** (default)
      - **Main cast**
@@ -290,7 +290,7 @@ There is no JS runtime in the build environment. These checks were run in a real
   - the table has 96 rows;
   - the Network tab in "This chapter" view at chapter 86 shows 12 people (7 mentioned + 5 relatives: Lucius, Narcissa, Igor, Lily Potter, James Potter);
   - tapping Hermione highlights her ties without moving or hiding anyone;
-  - at chapter 205, tapping Lady Lakshmi shows a pink line to Lord Vishnu;
+  - at chapter 215, tapping Lady Lakshmi shows a pink line to Lord Vishnu;
   - tapping a table row while on the tree tab opens the card beside the tree.
 - **Screenshot** the graph on a phone-width screen and look for unreadable names, overlaps and overflow.
 

@@ -38,7 +38,7 @@ GOVR = {"lyra": "malfoy", "lucius": "malfoy", "narcissa": "malfoy", "andromeda":
         "bellatrix": "eater", "harry": "potter", "james": "potter", "lily": "potter", "viktor": "potter", "hermione": "hogwarts",
         "ron": "weasley", "ginny": "weasley", "kreacher": "other", "winky": "other", "dobby": "other", "teddy": "other",
         "calypso": "divine", "hecate": "divine", "colette": "other", "sasha": "other", "galina": "other", "jamesmp": "potter", "lucia": "potter", "mira": "potter", "lilyk": "potter", "igor": "potter", "albus": "potter", "irina": "potter", "kingsley": "ministry", "draco": "potter", "dudley": "other",
-        "cedric": "hogwarts", "lorena": "hogwarts", "alice": "hogwarts", "amy": "hogwarts", "luna": "hogwarts", "kate": "hogwarts", "slughorn": "hogwarts", "barney": "hogwarts", "charles": "hogwarts",
+        "cedric": "hogwarts", "lorena": "hogwarts", "vasili": "hogwarts", "joan": "other", "alice": "hogwarts", "amy": "hogwarts", "luna": "hogwarts", "kate": "hogwarts", "slughorn": "hogwarts", "barney": "hogwarts", "charles": "hogwarts",
         "louis": "weasley", "michael": "weasley", "victoire": "weasley", "theodore": "other", "daphne": "other",
         "satan": "divine", "jewel": "divine", "shiva": "divine", "parvati": "divine", "peter": "eater", "snape": "hogwarts", "dumbledore": "hogwarts", "mcgonagall": "hogwarts"}
 def bucket(pid, g, species):
@@ -54,9 +54,9 @@ def bucket(pid, g, species):
     return "other"
 
 people = {}; edges = {}; family = {}; present = collections.defaultdict(set)
-files = sorted(glob.glob(S + "chunk*.json"))
+files = sorted(glob.glob(S + "chunk*.json"), key=lambda f: int(re.search(r"chunk(\d+)", f).group(1)))
 for f in files:
-    ck = re.search(r'chunk(\d)', f).group(1)
+    ck = re.search(r"chunk(\d+)", f).group(1)
     d = json.load(open(f))
     for c in d["characters"]:
         pid = fix(ck, c["id"])
