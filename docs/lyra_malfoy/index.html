@@ -222,7 +222,7 @@ td.num{font-variant-numeric:tabular-nums}
    <p class="notes" style="margin:0">Homes, estates and story places in the whole book, and the magic doors that join them. Tap a pin or a row to read about the place. Drag the map to move it, pinch (or use the mouse wheel) to zoom, or jump with the buttons.</p>
    <div class="seg" id="pzoom" role="group" aria-label="Show on the large map" style="margin-top:14px"></div>
    <div class="stage"><div class="maps">
-     <figure class="mapbox"><figcaption id="pdcap">Britain</figcaption><svg id="msvg-gb" role="img" aria-label="Enlarged map of the framed area with the book's places"></svg></figure>
+     <figure class="mapbox"><svg id="msvg-gb" role="img" aria-label="Enlarged map of the framed area with the book's places"></svg></figure>
     </div><aside class="card" id="pcard" aria-live="polite"><p class="rt">Loading places…</p></aside></div>
    <div class="key" id="pkey"></div>
    <div class="scroll" style="margin-top:16px"><table class="stack" id="ptbl"><thead><tr><th>Place</th><th>Kind</th><th>Owner</th><th>Where</th><th>Magic doors to</th><th>Chapters</th></tr></thead><tbody></tbody></table></div>
@@ -693,7 +693,7 @@ $("pzoom").addEventListener("click",ev=>{const b=ev.target.closest("button[data-
 function setFrame(c,final,name){
  const h=Math.max(hMin(),Math.min(hMax,c.h));
  OV.c={lon:Math.max(FBOX[0],Math.min(FBOX[2],c.lon)),lat:Math.max(FBOX[1],Math.min(FBOX[3],c.lat)),h};
- if(name!==undefined){plZoom=name;$("pdcap").textContent=name||"Enlarged view";document.querySelectorAll("#pzoom .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z===name));}
+ if(name!==undefined){plZoom=name;document.querySelectorAll("#pzoom .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z===name));}
  if(final||!OV.drawn)drawDetail(); else previewDetail();
 }
 // while a gesture runs, move the last drawing as a picture; redraw properly when it ends
@@ -744,7 +744,7 @@ function drawDetail(){
   .attr("fill",d=>hollow(d)?"var(--bg2)":PCAT[d.p.cat][1]).attr("stroke",d=>hollow(d)?PCAT[d.p.cat][1]:"var(--bg2)").attr("stroke-width",d=>hollow(d)?2:1.5).attr("stroke-dasharray",d=>d.p.cert==="canon"?"3 2":null);
  pin.append("path").attr("d",d=>ICON[d.p.icon||CATICON[d.p.cat]]).attr("fill","none").attr("stroke",d=>hollow(d)?PCAT[d.p.cat][1]:"var(--bg)").attr("stroke-width",1.5).attr("stroke-linejoin","round").attr("stroke-linecap","round").attr("pointer-events","none");
  // labels: greedy placement that avoids pins, earlier labels, the caption and the edges; a leader line when moved away
- const boxes=pts.filter(d=>d.v).map(d=>[d.x-12,d.y-12,d.x+12,d.y+12]); boxes.push([0,0,230,30]);
+ const boxes=pts.filter(d=>d.v).map(d=>[d.x-12,d.y-12,d.x+12,d.y+12]);
  const hit=b=>b[0]<4||b[2]>W-4||b[1]<4||b[3]>H-4||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
  const lab=g.append("g");
  const place=(x,y,text,cls,id,radii)=>{
@@ -758,7 +758,6 @@ function drawDetail(){
  };
  pts.filter(d=>d.v).sort((a,b)=>(PRI[a.p.cat]-PRI[b.p.cat])||a.x-b.x).forEach(d=>place(d.x,d.y,d.p.short||d.p.name,"lab",d.p.id,[15,30,48,70,96]));
  exits.forEach(e=>place(e.x,e.y,"→ "+(PL.by[e.id].short||PL.by[e.id].name),"lab dlab",e.id,[4,14,26,40,60,90,130]));
- if(!pts.some(d=>d.v))g.append("text").attr("class","lab dlab").attr("x",W/2).attr("y",H/2).attr("text-anchor","middle").text("No places from the book in this area");
  plHighlight();
 }
 function initDetailGestures(){
