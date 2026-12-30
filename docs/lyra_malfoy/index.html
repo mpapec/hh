@@ -668,9 +668,10 @@ const PRI={house:0,divine:1,family:2,public:3,story:4};
 let OW=760,OH=330,DW=760,DH=540;
 const PRESETS=[["Britain",[[-8,49.9],[1.8,58.8]]],["South England",[[-4.3,50.2],[0.6,52.1]]],["Highlands",[[-6.3,56.25],[-3.9,57.35]]],["Provence",[[4.7,42.95],[7.1,43.95]]],["Greece",[[19.3,34.6],[27.4,40.6]]],["Malta and Ogygia",[[12.2,35.3],[16.3,37.9]]],["Hecate's domain",[[76,49],[124,77]]],["India",[[79,22.5],[90,28.5]]]];
 let OV=null, plZoom="Britain";
-const OBOX=[-13,19,132,79]; // overview: from just west of Spain to just past Hecate's domain, with a margin
+const OBOX=[-12.5,33.3,31,60.5]; // overview: from just west of Spain to just east of Greece, Crete to the Highlands, with a margin
+const FBOX=[-25,5,145,82];      // where the frame may go (also Hecate's domain and India, which lie beyond the overview)
 // overview: a plain longitude/latitude grid, north straight up, with east-west scaled for latitude 50 (true shape around Europe)
-const ovProj=()=>d3.geoProjection((x,y)=>[x*Math.cos(50*Math.PI/180),y]).rotate([-60,0]);
+const ovProj=()=>d3.geoProjection((x,y)=>[x*Math.cos(47*Math.PI/180),y]).rotate([-9,0]);
 const boxPts=([x0,y0,x1,y1])=>{const o=[];for(let i=0;i<=24;i++){const t=i/24;o.push([x0+(x1-x0)*t,y0],[x0+(x1-x0)*t,y1],[x0,y0+(y1-y0)*t],[x1,y0+(y1-y0)*t]);}return {type:"MultiPoint",coordinates:o};};
 const detailProj=c=>{const p=d3.geoStereographic().rotate([-c.lon,-c.lat]).scale(1).translate([0,0]);const y=Math.abs(p([c.lon,c.lat+c.h])[1]);return p.scale((DH/2)/y).translate([DW/2,DH/2]);};
 const hMin=()=>150/111/2*DH/DW, hMax=32;
@@ -691,11 +692,20 @@ function drawPlaces(){
  g.append("rect").attr("width",OW).attr("height",OH).attr("fill","transparent");
  g.append("g").attr("pointer-events","none").selectAll("path").data(coarse.features).join("path").attr("class","land").attr("d",path);
  PL.places.filter(p=>p.area&&p.lat!=null).forEach(p=>g.append("path").datum(d3.geoCircle().center([p.lon,p.lat]).radius(p.area)()).attr("d",path).attr("pointer-events","none").attr("fill",PCAT[p.cat][1]).attr("fill-opacity",.1).attr("stroke",PCAT[p.cat][1]).attr("stroke-dasharray","4 4").attr("stroke-opacity",.6));
- const pts=PL.places.filter(p=>p.lat!=null).map(p=>{const [x,y]=proj([p.lon,p.lat]);return {p,x,y};});
- const at=Object.fromEntries(pts.map(d=>[d.p.id,d]));
+ // places beyond the overview (Hecate's domain, India) become arrows on its edge
+ const pts=PL.places.filter(p=>p.lat!=null).map(p=>{let [x,y]=proj([p.lon,p.lat]);const out=x<8||x>OW-8||y<30||y>OH-8;let ang=0;
+  if(out){const cx=OW/2,cy=OH/2;ang=Math.atan2(y-cy,x-cx);const t=Math.min((OW/2-14)/Math.abs(Math.cos(ang)||1e-9),(OH/2-20)/Math.abs(Math.sin(ang)||1e-9));x=cx+Math.cos(ang)*t;y=Math.max(44,cy+Math.sin(ang)*t);}
+  return {p,x,y,out,ang};});
+ pts.filter(d=>d.out).sort((a,b)=>a.y-b.y).forEach((d,i,o)=>{if(i&&Math.abs(d.x-o[i-1].x)<60&&d.y-o[i-1].y<22)d.y=o[i-1].y+22;});
+ const at=Object.fromEntries(pts.filter(d=>!d.out).map(d=>[d.p.id,d]));
  g.append("g").attr("pointer-events","none").selectAll("path").data(PL.portals.filter(([a,b])=>at[a]&&at[b])).join("path").attr("class","portal")
   .attr("d",([a,b])=>`M${at[a].x},${at[a].y}L${at[b].x},${at[b].y}`).style("stroke-width",1);
- const pin=g.append("g").attr("pointer-events","none").selectAll("g").data(pts).join("g").attr("class","pin").attr("transform",d=>`translate(${d.x},${d.y})`);
+ const pin=g.append("g").selectAll("g").data(pts).join("g").attr("class","pin").attr("transform",d=>`translate(${d.x},${d.y})`).attr("pointer-events",d=>d.out?null:"none");
+ const ed=pin.filter(d=>d.out).attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.p.name+": show on the large map").style("cursor","pointer")
+  .on("click",(ev,d)=>{ev.stopPropagation();placeSelect(d.p.id,true);}).on("keydown",(ev,d)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();placeSelect(d.p.id,true);}});
+ ed.append("circle").attr("r",18).attr("fill","transparent");
+ ed.append("path").attr("d","M0,-6L9,0L0,6Z").attr("fill",d=>PCAT[d.p.cat][1]).attr("transform",d=>`rotate(${d.ang*180/Math.PI}) translate(6,0)`);
+ ed.append("text").attr("class","lab dlab").attr("x",-10).attr("text-anchor","end").attr("dy","0.35em").text(d=>"→ "+(d.p.short||d.p.name));
  pin.append("circle").attr("class","pdot").attr("r",4).attr("fill",d=>d.p.cert==="canon"?"var(--bg2)":PCAT[d.p.cat][1]).attr("stroke",d=>PCAT[d.p.cat][1]).attr("stroke-width",1.5);
  // the frame: the large map's outline, drawn on the overview
  OV.fr=g.append("path").attr("class","frame");
@@ -715,7 +725,7 @@ let rsz=null,lastW=0;addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTim
 $("pzoom").addEventListener("click",ev=>{const b=ev.target.closest("button[data-z]");if(b)zoomTo(b.dataset.z);});
 function setFrame(c,final,name){
  const h=Math.max(hMin(),Math.min(hMax,c.h));
- OV.c={lon:Math.max(OBOX[0],Math.min(OBOX[2],c.lon)),lat:Math.max(OBOX[1],Math.min(OBOX[3],c.lat)),h};
+ OV.c={lon:Math.max(FBOX[0],Math.min(FBOX[2],c.lon)),lat:Math.max(FBOX[1],Math.min(FBOX[3],c.lat)),h};
  // outline of the large map, sampled along its edges and drawn in overview coordinates
  const dp=detailProj(OV.c), q=[];
  for(let i=0;i<=12;i++)q.push([DW*i/12,0]);for(let i=0;i<=12;i++)q.push([DW,DH*i/12]);for(let i=12;i>=0;i--)q.push([DW*i/12,DH]);for(let i=12;i>=0;i--)q.push([0,DH*i/12]);
