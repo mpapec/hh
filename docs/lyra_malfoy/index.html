@@ -697,10 +697,14 @@ function setFrame(c,final,name){
  if(final||!OV.drawn)drawDetail(); else previewDetail();
 }
 // while a gesture runs, move the last drawing as a picture; redraw properly when it ends
-function previewDetail(){const d=OV.drawn,c=OV.c,k=d.h/c.h,P=detailProj(c)([d.lon,d.lat]);d3.select("#msvg-gb .dview").attr("transform",`translate(${P[0]-k*DW/2},${P[1]-k*DH/2}) scale(${k})`);}
+function previewDetail(){const d=OV.drawn,c=OV.c,k=d.h/c.h,P=detailProj(c)([d.lon,d.lat]),tx=P[0]-k*DW/2,ty=P[1]-k*DH/2;
+ // past half of the extra margin, or after a big zoom, draw afresh (at most every 200ms)
+ if((Math.abs(P[0]-DW/2)>0.5*DW*k||Math.abs(P[1]-DH/2)>0.5*DH*k||k<0.6||k>1.7)&&Date.now()-OV.lastDraw>200){drawDetail();return;}
+ d3.select("#msvg-gb .dview").attr("transform",`translate(${tx},${ty}) scale(${k})`);}
 function drawDetail(){
- const W=DW, H=DH, proj=detailProj(OV.c), pathProj=detailProj(OV.c).clipExtent([[-30,-30],[W+30,H+30]]);
- OV.drawn={...OV.c};
+ // everything is drawn a full view beyond each edge, so dragging never reveals empty space
+ const W=DW, H=DH, MX=W, MY=H, proj=detailProj(OV.c), pathProj=detailProj(OV.c).clipExtent([[-MX,-MY],[W+MX,H+MY]]);
+ OV.drawn={...OV.c}; OV.lastDraw=Date.now();
  const svg=d3.select("#msvg-gb").attr("viewBox",`0 0 ${W} ${H}`); svg.selectAll("*").remove();
  svg.append("defs").append("clipPath").attr("id","msvg-gb-c").append("rect").attr("width",W).attr("height",H);
  const g=svg.append("g").attr("clip-path","url(#msvg-gb-c)").append("g").attr("class","dview");
@@ -709,26 +713,28 @@ function drawDetail(){
  PL.places.filter(p=>p.area&&p.lat!=null).forEach(p=>g.append("path").datum(d3.geoCircle().center([p.lon,p.lat]).radius(p.area)()).attr("d",path).attr("fill",PCAT[p.cat][1]).attr("fill-opacity",.08).attr("stroke",PCAT[p.cat][1]).attr("stroke-dasharray","4 4").attr("stroke-opacity",.6));
  const all=PL.places.filter(p=>p.lat!=null).map(p=>{const [x,y]=proj([p.lon,p.lat]);return {p,x,y,x0:x,y0:y};});
  const inside=d=>d.x0>=4&&d.x0<=W-4&&d.y0>=4&&d.y0<=H-4;
- const pts=all.filter(inside), by=Object.fromEntries(all.map(d=>[d.p.id,d]));
+ all.forEach(d=>d.v=inside(d));
+ const pts=all.filter(d=>isFinite(d.x0)&&d.x0>-MX&&d.x0<W+MX&&d.y0>-MY&&d.y0<H+MY), by=Object.fromEntries(all.map(d=>[d.p.id,d]));
  // spread pins that would sit on top of each other
  const used=new Set();pts.forEach((a,i)=>{if(used.has(i))return;const grp=pts.map((b,j)=>[b,j]).filter(([b,j])=>!used.has(j)&&Math.hypot(a.x0-b.x0,a.y0-b.y0)<22);
   grp.forEach(([b,j])=>used.add(j));if(grp.length>1)grp.forEach(([b],k)=>{const an=-Math.PI/2+k*2*Math.PI/grp.length;b.x=a.x0+Math.cos(an)*(grp.length>2?16:13);b.y=a.y0+Math.sin(an)*(grp.length>2?16:13);});});
- const at=Object.fromEntries(pts.map(d=>[d.p.id,d]));
+ const at=Object.fromEntries(pts.filter(d=>d.v).map(d=>[d.p.id,d])), atX=Object.fromEntries(pts.map(d=>[d.p.id,d]));
  // doors: curves inside the view; a door that leads out ends at the frame with the other place's name
  const exits=[], pg=g.append("g");
- const m=6, clip=(P,Q)=>{let t0=0,t1=1;const dx=Q.x-P.x,dy=Q.y-P.y;
-  for(const [p,q] of [[-dx,P.x-m],[dx,W-m-P.x],[-dy,P.y-m],[dy,H-m-P.y]]){if(p===0){if(q<0)return null;continue;}const r=q/p;if(p<0){if(r>t1)return null;if(r>t0)t0=r;}else{if(r<t0)return null;if(r<t1)t1=r;}}
+ const clip=(P,Q,x0,y0,x1,y1)=>{let t0=0,t1=1;const dx=Q.x-P.x,dy=Q.y-P.y;
+  for(const [p,q] of [[-dx,P.x-x0],[dx,x1-P.x],[-dy,P.y-y0],[dy,y1-P.y]]){if(p===0){if(q<0)return null;continue;}const r=q/p;if(p<0){if(r>t1)return null;if(r>t0)t0=r;}else{if(r<t0)return null;if(r<t1)t1=r;}}
   return [t0,t1];};
  PL.portals.forEach(pt=>{const [a,b]=pt,A=at[a],B=at[b];
   if(A&&B){const mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,k=.18;pg.append("path").datum(pt).attr("class","portal").attr("d",`M${A.x},${A.y}Q${mx-dy*k},${my+dx*k} ${B.x},${B.y}`);return;}
   // one or both ends are off the map: a straight line, cut at the frame, with the off-map end named where the line leaves
-  const P=A||{x:by[a].x0,y:by[a].y0}, Q=B||{x:by[b].x0,y:by[b].y0}; if(![P.x,P.y,Q.x,Q.y].every(isFinite))return;
-  const c=clip(P,Q); if(!c||c[1]-c[0]<1e-6)return;
+  const P=atX[a]||{x:by[a].x0,y:by[a].y0}, Q=atX[b]||{x:by[b].x0,y:by[b].y0}; if(![P.x,P.y,Q.x,Q.y].every(isFinite))return;
+  // drawn out to the outer margin; named where it crosses the visible edge
+  const cx=clip(P,Q,-MX,-MY,W+MX,H+MY); if(cx&&cx[1]-cx[0]>1e-6)pg.append("path").datum(pt).attr("class","portal").attr("d",`M${P.x+(Q.x-P.x)*cx[0]},${P.y+(Q.y-P.y)*cx[0]}L${P.x+(Q.x-P.x)*cx[1]},${P.y+(Q.y-P.y)*cx[1]}`);
+  const m=6, c=clip(P,Q,m,m,W-m,H-m); if(!c||c[1]-c[0]<1e-6)return;
   const S={x:P.x+(Q.x-P.x)*c[0],y:P.y+(Q.y-P.y)*c[0]}, E={x:P.x+(Q.x-P.x)*c[1],y:P.y+(Q.y-P.y)*c[1]};
-  pg.append("path").datum(pt).attr("class","portal").attr("d",`M${S.x},${S.y}L${E.x},${E.y}`);
   if(!A&&!exits.some(e=>e.id===a))exits.push({id:a,x:S.x,y:S.y});
   if(!B&&!exits.some(e=>e.id===b))exits.push({id:b,x:E.x,y:E.y});});
- const pin=g.append("g").selectAll("g").data(pts).join("g").attr("class","pin").attr("data-id",d=>d.p.id).attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.p.name)
+ const pin=g.append("g").selectAll("g").data(pts).join("g").attr("class","pin").attr("data-id",d=>d.p.id).attr("data-v",d=>d.v?1:0).attr("tabindex",d=>d.v?0:-1).attr("role","button").attr("aria-label",d=>d.p.name)
   .attr("transform",d=>`translate(${d.x},${d.y})`).on("click",(ev,d)=>placeSelect(d.p.id,true)).on("keydown",(ev,d)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();placeSelect(d.p.id,true);}});
  pin.filter(d=>d.x!==d.x0||d.y!==d.y0).append("line").attr("x1",0).attr("y1",0).attr("x2",d=>d.x0-d.x).attr("y2",d=>d.y0-d.y).attr("stroke","var(--ink2)").attr("stroke-width",1);
  pin.filter(d=>d.p.cert==="region").append("circle").attr("r",16).attr("fill",d=>PCAT[d.p.cat][1]).attr("fill-opacity",.14);
@@ -738,7 +744,7 @@ function drawDetail(){
   .attr("fill",d=>hollow(d)?"var(--bg2)":PCAT[d.p.cat][1]).attr("stroke",d=>hollow(d)?PCAT[d.p.cat][1]:"var(--bg2)").attr("stroke-width",d=>hollow(d)?2:1.5).attr("stroke-dasharray",d=>d.p.cert==="canon"?"3 2":null);
  pin.append("path").attr("d",d=>ICON[d.p.icon||CATICON[d.p.cat]]).attr("fill","none").attr("stroke",d=>hollow(d)?PCAT[d.p.cat][1]:"var(--bg)").attr("stroke-width",1.5).attr("stroke-linejoin","round").attr("stroke-linecap","round").attr("pointer-events","none");
  // labels: greedy placement that avoids pins, earlier labels, the caption and the edges; a leader line when moved away
- const boxes=pts.map(d=>[d.x-12,d.y-12,d.x+12,d.y+12]); boxes.push([0,0,230,30]);
+ const boxes=pts.filter(d=>d.v).map(d=>[d.x-12,d.y-12,d.x+12,d.y+12]); boxes.push([0,0,230,30]);
  const hit=b=>b[0]<4||b[2]>W-4||b[1]<4||b[3]>H-4||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
  const lab=g.append("g");
  const place=(x,y,text,cls,id,radii)=>{
@@ -750,9 +756,9 @@ function drawDetail(){
   boxes.push(best.b); t.attr("x",best.x0).attr("y",best.ay).attr("dy","0.35em").style("cursor","pointer").on("click",()=>placeSelect(id,true));
   if(best.r>15){const lx=Math.max(best.b[0],Math.min(x,best.b[2])), ly=Math.max(best.b[1],Math.min(y,best.b[3]));lab.insert("line","text").attr("x1",x).attr("y1",y).attr("x2",lx).attr("y2",ly).attr("stroke","var(--ink2)").attr("stroke-width",1.3).attr("opacity",.9);}
  };
- [...pts].sort((a,b)=>(PRI[a.p.cat]-PRI[b.p.cat])||a.x-b.x).forEach(d=>place(d.x,d.y,d.p.short||d.p.name,"lab",d.p.id,[15,30,48,70,96]));
+ pts.filter(d=>d.v).sort((a,b)=>(PRI[a.p.cat]-PRI[b.p.cat])||a.x-b.x).forEach(d=>place(d.x,d.y,d.p.short||d.p.name,"lab",d.p.id,[15,30,48,70,96]));
  exits.forEach(e=>place(e.x,e.y,"→ "+(PL.by[e.id].short||PL.by[e.id].name),"lab dlab",e.id,[4,14,26,40,60,90,130]));
- if(!pts.length)g.append("text").attr("class","lab dlab").attr("x",W/2).attr("y",H/2).attr("text-anchor","middle").text("No places from the book in this area");
+ if(!pts.some(d=>d.v))g.append("text").attr("class","lab dlab").attr("x",W/2).attr("y",H/2).attr("text-anchor","middle").text("No places from the book in this area");
  plHighlight();
 }
 function initDetailGestures(){
