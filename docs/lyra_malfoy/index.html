@@ -110,8 +110,12 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 .link.on{opacity:1;filter:drop-shadow(0 0 3px #fff8)}
 #tree{display:none}
 #places{display:none}
-.maps{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
-@media(max-width:1100px){.maps{grid-template-columns:minmax(0,1fr)}}
+.maps{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.frame{fill:var(--silver);fill-opacity:.1;stroke:var(--silver);stroke-width:2;cursor:move;touch-action:none}
+#msvg-eu{cursor:pointer}
+#msvg-gb{touch-action:pan-x pan-y;cursor:grab}
+.mhint{position:absolute;right:10px;bottom:6px;font-size:12px;color:var(--ink2);pointer-events:none;background:var(--bg2);padding:1px 6px;border-radius:6px;opacity:.9}
+.mapbox .dlab{font-size:11px;fill:var(--ink2)}
 .mapbox{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
 .mapbox figcaption{position:absolute;left:12px;top:8px;font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);pointer-events:none}
 .mapbox svg{display:block;width:100%;height:auto}
@@ -214,10 +218,11 @@ td.num{font-variant-numeric:tabular-nums}
    <p><button class="chip" id="dl-tree">Open family tree as SVG</button></p>
   </div>
   <div id="places">
-   <p class="notes" style="margin:0">Homes, estates and story places in the whole book, and the magic doors that join them. Tap a pin or a row to read about the place.</p>
+   <p class="notes" style="margin:0">Homes, estates and story places in the whole book, and the magic doors that join them. Tap a pin or a row to read about the place. Move the frame on the small map (drag it, or tap where you want to look); the large map shows what's inside it. On the large map, two fingers (or the mouse and wheel) move and zoom.</p>
+   <div class="seg" id="pzoom" role="group" aria-label="Show on the large map" style="margin-top:14px"></div>
    <div class="stage"><div class="maps">
-     <figure class="mapbox"><figcaption>Europe and the Mediterranean</figcaption><svg id="msvg-eu" role="img" aria-label="Map of Europe and Asia with the book's places"></svg></figure>
-     <figure class="mapbox"><figcaption>Britain</figcaption><svg id="msvg-gb" role="img" aria-label="Map of Britain with the book's places"></svg></figure>
+     <figure class="mapbox"><figcaption>Overview</figcaption><svg id="msvg-eu" role="img" aria-label="Overview map of Europe with a movable frame"></svg></figure>
+     <figure class="mapbox"><figcaption id="pdcap">Britain</figcaption><svg id="msvg-gb" role="img" aria-label="Enlarged map of the framed area with the book's places"></svg></figure>
     </div><aside class="card" id="pcard" aria-live="polite"><p class="rt">Loading places…</p></aside></div>
    <div class="key" id="pkey"></div>
    <div class="scroll" style="margin-top:16px"><table class="stack" id="ptbl"><thead><tr><th>Place</th><th>Kind</th><th>Owner</th><th>Where</th><th>Chapters</th></tr></thead><tbody></tbody></table></div>
@@ -616,7 +621,7 @@ function exportSvg(el,name,title){
  c.querySelectorAll("*").forEach(n=>{for(const a of ["fill","stroke","style"]){const val=n.getAttribute(a);if(val&&val.includes("var("))n.setAttribute(a,v(val));}});
  c.querySelectorAll(".hit").forEach(n=>n.remove());
  const ns="http://www.w3.org/2000/svg", st=document.createElementNS(ns,"style");
- st.textContent=`.nm{fill:#0d1714;font:600 13px Inter,Arial,sans-serif}.dim .shape{opacity:.85}.link.dim{opacity:.12}`;
+ st.textContent=`.lab{font:600 12px Inter,Arial,sans-serif;fill:#eef2f0;paint-order:stroke;stroke:#13211d;stroke-width:4px;stroke-linejoin:round}.dlab{font-size:11px;fill:#a9b8b3}.land{fill:#1a2b26;stroke:#2a3b36;stroke-width:.6}.land.hl{fill:#22362f}.portal{fill:none;stroke:#cfd8dc;stroke-width:1.4;stroke-dasharray:2 4;opacity:.55}.portal.on{opacity:1;stroke-width:2.2;stroke-dasharray:none}.pin.dim{opacity:.6}.frame{fill:#cfd8dc;fill-opacity:.1;stroke:#cfd8dc;stroke-width:2}.nm{fill:#0d1714;font:600 13px Inter,Arial,sans-serif}.dim .shape{opacity:.85}.link.dim{opacity:.12}`;
  const bg=document.createElementNS(ns,"rect"); bg.setAttribute("x",x0);bg.setAttribute("y",y0-40);bg.setAttribute("width",w);bg.setAttribute("height",h+40);bg.setAttribute("fill",cs.getPropertyValue("--bg2").trim());
  const t=document.createElementNS(ns,"text"); t.setAttribute("x",x0+16);t.setAttribute("y",y0-14);t.setAttribute("fill",cs.getPropertyValue("--ink").trim());t.setAttribute("style","font:700 20px Georgia,serif");t.textContent=title;
  c.prepend(st,bg,t);
@@ -629,7 +634,7 @@ $("dl-net").onclick=()=>exportSvg($("svg"),`lyra-malfoy-network-${ord}-${N}.svg`
 $("dl-tree").onclick=()=>exportSvg($("tsvg"),`lyra-malfoy-family-${ord}-${N}.svg`,`Lyra Malfoy: family tree, ${ord==="book"?`chapters 1–${N}`:`story step ${N} of ${NCH}`}`);
 
 // ---------- Places tab: whole book, independent of the chapter slider ----------
-const PV="176018"; // version tag of places.json + mapdata.json (changes whenever they change)
+const PV="341560"; // version tag of places.json + mapdata.json (changes whenever they change)
 let PL=null, plSel=null;
 const PCAT={house:["Malfoy-Potter estate","var(--accent)"],family:["Relatives' homes","var(--g2)"],divine:["Goddesses' domains","var(--g7)"],public:["Schools and public places","var(--silver)"],story:["Story places","var(--g8)"]};
 const CERT={exact:"The book gives the place",region:"The book gives only the region",canon:"Not placed in this book; position from the original Harry Potter books",fictional:"Fictional and unplottable; drawn roughly where the story puts it"};
@@ -637,12 +642,12 @@ async function showPlaces(){
  if(PL){return;}
  PL="loading";
  try{
-  const [pj,mj]=await Promise.all([fetch("places.json?v="+PV).then(r=>r.json()),fetch("mapdata.json?v="+PV).then(r=>r.json())]);
-  PL={places:pj.places,portals:pj.portals||[],by:Object.fromEntries(pj.places.map(p=>[p.id,p])),land:mj};
-  drawPlaces(); placeTable(); placeKey(); placeSelect(plSel||"chateau",false);
+  const [pj,mj,fj]=await Promise.all(["places","mapdata","mapdetail"].map(n=>fetch(n+".json?v="+PV).then(r=>{if(!r.ok)throw new Error(n+".json "+r.status);return r.json();})));
+  PL={places:pj.places,portals:pj.portals||[],by:Object.fromEntries(pj.places.map(p=>[p.id,p])),land:mj,fine:fj};
+  drawPlaces(); placeTable(); placeKey(); placeSelect(plSel||"grimmauld",false);
  }catch(e){PL=null;$("pcard").innerHTML=`<p class="rt">Couldn't load the places (${esc(e.message)}). Reload to try again.</p>`;}
 }
-function landGeo(){return {type:"FeatureCollection",features:PL.land.map(([name,polys])=>({type:"Feature",properties:{name},geometry:{type:"MultiPolygon",coordinates:polys.map(rings=>rings.map(r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r[i],r[i+1]]);return o;}))}}))};}
+function landGeo(list){return {type:"FeatureCollection",features:list.map(([name,polys])=>({type:"Feature",properties:{name},geometry:{type:"MultiPolygon",coordinates:polys.map(rings=>rings.map(r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r[i],r[i+1]]);return o;}))}}))};}
 // small line icons drawn inside the pins (about 12x12, centred on 0,0)
 const ICON={
  castle:"M-5,5V-2.5H-5V-5H-3V-3.5H-1V-5H1V-3.5H3V-5H5V-2.5V5ZM-1.4,5V1.6A1.4,1.4 0 0 1 1.4,1.6V5",
@@ -657,64 +662,138 @@ const ICON={
  city:"M-6,-2L0,-5.5L6,-2ZM-4,-0.5V3.6M0,-0.5V3.6M4,-0.5V3.6M-6,5H6"};
 const CATICON={house:"house",family:"house",divine:"island",public:"columns",story:"columns"};
 const PRI={house:0,divine:1,family:2,public:3,story:4};
-const GB=p=>p.lon!=null&&p.lon>-11&&p.lon<2.5&&p.lat>49.5&&p.lat<61;
+// Two linked maps: a small overview with a movable frame, and a large view of what the frame covers.
+let OW=760,OH=330,DW=760,DH=540;
+const PRESETS=[["Britain",[[-8,49.9],[1.8,58.8]]],["South England",[[-4.3,50.2],[0.6,52.1]]],["Highlands",[[-6.3,56.25],[-3.9,57.35]]],["Provence",[[4.7,42.95],[7.1,43.95]]],["Greece",[[19.3,34.6],[27.4,40.6]]],["Malta and Ogygia",[[12.2,35.3],[16.3,37.9]]]];
+let OV=null, plZoom="Britain";
+const mkProj=()=>d3.geoConicConformal().parallels([38,56]).rotate([-14,0]);
 function drawPlaces(){
- const geo=landGeo();
- const panel=(id,W,H,proj,box,list,labelAll)=>{
-  const svg=d3.select("#"+id).attr("viewBox",`0 0 ${W} ${H}`); svg.selectAll("*").remove();
-  const capW=id==="msvg-eu"?520:120;
-  proj.fitExtent([[8,30],[W-8,H-8]],{type:"MultiPoint",coordinates:box});
-  const path=d3.geoPath(proj), g=svg.append("g");
-  svg.append("defs").append("clipPath").attr("id",id+"-c").append("rect").attr("width",W).attr("height",H);
-  g.attr("clip-path",`url(#${id}-c)`);
-  g.append("g").selectAll("path").data(geo.features).join("path").attr("class",d=>"land"+(["Malta","Bulgaria","France","Greece","United Kingdom","Ireland"].includes(d.properties.name)?" hl":"")).attr("d",path);
-  // Hecate's folded-out domain: a large soft area
-  PL.places.filter(p=>p.area&&p.lat!=null).forEach(p=>g.append("path").datum(d3.geoCircle().center([p.lon,p.lat]).radius(p.area)()).attr("d",path).attr("fill",PCAT[p.cat][1]).attr("fill-opacity",.08).attr("stroke",PCAT[p.cat][1]).attr("stroke-dasharray","4 4").attr("stroke-opacity",.6));
-  // spread pins that would sit on top of each other
-  // places beyond the frame become markers on its edge, pointing their way
-  const pts=list.map(p=>{let [x,y]=proj([p.lon,p.lat]);const out=x<10||x>W-10||y<34||y>H-10;let ang=0;
-   if(out){const cx=W/2,cy=H/2;ang=Math.atan2(y-cy,x-cx);const t=Math.min((W/2-16)/Math.abs(Math.cos(ang)||1e-9),(H/2-24)/Math.abs(Math.sin(ang)||1e-9));x=cx+Math.cos(ang)*t;y=Math.max(48,cy+Math.sin(ang)*t);}
-   return {p,x,y,x0:x,y0:y,out,ang};});
-  const used=new Set();pts.forEach((a,i)=>{if(used.has(i))return;const grp=pts.map((b,j)=>[b,j]).filter(([b,j])=>!used.has(j)&&Math.hypot(a.x0-b.x0,a.y0-b.y0)<22);
-   grp.forEach(([b,j])=>used.add(j));if(grp.length>1)grp.forEach(([b],k)=>{const an=-Math.PI/2+k*2*Math.PI/grp.length;b.x=a.x0+Math.cos(an)*(grp.length>2?16:13);b.y=a.y0+Math.sin(an)*(grp.length>2?16:13);b.left=Math.cos(an)<-0.2;b.up=Math.sin(an);});});
-  const at=Object.fromEntries(pts.map(d=>[d.p.id,d]));
-  // portals (magic doors) between places shown in this panel
-  g.append("g").selectAll("path").data(PL.portals.filter(([a,b])=>at[a]&&at[b])).join("path").attr("class","portal").attr("data-a",d=>d[0]).attr("data-b",d=>d[1])
-   .attr("d",([a,b])=>{const A=at[a],B=at[b],mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,k=.18;return `M${A.x},${A.y}Q${mx-dy*k},${my+dx*k} ${B.x},${B.y}`;});
-  const pin=g.append("g").selectAll("g").data(pts).join("g").attr("class","pin").attr("data-id",d=>d.p.id).attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.p.name)
-   .attr("transform",d=>`translate(${d.x},${d.y})`).on("click",(ev,d)=>placeSelect(d.p.id,true)).on("keydown",(ev,d)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();placeSelect(d.p.id,true);}});
-  pin.filter(d=>d.x!==d.x0||d.y!==d.y0).append("line").attr("x1",0).attr("y1",0).attr("x2",d=>d.x0-d.x).attr("y2",d=>d.y0-d.y).attr("stroke","var(--ink2)").attr("stroke-width",1);
-  pin.filter(d=>d.p.cert==="region").append("circle").attr("r",16).attr("fill",d=>PCAT[d.p.cat][1]).attr("fill-opacity",.14);
-  pin.append("circle").attr("r",22).attr("fill","transparent"); // big tap target
-  pin.filter(d=>d.out).append("path").attr("d","M0,-7L10,0L0,7Z").attr("fill",d=>PCAT[d.p.cat][1]).attr("transform",d=>`rotate(${d.ang*180/Math.PI}) translate(6,0)`);
-  const hollow=d=>d.p.cert==="canon"||d.p.cert==="fictional";
-  pin.append("circle").attr("class","pdot").attr("r",11)
-   .attr("fill",d=>hollow(d)?"var(--bg2)":PCAT[d.p.cat][1]).attr("stroke",d=>hollow(d)?PCAT[d.p.cat][1]:"var(--bg2)").attr("stroke-width",d=>hollow(d)?2:1.5).attr("stroke-dasharray",d=>d.p.cert==="canon"?"3 2":null);
-  pin.append("path").attr("d",d=>ICON[d.p.icon||CATICON[d.p.cat]]).attr("fill","none").attr("stroke",d=>hollow(d)?PCAT[d.p.cat][1]:"var(--bg)").attr("stroke-width",1.5).attr("stroke-linejoin","round").attr("stroke-linecap","round").attr("pointer-events","none");
-  // labels: greedy placement that avoids other pins, labels and the caption, with a leader line when moved away
-  const boxes=pts.map(d=>[d.x-12,d.y-12,d.x+12,d.y+12]); boxes.push([0,0,capW,32]);
-  const hit=b=>b[0]<4||b[2]>W-4||b[1]<4||b[3]>H-4||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
-  const lab=g.append("g");
-  [...pts].filter(d=>labelAll(d.p)).sort((a,b)=>(PRI[a.p.cat]-PRI[b.p.cat])||a.x-b.x).forEach(d=>{
-   const t=lab.append("text").attr("class","lab").text((d.out?"→ ":"")+(d.p.short||d.p.name)), w=t.node().getComputedTextLength()+2, h=13;
-   let best=null;
-   for(const r of [15,30,48,70,96]){for(const [ux,uy] of [[1,0],[-1,0],[1,-1],[1,1],[-1,-1],[-1,1],[0,-1],[0,1]]){
-     const ax=d.x+ux*r, ay=d.y+uy*(r<=15?17:r*.7); const x0=ux>0?ax:ux<0?ax-w:ax-w/2; const b=[x0-1,ay-h/2-1,x0+w+1,ay+h/2+1];
-     if(!hit(b)){best={x0,ay,b,r,ax};break;}}if(best)break;}
-   if(!best){const x0=d.x+11+w>W-4?d.x-11-w:d.x+11;best={x0,ay:d.y,b:[x0,d.y-7,x0+w,d.y+7],r:12};}
-   boxes.push(best.b); t.attr("x",best.x0).attr("y",best.ay).attr("dy","0.35em").attr("data-id",d.p.id);
-   if(best.r>15){const lx=Math.max(best.b[0],Math.min(d.x,best.b[2])), ly=Math.max(best.b[1],Math.min(d.y,best.b[3]));lab.insert("line","text").attr("x1",d.x).attr("y1",d.y).attr("x2",lx).attr("y2",ly).attr("stroke","var(--ink2)").attr("stroke-width",1.3).attr("opacity",.9);}
-   t.style("cursor","pointer").on("click",()=>placeSelect(d.p.id,true));
-  });
-  return proj;
+ // drawing units follow the real width, so text stays readable on a phone
+ const bw=$("msvg-gb").parentNode.clientWidth||760; DW=Math.round(Math.max(400,Math.min(900,bw))); DH=Math.round(DW*(bw<700?1.05:0.62)); OW=DW; OH=Math.round(OW*(bw<700?0.5:0.4)); OV&&(OV.drawn=null);
+ const coarse=landGeo(PL.land), fine=landGeo(PL.fine), fn=new Set(PL.fine.map(f=>f[0]));
+ PL.geoD={type:"FeatureCollection",features:coarse.features.filter(f=>!fn.has(f.properties.name)).concat(fine.features)};
+ const svg=d3.select("#msvg-eu").attr("viewBox",`0 0 ${OW} ${OH}`); svg.selectAll("*").remove();
+ const proj=mkProj().fitExtent([[6,30],[OW-6,OH-6]],{type:"MultiPoint",coordinates:[[-10,33.6],[30,33.6],[30,60],[-10,60]]});
+ OV={proj,s0:proj.scale(),t0:proj.translate(),r:null,drawn:null};
+ const path=d3.geoPath(proj), g=svg.append("g");
+ g.append("rect").attr("width",OW).attr("height",OH).attr("fill","transparent");
+ g.append("g").attr("pointer-events","none").selectAll("path").data(coarse.features).join("path").attr("class","land").attr("d",path);
+ PL.places.filter(p=>p.area&&p.lat!=null).forEach(p=>g.append("path").datum(d3.geoCircle().center([p.lon,p.lat]).radius(p.area)()).attr("d",path).attr("pointer-events","none").attr("fill",PCAT[p.cat][1]).attr("fill-opacity",.08).attr("stroke",PCAT[p.cat][1]).attr("stroke-dasharray","4 4").attr("stroke-opacity",.6));
+ const pts=PL.places.filter(p=>p.lat!=null).map(p=>{let [x,y]=proj([p.lon,p.lat]);const out=x<8||x>OW-8||y<30||y>OH-8;let ang=0;
+  if(out){const cx=OW/2,cy=OH/2;ang=Math.atan2(y-cy,x-cx);const t=Math.min((OW/2-14)/Math.abs(Math.cos(ang)||1e-9),(OH/2-20)/Math.abs(Math.sin(ang)||1e-9));x=cx+Math.cos(ang)*t;y=Math.max(44,cy+Math.sin(ang)*t);}
+  return {p,x,y,out,ang};});
+ pts.filter(d=>d.out).sort((a,b)=>a.y-b.y).forEach((d,i,o)=>{if(i&&Math.abs(d.x-o[i-1].x)<60&&d.y-o[i-1].y<22)d.y=o[i-1].y+22;});
+ const at=Object.fromEntries(pts.filter(d=>!d.out).map(d=>[d.p.id,d]));
+ g.append("g").attr("pointer-events","none").selectAll("path").data(PL.portals.filter(([a,b])=>at[a]&&at[b])).join("path").attr("class","portal")
+  .attr("d",([a,b])=>`M${at[a].x},${at[a].y}L${at[b].x},${at[b].y}`).style("stroke-width",1);
+ const pin=g.append("g").selectAll("g").data(pts).join("g").attr("class","pin").attr("transform",d=>`translate(${d.x},${d.y})`).attr("pointer-events",d=>d.out?null:"none");
+ pin.append("circle").attr("class","pdot").attr("r",4.5).attr("fill",d=>d.p.cert==="canon"?"var(--bg2)":PCAT[d.p.cat][1]).attr("stroke",d=>PCAT[d.p.cat][1]).attr("stroke-width",1.5);
+ // places beyond the overview (Hecate's domain, India): arrow markers on the edge that open the card
+ const ed=pin.filter(d=>d.out).attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.p.name).style("cursor","pointer")
+  .on("click",(ev,d)=>{ev.stopPropagation();placeSelect(d.p.id,true);}).on("keydown",(ev,d)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();placeSelect(d.p.id,true);}});
+ ed.append("circle").attr("r",18).attr("fill","transparent");
+ ed.append("path").attr("d","M0,-6L9,0L0,6Z").attr("fill",d=>PCAT[d.p.cat][1]).attr("transform",d=>`rotate(${d.ang*180/Math.PI}) translate(6,0)`);
+ ed.append("text").attr("class","lab dlab").attr("x",-10).attr("text-anchor","end").attr("dy","0.35em").text(d=>"→ "+(d.p.short||d.p.name));
+ // the frame
+ OV.fr=g.append("rect").attr("class","frame").attr("rx",3);
+ g.select("rect").on("click",ev=>{const [x,y]=d3.pointer(ev,svg.node());const r=OV.r;setFrame({x:x-r.w/2,y:y-r.w*DH/DW/2,w:r.w},true,null);});
+ OV.fr.call(d3.drag().on("drag",ev=>{const r=OV.r;setFrame({x:r.x+ev.dx,y:r.y+ev.dy,w:r.w},false,null);}).on("end",()=>setFrame(OV.r,true,null)));
+ initDetailGestures();
+ const ps=PRESETS.find(p=>p[0]===plZoom)||PRESETS[0];
+ $("pzoom").innerHTML=PRESETS.map(([n])=>`<button class="chip" data-z="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join("");
+ zoomTo(ps[0]);
+}
+function zoomTo(name){
+ const ps=PRESETS.find(p=>p[0]===name); if(!ps||!OV)return;
+ const a=OV.proj(ps[1][0]), b=OV.proj([ps[1][1][0],ps[1][0][1]]), c=OV.proj(ps[1][1]), d=OV.proj([ps[1][0][0],ps[1][1][1]]);
+ const xs=[a[0],b[0],c[0],d[0]], ys=[a[1],b[1],c[1],d[1]], x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+ const w=Math.max(x1-x0,(y1-y0)*DW/DH)*1.1;
+ setFrame({x:(x0+x1)/2-w/2,y:(y0+y1)/2-w*DH/DW/2,w},true,name);
+}
+let rsz=null,lastW=0;addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTimeout(()=>{const w=$("msvg-gb").parentNode.clientWidth;if(OV&&tab==="places"&&Math.abs(w-lastW)>60){lastW=w;const z=plZoom,r=OV.r,old=OW;drawPlaces();if(!z&&r){const f=OW/old;setFrame({x:r.x*f,y:r.y*f,w:r.w*f},true,null);}}},250);});
+$("pzoom").addEventListener("click",ev=>{const b=ev.target.closest("button[data-z]");if(b)zoomTo(b.dataset.z);});
+// frame width in overview pixels: at least ~150 km across, at most the whole overview
+function frameMin(cx,cy){const ll=OV.proj.invert([cx,cy]);if(!ll)return 10;const dl=0.675/Math.cos(ll[1]*Math.PI/180);const a=OV.proj([ll[0]-dl,ll[1]]),b=OV.proj([ll[0]+dl,ll[1]]);return Math.hypot(b[0]-a[0],b[1]-a[1]);}
+function setFrame(r,final,name){
+ let cx=r.x+r.w/2, cy=r.y+r.w*DH/DW/2;
+ cx=Math.max(0,Math.min(OW,cx)); cy=Math.max(30,Math.min(OH,cy));
+ const w=Math.max(frameMin(cx,cy),Math.min(OW,r.w)), h=w*DH/DW;
+ OV.r={x:cx-w/2,y:cy-h/2,w};
+ OV.fr.attr("x",OV.r.x).attr("y",OV.r.y).attr("width",w).attr("height",h);
+ if(name!==undefined){plZoom=name;$("pdcap").textContent=name||"Enlarged view";document.querySelectorAll("#pzoom .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.z===name));}
+ if(final||!OV.drawn)drawDetail(); else previewDetail();
+}
+function detailProj(r){const k=DW/r.w;return mkProj().scale(OV.s0*k).translate([(OV.t0[0]-r.x)*k,(OV.t0[1]-r.y)*k]);}
+// while dragging, move the last drawing as a picture; redraw properly when the gesture ends
+function previewDetail(){const d=OV.drawn,r=OV.r,k1=DW/r.w,k0=DW/d.w;d3.select("#msvg-gb .dview").attr("transform",`translate(${(d.x-r.x)*k1},${(d.y-r.y)*k1}) scale(${k1/k0})`);}
+function drawDetail(){
+ const r=OV.r, W=DW, H=DH, proj=detailProj(r).clipExtent([[-30,-30],[W+30,H+30]]);
+ OV.drawn={...r};
+ const svg=d3.select("#msvg-gb").attr("viewBox",`0 0 ${W} ${H}`); svg.selectAll("*").remove();
+ svg.append("defs").append("clipPath").attr("id","msvg-gb-c").append("rect").attr("width",W).attr("height",H);
+ const g=svg.append("g").attr("clip-path","url(#msvg-gb-c)").append("g").attr("class","dview");
+ const path=d3.geoPath(proj);
+ g.append("g").selectAll("path").data(PL.geoD.features).join("path").attr("class",d=>"land"+(["Malta","Bulgaria","France","Greece","United Kingdom","Ireland"].includes(d.properties.name)?" hl":"")).attr("d",path);
+ PL.places.filter(p=>p.area&&p.lat!=null).forEach(p=>g.append("path").datum(d3.geoCircle().center([p.lon,p.lat]).radius(p.area)()).attr("d",path).attr("fill",PCAT[p.cat][1]).attr("fill-opacity",.08).attr("stroke",PCAT[p.cat][1]).attr("stroke-dasharray","4 4").attr("stroke-opacity",.6));
+ const all=PL.places.filter(p=>p.lat!=null).map(p=>{const [x,y]=detailProj(r)([p.lon,p.lat]);return {p,x,y,x0:x,y0:y};});
+ const inside=d=>d.x0>=4&&d.x0<=W-4&&d.y0>=4&&d.y0<=H-4;
+ const pts=all.filter(inside), by=Object.fromEntries(all.map(d=>[d.p.id,d]));
+ // spread pins that would sit on top of each other
+ const used=new Set();pts.forEach((a,i)=>{if(used.has(i))return;const grp=pts.map((b,j)=>[b,j]).filter(([b,j])=>!used.has(j)&&Math.hypot(a.x0-b.x0,a.y0-b.y0)<22);
+  grp.forEach(([b,j])=>used.add(j));if(grp.length>1)grp.forEach(([b],k)=>{const an=-Math.PI/2+k*2*Math.PI/grp.length;b.x=a.x0+Math.cos(an)*(grp.length>2?16:13);b.y=a.y0+Math.sin(an)*(grp.length>2?16:13);});});
+ const at=Object.fromEntries(pts.map(d=>[d.p.id,d]));
+ // doors: curves inside the view; a door that leads out ends at the frame with the other place's name
+ const exits=[], pg=g.append("g");
+ PL.portals.forEach(pt=>{const [a,b]=pt,A=at[a],B=at[b];
+  if(A&&B){const mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,k=.18;pg.append("path").datum(pt).attr("class","portal").attr("d",`M${A.x},${A.y}Q${mx-dy*k},${my+dx*k} ${B.x},${B.y}`);return;}
+  const I=A||B, O=A?by[b]:by[a]; if(!I||!O)return;
+  const m=6, dx=O.x0-I.x, dy=O.y0-I.y; const tx=dx>0?(W-m-I.x)/dx:dx<0?(m-I.x)/dx:1e9, ty=dy>0?(H-m-I.y)/dy:dy<0?(m-I.y)/dy:1e9, t=Math.min(tx,ty,1);
+  const E={x:I.x+dx*t,y:I.y+dy*t}; pg.append("path").datum(pt).attr("class","portal").attr("d",`M${I.x},${I.y}L${E.x},${E.y}`);
+  if(!exits.some(e=>e.id===O.p.id))exits.push({id:O.p.id,x:E.x,y:E.y});});
+ const pin=g.append("g").selectAll("g").data(pts).join("g").attr("class","pin").attr("data-id",d=>d.p.id).attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.p.name)
+  .attr("transform",d=>`translate(${d.x},${d.y})`).on("click",(ev,d)=>placeSelect(d.p.id,true)).on("keydown",(ev,d)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();placeSelect(d.p.id,true);}});
+ pin.filter(d=>d.x!==d.x0||d.y!==d.y0).append("line").attr("x1",0).attr("y1",0).attr("x2",d=>d.x0-d.x).attr("y2",d=>d.y0-d.y).attr("stroke","var(--ink2)").attr("stroke-width",1);
+ pin.filter(d=>d.p.cert==="region").append("circle").attr("r",16).attr("fill",d=>PCAT[d.p.cat][1]).attr("fill-opacity",.14);
+ pin.append("circle").attr("r",22).attr("fill","transparent");
+ const hollow=d=>d.p.cert==="canon"||d.p.cert==="fictional";
+ pin.append("circle").attr("class","pdot").attr("r",11)
+  .attr("fill",d=>hollow(d)?"var(--bg2)":PCAT[d.p.cat][1]).attr("stroke",d=>hollow(d)?PCAT[d.p.cat][1]:"var(--bg2)").attr("stroke-width",d=>hollow(d)?2:1.5).attr("stroke-dasharray",d=>d.p.cert==="canon"?"3 2":null);
+ pin.append("path").attr("d",d=>ICON[d.p.icon||CATICON[d.p.cat]]).attr("fill","none").attr("stroke",d=>hollow(d)?PCAT[d.p.cat][1]:"var(--bg)").attr("stroke-width",1.5).attr("stroke-linejoin","round").attr("stroke-linecap","round").attr("pointer-events","none");
+ // labels: greedy placement that avoids pins, earlier labels, the caption and the edges; a leader line when moved away
+ const boxes=pts.map(d=>[d.x-12,d.y-12,d.x+12,d.y+12]); boxes.push([0,0,230,30]);
+ const hit=b=>b[0]<4||b[2]>W-4||b[1]<4||b[3]>H-4||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+ const lab=g.append("g");
+ const place=(x,y,text,cls,id,radii)=>{
+  const t=lab.append("text").attr("class",cls).text(text), w=t.node().getComputedTextLength()+2, h=13; let best=null;
+  for(const r of radii){for(const [ux,uy] of [[1,0],[-1,0],[1,-1],[1,1],[-1,-1],[-1,1],[0,-1],[0,1]]){
+    const ax=x+ux*r, ay=y+uy*(r<=15?17:r*.7); const x0=ux>0?ax:ux<0?ax-w:ax-w/2; const b=[x0-1,ay-h/2-1,x0+w+1,ay+h/2+1];
+    if(!hit(b)){best={x0,ay,b,r};break;}}if(best)break;}
+  if(!best){t.remove();return;}
+  boxes.push(best.b); t.attr("x",best.x0).attr("y",best.ay).attr("dy","0.35em").style("cursor","pointer").on("click",()=>placeSelect(id,true));
+  if(best.r>15){const lx=Math.max(best.b[0],Math.min(x,best.b[2])), ly=Math.max(best.b[1],Math.min(y,best.b[3]));lab.insert("line","text").attr("x1",x).attr("y1",y).attr("x2",lx).attr("y2",ly).attr("stroke","var(--ink2)").attr("stroke-width",1.3).attr("opacity",.9);}
  };
- const onMap=PL.places.filter(p=>p.lat!=null);
- // Europe and beyond: everything; British places stay small and unlabelled (they have their own panel)
- const eu=panel("msvg-eu",760,560,d3.geoConicConformal().parallels([38,56]).rotate([-14,0]),[[-10,33.6],[30,33.6],[30,60],[-10,60]],onMap,p=>!GB(p));
- const gbBox=d3.select("#msvg-eu"), c1=eu([-8.5,49.8]), c2=eu([2,58.7]);
- gbBox.select("g").append("rect").attr("x",Math.min(c1[0],c2[0])-4).attr("y",Math.min(c1[1],c2[1])-4).attr("width",Math.abs(c2[0]-c1[0])+8).attr("height",Math.abs(c2[1]-c1[1])+8).attr("fill","none").attr("stroke","var(--ink2)").attr("stroke-dasharray","3 3").attr("rx",4);
- gbBox.select("g").append("text").attr("x",Math.min(c1[0],c2[0])-4).attr("y",Math.min(c1[1],c2[1])-9).attr("fill","var(--ink2)").attr("font-size",11).text("Britain: see map");
- panel("msvg-gb",460,560,d3.geoConicConformal().parallels([50,58]).rotate([3,0]),[[-8,49.9],[1.8,49.9],[1.8,58.8],[-8,58.8]],onMap.filter(GB),()=>true);
+ [...pts].sort((a,b)=>(PRI[a.p.cat]-PRI[b.p.cat])||a.x-b.x).forEach(d=>place(d.x,d.y,d.p.short||d.p.name,"lab",d.p.id,[15,30,48,70,96]));
+ exits.forEach(e=>place(e.x,e.y,"→ "+(PL.by[e.id].short||PL.by[e.id].name),"lab dlab",e.id,[4,14,26,40]));
+ if(!pts.length)g.append("text").attr("class","lab dlab").attr("x",W/2).attr("y",H/2).attr("text-anchor","middle").text("No places from the book in this area");
+ plHighlight();
+}
+function initDetailGestures(){
+ const el=$("msvg-gb"); if(el.dataset.g)return; el.dataset.g=1;
+ const vb=()=>DW/el.getBoundingClientRect().width;
+ const toV=(cx,cy)=>{const b=el.getBoundingClientRect(),s=vb();return [(cx-b.left)*s,(cy-b.top)*s];};
+ // zoom/move keeping the map point under (qx,qy) fixed
+ const zoomAt=(q0,q1,w1,r0,final)=>{const k0=DW/r0.w,p=[q0[0]/k0+r0.x,q0[1]/k0+r0.y],k1=DW/w1;setFrame({x:p[0]-q1[0]/k1,y:p[1]-q1[1]/k1,w:w1},final,null);};
+ let tg=null;
+ el.addEventListener("touchstart",ev=>{if(ev.touches.length===2){ev.preventDefault();const [a,b]=ev.touches;tg={c:toV((a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2),d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r:{...OV.r}};}},{passive:false});
+ el.addEventListener("touchmove",ev=>{if(tg&&ev.touches.length===2){ev.preventDefault();const [a,b]=ev.touches;const c=toV((a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2),d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);zoomAt(tg.c,c,tg.r.w*tg.d/Math.max(d,1),tg.r,false);}},{passive:false});
+ const tend=ev=>{if(tg&&ev.touches.length<2){tg=null;setFrame(OV.r,true,null);}};
+ el.addEventListener("touchend",tend);el.addEventListener("touchcancel",tend);
+ let wt=null;
+ el.addEventListener("wheel",ev=>{ev.preventDefault();const q=toV(ev.clientX,ev.clientY),r={...OV.r};zoomAt(q,q,r.w*Math.exp(ev.deltaY*0.0015),r,false);clearTimeout(wt);wt=setTimeout(()=>setFrame(OV.r,true,null),180);},{passive:false});
+ let md=null;
+ el.addEventListener("pointerdown",ev=>{if(ev.pointerType!=="mouse"||ev.button!==0)return;md={x:ev.clientX,y:ev.clientY,r:{...OV.r},moved:false};});
+ window.addEventListener("pointermove",ev=>{if(!md)return;const s=vb(),k=DW/md.r.w,dx=(ev.clientX-md.x)*s,dy=(ev.clientY-md.y)*s;if(Math.abs(dx)+Math.abs(dy)>3)md.moved=true;if(md.moved){el.style.cursor="grabbing";setFrame({x:md.r.x-dx/k,y:md.r.y-dy/k,w:md.r.w},false,null);}});
+ window.addEventListener("pointerup",()=>{if(md&&md.moved){setFrame(OV.r,true,null);el.addEventListener("click",e=>e.stopPropagation(),{capture:true,once:true});}el.style.cursor="";md=null;});
 }
 function placeKey(){
  const cats=[...new Set(PL.places.map(p=>p.cat))];
@@ -734,11 +813,18 @@ function placeTable(){
 }
 $("ptbl").addEventListener("click",ev=>{const tr=ev.target.closest("tr[data-id]");if(tr)placeSelect(tr.dataset.id,true);});
 $("ptbl").addEventListener("keydown",ev=>{const tr=ev.target.closest("tr[data-id]");if(tr&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();placeSelect(tr.dataset.id,true);}});
+function plHighlight(){
+ const id=plSel; if(!id||!PL||PL==="loading")return;
+ const linked=new Set(PL.portals.filter(x=>x[0]===id||x[1]===id).flatMap(x=>[x[0],x[1]]));
+ d3.selectAll("#places .pin").classed("sel",d=>d.p.id===id).classed("dim",d=>d.p.id!==id&&linked.size>0&&!linked.has(d.p.id));
+ d3.selectAll("#places .portal").classed("on",d=>!!d&&(d[0]===id||d[1]===id));
+}
 function placeSelect(id,scroll){
  if(!PL||PL==="loading"||!PL.by[id])return; plSel=id; const p=PL.by[id];
- const linked=new Set(PL.portals.filter(x=>x[0]===id||x[1]===id).flatMap(x=>[x[0],x[1]]));
- d3.selectAll(".pin").classed("sel",d=>d.p.id===id).classed("dim",d=>d.p.id!==id&&linked.size>0&&!linked.has(d.p.id));
- d3.selectAll(".portal").classed("on",d=>d[0]===id||d[1]===id);
+ // bring a place into the large map when it is outside the frame (and inside the overview)
+ if(OV&&OV.r&&p.lat!=null){const [x,y]=OV.proj([p.lon,p.lat]),r=OV.r,h=r.w*DH/DW;
+  if(x>=0&&x<=OW&&y>=0&&y<=OH&&(x<r.x+6||x>r.x+r.w-6||y<r.y+6||y>r.y+h-6))setFrame({x:x-r.w/2,y:y-h/2,w:r.w},true,null);}
+ plHighlight();
  const ppl=ids=>(ids||[]).filter(i=>byId[i]).map(i=>`<button data-person="${i}">${esc(byId[i].name)}</button>`).join(", ");
  const doors=[...new Map(PL.portals.filter(x=>x[0]===id||x[1]===id).map(x=>{const o=x[0]===id?x[1]:x[0];return [o,x[2]];})).entries()];
  $("pcard").innerHTML=`<h3>${esc(p.name)}</h3><div class="sub">${esc(p.kind||"")}${p.region?" · "+esc(p.region):""}</div>
@@ -757,7 +843,13 @@ $("pcard").addEventListener("click",ev=>{
  else if(b.dataset.person){setTab("tree");treeSelect(b.dataset.person,true);}
  else if(b.dataset.ch){setTab("net");const sl=$("ch");sl.value=b.dataset.ch;sl.dispatchEvent(new Event("input"));$("net").scrollIntoView({block:"start"});}
 });
-$("dl-places").onclick=()=>{if(PL&&PL!=="loading")exportSvg($("msvg-eu"),"lyra-malfoy-places.svg","Lyra Malfoy: places in the whole book");};
+$("dl-places").onclick=()=>{if(!PL||PL==="loading")return;
+ const ns="http://www.w3.org/2000/svg",t=document.createElementNS(ns,"svg");t.setAttribute("viewBox",`0 0 ${DW} ${DH}`);
+ t.innerHTML=$("msvg-gb").innerHTML;
+ const lw=200,lh=lw*OH/OW,loc=document.createElementNS(ns,"g");loc.setAttribute("transform",`translate(${DW-lw-8},${DH-lh-8})`);
+ loc.innerHTML=`<rect width="${lw}" height="${lh}" fill="var(--bg2)" stroke="var(--line)"/><g transform="scale(${lw/OW})">${$("msvg-eu").innerHTML}</g>`;
+ loc.querySelectorAll("text").forEach(n=>n.remove());t.append(loc);
+ exportSvg(t,"lyra-malfoy-places.svg","Lyra Malfoy: places"+(plZoom?" · "+plZoom:""));};
 
 // chapter list with summaries, by era
 if(D.summ&&D.summ.some(Boolean)){
