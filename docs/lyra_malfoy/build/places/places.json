@@ -54,7 +54,8 @@
      76,
      "Kreacher marries Colette; doors to Dorset and France revealed"
     ]
-   ]
+   ],
+   "icon": "house"
   },
   {
    "id": "ministry",
@@ -98,7 +99,8 @@
      113,
      "Calypso registered as a House member before Kingsley"
     ]
-   ]
+   ],
+   "icon": "columns"
   },
   {
    "id": "diagon",
@@ -144,7 +146,8 @@
      134,
      "Calypso and Hecate get access to the family vault"
     ]
-   ]
+   ],
+   "icon": "shop"
   },
   {
    "id": "chateau",
@@ -196,7 +199,8 @@
      208,
      "Christmas holidays: families gather, Igor introduces Lorena"
     ]
-   ]
+   ],
+   "icon": "castle"
   },
   {
    "id": "dorset",
@@ -240,7 +244,8 @@
      198,
      "Hermione works through her wand orders here"
     ]
-   ]
+   ],
+   "icon": "castle"
   },
   {
    "id": "manor",
@@ -290,7 +295,8 @@
      105,
      "Front door linked to the family's front door"
     ]
-   ]
+   ],
+   "icon": "house"
   },
   {
    "id": "godric",
@@ -324,7 +330,8 @@
      137,
      "Hecate notes it will soon join the estate"
     ]
-   ]
+   ],
+   "icon": "ruin"
   },
   {
    "id": "burrow",
@@ -363,7 +370,8 @@
      105,
      "Front door linked to the Malfoy-Potter front door"
     ]
-   ]
+   ],
+   "icon": "house"
   },
   {
    "id": "hogwarts",
@@ -414,7 +422,8 @@
      216,
      "Igor links their tower room to the Highlands castle"
     ]
-   ]
+   ],
+   "icon": "castle"
   },
   {
    "id": "highlands",
@@ -464,7 +473,8 @@
      215,
      "Lyra gives the castle and forest to Igor and Lorena"
     ]
-   ]
+   ],
+   "icon": "castle"
   },
   {
    "id": "hogsmeade",
@@ -521,7 +531,8 @@
      219,
      "James and Lily bring Amy to meet Calypso"
     ]
-   ]
+   ],
+   "icon": "house"
   },
   {
    "id": "hogshead",
@@ -561,7 +572,8 @@
      213,
      "Lucia and Vasili set their second date here"
     ]
-   ]
+   ],
+   "icon": "mug"
   },
   {
    "id": "krum",
@@ -601,7 +613,8 @@
      198,
      "The little ones stay here with Calypso and Hecate"
     ]
-   ]
+   ],
+   "icon": "house"
   },
   {
    "id": "ogygia",
@@ -649,7 +662,8 @@
      189,
      "The two goddesses watch the Milky Way"
     ]
-   ]
+   ],
+   "icon": "island"
   },
   {
    "id": "siberia",
@@ -693,7 +707,8 @@
      173,
      "Hecate wakes in her cabin, her body re-formed"
     ]
-   ]
+   ],
+   "icon": "forest"
   },
   {
    "id": "delos",
@@ -718,7 +733,8 @@
      212,
      "Igor picks flowers for Calypso's apology wreath"
     ]
-   ]
+   ],
+   "icon": "columns"
   },
   {
    "id": "stpons",
@@ -745,7 +761,8 @@
      162,
      "Hecate recalls life here as Sister Agathe"
     ]
-   ]
+   ],
+   "icon": "abbey"
   },
   {
    "id": "thoronet",
@@ -772,7 +789,8 @@
      162,
      "Philemon, reborn, serves here as Pater Immediatus"
     ]
-   ]
+   ],
+   "icon": "abbey"
   },
   {
    "id": "ithaca",
@@ -799,7 +817,8 @@
      115,
      "Calypso sends Odysseus home here"
     ]
-   ]
+   ],
+   "icon": "island"
   },
   {
    "id": "crete",
@@ -831,7 +850,8 @@
      166,
      "Philemon dies in an earthquake here"
     ]
-   ]
+   ],
+   "icon": "island"
   },
   {
    "id": "pataliputra",
@@ -861,7 +881,8 @@
      172,
      "She blesses the crowd and departs in light"
     ]
-   ]
+   ],
+   "icon": "columns"
   },
   {
    "id": "rajagriha",
@@ -893,7 +914,8 @@
      175,
      "The Buddha tells Śāriputra about her"
     ]
-   ]
+   ],
+   "icon": "columns"
   }
  ],
  "portals": [

@@ -629,7 +629,7 @@ $("dl-net").onclick=()=>exportSvg($("svg"),`lyra-malfoy-network-${ord}-${N}.svg`
 $("dl-tree").onclick=()=>exportSvg($("tsvg"),`lyra-malfoy-family-${ord}-${N}.svg`,`Lyra Malfoy: family tree, ${ord==="book"?`chapters 1–${N}`:`story step ${N} of ${NCH}`}`);
 
 // ---------- Places tab: whole book, independent of the chapter slider ----------
-const PV="175676"; // version tag of places.json + mapdata.json (changes whenever they change)
+const PV="176018"; // version tag of places.json + mapdata.json (changes whenever they change)
 let PL=null, plSel=null;
 const PCAT={house:["Malfoy-Potter estate","var(--accent)"],family:["Relatives' homes","var(--g2)"],divine:["Goddesses' domains","var(--g7)"],public:["Schools and public places","var(--silver)"],story:["Story places","var(--g8)"]};
 const CERT={exact:"The book gives the place",region:"The book gives only the region",canon:"Not placed in this book; position from the original Harry Potter books",fictional:"Fictional and unplottable; drawn roughly where the story puts it"};
@@ -643,6 +643,19 @@ async function showPlaces(){
  }catch(e){PL=null;$("pcard").innerHTML=`<p class="rt">Couldn't load the places (${esc(e.message)}). Reload to try again.</p>`;}
 }
 function landGeo(){return {type:"FeatureCollection",features:PL.land.map(([name,polys])=>({type:"Feature",properties:{name},geometry:{type:"MultiPolygon",coordinates:polys.map(rings=>rings.map(r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r[i],r[i+1]]);return o;}))}}))};}
+// small line icons drawn inside the pins (about 12x12, centred on 0,0)
+const ICON={
+ castle:"M-5,5V-2.5H-5V-5H-3V-3.5H-1V-5H1V-3.5H3V-5H5V-2.5V5ZM-1.4,5V1.6A1.4,1.4 0 0 1 1.4,1.6V5",
+ house:"M-5.5,-0.5L0,-5.5L5.5,-0.5M-4,-1.8V5H4V-1.8M-1.3,5V1.8H1.3V5",
+ ruin:"M-5.5,-0.5L0,-5.5L1.8,-3.8M-4,-1.8V5H4V0.5M-1.3,5V1.8H1.3V5",
+ columns:"M-6,-2L0,-5.5L6,-2ZM-4,-0.5V3.6M0,-0.5V3.6M4,-0.5V3.6M-6,5H6",
+ shop:"M-5.5,-1H5.5L4.2,-5H-4.2ZM-4,-1V5H4V-1M-1.3,5V2H1.3V5",
+ mug:"M-4.5,-4H2V5H-4.5ZM2,-2H4.5V2.6H2",
+ island:"M-6,4C-4,2.6 -2,5.4 0,4S4,2.6 6,4M-4,2C-3,-1.5 3,-1.5 4,2M0.5,-0.8L1.2,-5.5M1.2,-5.5L-2,-4.2M1.2,-5.5L4.2,-4.4",
+ abbey:"M0,-6V6M-4,-2.4H4",
+ forest:"M-1.5,-6L-6,2H3ZM-1.5,2V6M3.2,-3L6,2.2M4.8,2.2V6",
+ city:"M-6,-2L0,-5.5L6,-2ZM-4,-0.5V3.6M0,-0.5V3.6M4,-0.5V3.6M-6,5H6"};
+const CATICON={house:"house",family:"house",divine:"island",public:"columns",story:"columns"};
 const PRI={house:0,divine:1,family:2,public:3,story:4};
 const GB=p=>p.lon!=null&&p.lon>-11&&p.lon<2.5&&p.lat>49.5&&p.lat<61;
 function drawPlaces(){
@@ -662,8 +675,8 @@ function drawPlaces(){
   const pts=list.map(p=>{let [x,y]=proj([p.lon,p.lat]);const out=x<10||x>W-10||y<34||y>H-10;let ang=0;
    if(out){const cx=W/2,cy=H/2;ang=Math.atan2(y-cy,x-cx);const t=Math.min((W/2-16)/Math.abs(Math.cos(ang)||1e-9),(H/2-24)/Math.abs(Math.sin(ang)||1e-9));x=cx+Math.cos(ang)*t;y=Math.max(48,cy+Math.sin(ang)*t);}
    return {p,x,y,x0:x,y0:y,out,ang};});
-  const used=new Set();pts.forEach((a,i)=>{if(used.has(i))return;const grp=pts.map((b,j)=>[b,j]).filter(([b,j])=>!used.has(j)&&Math.hypot(a.x0-b.x0,a.y0-b.y0)<16);
-   grp.forEach(([b,j])=>used.add(j));if(grp.length>1)grp.forEach(([b],k)=>{const an=-Math.PI/2+k*2*Math.PI/grp.length;b.x=a.x0+Math.cos(an)*15;b.y=a.y0+Math.sin(an)*15;b.left=Math.cos(an)<-0.2;b.up=Math.sin(an);});});
+  const used=new Set();pts.forEach((a,i)=>{if(used.has(i))return;const grp=pts.map((b,j)=>[b,j]).filter(([b,j])=>!used.has(j)&&Math.hypot(a.x0-b.x0,a.y0-b.y0)<22);
+   grp.forEach(([b,j])=>used.add(j));if(grp.length>1)grp.forEach(([b],k)=>{const an=-Math.PI/2+k*2*Math.PI/grp.length;b.x=a.x0+Math.cos(an)*(grp.length>2?16:13);b.y=a.y0+Math.sin(an)*(grp.length>2?16:13);b.left=Math.cos(an)<-0.2;b.up=Math.sin(an);});});
   const at=Object.fromEntries(pts.map(d=>[d.p.id,d]));
   // portals (magic doors) between places shown in this panel
   g.append("g").selectAll("path").data(PL.portals.filter(([a,b])=>at[a]&&at[b])).join("path").attr("class","portal").attr("data-a",d=>d[0]).attr("data-b",d=>d[1])
@@ -671,24 +684,26 @@ function drawPlaces(){
   const pin=g.append("g").selectAll("g").data(pts).join("g").attr("class","pin").attr("data-id",d=>d.p.id).attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.p.name)
    .attr("transform",d=>`translate(${d.x},${d.y})`).on("click",(ev,d)=>placeSelect(d.p.id,true)).on("keydown",(ev,d)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();placeSelect(d.p.id,true);}});
   pin.filter(d=>d.x!==d.x0||d.y!==d.y0).append("line").attr("x1",0).attr("y1",0).attr("x2",d=>d.x0-d.x).attr("y2",d=>d.y0-d.y).attr("stroke","var(--ink2)").attr("stroke-width",1);
-  pin.filter(d=>d.p.cert==="region").append("circle").attr("r",12).attr("fill",d=>PCAT[d.p.cat][1]).attr("fill-opacity",.14);
+  pin.filter(d=>d.p.cert==="region").append("circle").attr("r",16).attr("fill",d=>PCAT[d.p.cat][1]).attr("fill-opacity",.14);
   pin.append("circle").attr("r",22).attr("fill","transparent"); // big tap target
   pin.filter(d=>d.out).append("path").attr("d","M0,-7L10,0L0,7Z").attr("fill",d=>PCAT[d.p.cat][1]).attr("transform",d=>`rotate(${d.ang*180/Math.PI}) translate(6,0)`);
-  pin.append("path").attr("class","pdot").attr("d",d=>d.p.cert==="fictional"?"M0,-8L8,0L0,8L-8,0Z":d3.symbol(d3.symbolCircle,d.p.cat==="story"?70:110)())
-   .attr("fill",d=>d.p.cert==="canon"||d.p.cert==="fictional"?"var(--bg2)":PCAT[d.p.cat][1]).attr("stroke",d=>PCAT[d.p.cat][1]).attr("stroke-width",2.2).attr("stroke-dasharray",d=>d.p.cert==="canon"?"3 2":null);
+  const hollow=d=>d.p.cert==="canon"||d.p.cert==="fictional";
+  pin.append("circle").attr("class","pdot").attr("r",11)
+   .attr("fill",d=>hollow(d)?"var(--bg2)":PCAT[d.p.cat][1]).attr("stroke",d=>hollow(d)?PCAT[d.p.cat][1]:"var(--bg2)").attr("stroke-width",d=>hollow(d)?2:1.5).attr("stroke-dasharray",d=>d.p.cert==="canon"?"3 2":null);
+  pin.append("path").attr("d",d=>ICON[d.p.icon||CATICON[d.p.cat]]).attr("fill","none").attr("stroke",d=>hollow(d)?PCAT[d.p.cat][1]:"var(--bg)").attr("stroke-width",1.5).attr("stroke-linejoin","round").attr("stroke-linecap","round").attr("pointer-events","none");
   // labels: greedy placement that avoids other pins, labels and the caption, with a leader line when moved away
-  const boxes=pts.map(d=>[d.x-9,d.y-9,d.x+9,d.y+9]); boxes.push([0,0,capW,32]);
+  const boxes=pts.map(d=>[d.x-12,d.y-12,d.x+12,d.y+12]); boxes.push([0,0,capW,32]);
   const hit=b=>b[0]<4||b[2]>W-4||b[1]<4||b[3]>H-4||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
   const lab=g.append("g");
   [...pts].filter(d=>labelAll(d.p)).sort((a,b)=>(PRI[a.p.cat]-PRI[b.p.cat])||a.x-b.x).forEach(d=>{
    const t=lab.append("text").attr("class","lab").text((d.out?"→ ":"")+(d.p.short||d.p.name)), w=t.node().getComputedTextLength()+2, h=13;
    let best=null;
-   for(const r of [12,26,44,66,92]){for(const [ux,uy] of [[1,0],[-1,0],[1,-1],[1,1],[-1,-1],[-1,1],[0,-1],[0,1]]){
-     const ax=d.x+ux*r, ay=d.y+uy*(r<=12?14:r*.7); const x0=ux>0?ax:ux<0?ax-w:ax-w/2; const b=[x0-1,ay-h/2-1,x0+w+1,ay+h/2+1];
+   for(const r of [15,30,48,70,96]){for(const [ux,uy] of [[1,0],[-1,0],[1,-1],[1,1],[-1,-1],[-1,1],[0,-1],[0,1]]){
+     const ax=d.x+ux*r, ay=d.y+uy*(r<=15?17:r*.7); const x0=ux>0?ax:ux<0?ax-w:ax-w/2; const b=[x0-1,ay-h/2-1,x0+w+1,ay+h/2+1];
      if(!hit(b)){best={x0,ay,b,r,ax};break;}}if(best)break;}
    if(!best){const x0=d.x+11+w>W-4?d.x-11-w:d.x+11;best={x0,ay:d.y,b:[x0,d.y-7,x0+w,d.y+7],r:12};}
    boxes.push(best.b); t.attr("x",best.x0).attr("y",best.ay).attr("dy","0.35em").attr("data-id",d.p.id);
-   if(best.r>12){const lx=Math.max(best.b[0],Math.min(d.x,best.b[2])), ly=Math.max(best.b[1],Math.min(d.y,best.b[3]));lab.insert("line","text").attr("x1",d.x).attr("y1",d.y).attr("x2",lx).attr("y2",ly).attr("stroke","var(--ink2)").attr("stroke-width",1.3).attr("opacity",.9);}
+   if(best.r>15){const lx=Math.max(best.b[0],Math.min(d.x,best.b[2])), ly=Math.max(best.b[1],Math.min(d.y,best.b[3]));lab.insert("line","text").attr("x1",d.x).attr("y1",d.y).attr("x2",lx).attr("y2",ly).attr("stroke","var(--ink2)").attr("stroke-width",1.3).attr("opacity",.9);}
    t.style("cursor","pointer").on("click",()=>placeSelect(d.p.id,true));
   });
   return proj;
@@ -703,11 +718,15 @@ function drawPlaces(){
 }
 function placeKey(){
  const cats=[...new Set(PL.places.map(p=>p.cat))];
+ const ICL={castle:"castle",house:"house",ruin:"ruin",columns:"public building or temple",shop:"shops",mug:"inn",island:"island",abbey:"abbey",forest:"wild land"};
+ const used=[...new Set(PL.places.map(p=>p.icon||CATICON[p.cat]))];
+ const ic=k=>`<svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" fill="var(--ink2)"/><path d="${ICON[k]}" fill="none" stroke="var(--bg)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
  const dot=(c,f,dash)=>`<svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="${f?c:"var(--bg2)"}" stroke="${c}" stroke-width="2" ${dash?'stroke-dasharray="3 2"':""}/></svg>`;
  $("pkey").innerHTML=cats.map(c=>`<span>${dot(PCAT[c][1],1)}${PCAT[c][0]}</span>`).join("")+
   `<span>${dot("var(--ink2)",1)}placed by the book</span><span><svg width="26" height="18" aria-hidden="true"><circle cx="13" cy="9" r="8" fill="var(--ink2)" fill-opacity=".2"/><circle cx="13" cy="9" r="5" fill="var(--ink2)"/></svg>region only</span>`+
-  `<span>${dot("var(--ink2)",0,1)}position from the original books</span><span><svg width="18" height="18" aria-hidden="true"><path d="M9,2L16,9L9,16L2,9Z" fill="var(--bg2)" stroke="var(--ink2)" stroke-width="2"/></svg>fictional, rough position</span>`+
-  `<span><svg width="30" height="10" aria-hidden="true"><path d="M1,5H29" stroke="var(--silver)" stroke-width="1.6" stroke-dasharray="2 4"/></svg>magic door (portal)</span>`;
+  `<span>${dot("var(--ink2)",0,1)}position from the original books</span>`+(PL.places.some(p=>p.cert==="fictional")?`<span><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="var(--bg2)" stroke="var(--ink2)" stroke-width="2"/></svg>fictional, rough position</span>`:"")+`
+  `<span><svg width="30" height="10" aria-hidden="true"><path d="M1,5H29" stroke="var(--silver)" stroke-width="1.6" stroke-dasharray="2 4"/></svg>magic door (portal)</span>`+
+  `<span style="flex-basis:100%;height:0"></span>`+used.filter(k=>ICL[k]).map(k=>`<span>${ic(k)}${ICL[k]}</span>`).join("");
 }
 function placeTable(){
  const nm=id=>byId[id]?byId[id].name.split(" ")[0]:id;
