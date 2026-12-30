@@ -129,6 +129,8 @@ button:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(
 #ptbl tbody tr{cursor:pointer}
 #pcard .ev{margin:4px 0 0;padding-left:18px;font-size:14px;color:var(--ink2)}
 #pcard .where{color:var(--silver);font-style:italic}
+#pcard .doors button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--silver);text-underline-offset:3px;padding:4px 0}
+#pcard .doors button:focus-visible{outline:2px solid var(--silver)}
 #pcard dd button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;padding:2px 0}
 #pcard dd button:focus-visible{outline:2px solid var(--silver)}
 .treebox{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:auto;margin-top:16px;max-height:80vh}
@@ -222,7 +224,7 @@ td.num{font-variant-numeric:tabular-nums}
      <figure class="mapbox"><figcaption id="pdcap">Britain</figcaption><svg id="msvg-gb" role="img" aria-label="Enlarged map of the framed area with the book's places"></svg></figure>
     </div><aside class="card" id="pcard" aria-live="polite"><p class="rt">Loading places…</p></aside></div>
    <div class="key" id="pkey"></div>
-   <div class="scroll" style="margin-top:16px"><table class="stack" id="ptbl"><thead><tr><th>Place</th><th>Kind</th><th>Owner</th><th>Where</th><th>Chapters</th></tr></thead><tbody></tbody></table></div>
+   <div class="scroll" style="margin-top:16px"><table class="stack" id="ptbl"><thead><tr><th>Place</th><th>Kind</th><th>Owner</th><th>Where</th><th>Magic doors to</th><th>Chapters</th></tr></thead><tbody></tbody></table></div>
    <p><button class="chip" id="dl-places">Open places map as SVG</button></p>
   </div>
   <div id="load" role="status"><div class="bar"><i id="lbar"></i></div><span id="ltxt">Loading the book's data…</span></div>
@@ -712,12 +714,18 @@ function drawDetail(){
  const at=Object.fromEntries(pts.map(d=>[d.p.id,d]));
  // doors: curves inside the view; a door that leads out ends at the frame with the other place's name
  const exits=[], pg=g.append("g");
+ const m=6, clip=(P,Q)=>{let t0=0,t1=1;const dx=Q.x-P.x,dy=Q.y-P.y;
+  for(const [p,q] of [[-dx,P.x-m],[dx,W-m-P.x],[-dy,P.y-m],[dy,H-m-P.y]]){if(p===0){if(q<0)return null;continue;}const r=q/p;if(p<0){if(r>t1)return null;if(r>t0)t0=r;}else{if(r<t0)return null;if(r<t1)t1=r;}}
+  return [t0,t1];};
  PL.portals.forEach(pt=>{const [a,b]=pt,A=at[a],B=at[b];
   if(A&&B){const mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,k=.18;pg.append("path").datum(pt).attr("class","portal").attr("d",`M${A.x},${A.y}Q${mx-dy*k},${my+dx*k} ${B.x},${B.y}`);return;}
-  const I=A||B, O=A?by[b]:by[a]; if(!I||!O)return;
-  const m=6, dx=O.x0-I.x, dy=O.y0-I.y; const tx=dx>0?(W-m-I.x)/dx:dx<0?(m-I.x)/dx:1e9, ty=dy>0?(H-m-I.y)/dy:dy<0?(m-I.y)/dy:1e9, t=Math.min(tx,ty,1);
-  const E={x:I.x+dx*t,y:I.y+dy*t}; pg.append("path").datum(pt).attr("class","portal").attr("d",`M${I.x},${I.y}L${E.x},${E.y}`);
-  if(!exits.some(e=>e.id===O.p.id))exits.push({id:O.p.id,x:E.x,y:E.y});});
+  // one or both ends are off the map: a straight line, cut at the frame, with the off-map end named where the line leaves
+  const P=A||{x:by[a].x0,y:by[a].y0}, Q=B||{x:by[b].x0,y:by[b].y0}; if(![P.x,P.y,Q.x,Q.y].every(isFinite))return;
+  const c=clip(P,Q); if(!c||c[1]-c[0]<1e-6)return;
+  const S={x:P.x+(Q.x-P.x)*c[0],y:P.y+(Q.y-P.y)*c[0]}, E={x:P.x+(Q.x-P.x)*c[1],y:P.y+(Q.y-P.y)*c[1]};
+  pg.append("path").datum(pt).attr("class","portal").attr("d",`M${S.x},${S.y}L${E.x},${E.y}`);
+  if(!A&&!exits.some(e=>e.id===a))exits.push({id:a,x:S.x,y:S.y});
+  if(!B&&!exits.some(e=>e.id===b))exits.push({id:b,x:E.x,y:E.y});});
  const pin=g.append("g").selectAll("g").data(pts).join("g").attr("class","pin").attr("data-id",d=>d.p.id).attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.p.name)
   .attr("transform",d=>`translate(${d.x},${d.y})`).on("click",(ev,d)=>placeSelect(d.p.id,true)).on("keydown",(ev,d)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();placeSelect(d.p.id,true);}});
  pin.filter(d=>d.x!==d.x0||d.y!==d.y0).append("line").attr("x1",0).attr("y1",0).attr("x2",d=>d.x0-d.x).attr("y2",d=>d.y0-d.y).attr("stroke","var(--ink2)").attr("stroke-width",1);
@@ -741,7 +749,7 @@ function drawDetail(){
   if(best.r>15){const lx=Math.max(best.b[0],Math.min(x,best.b[2])), ly=Math.max(best.b[1],Math.min(y,best.b[3]));lab.insert("line","text").attr("x1",x).attr("y1",y).attr("x2",lx).attr("y2",ly).attr("stroke","var(--ink2)").attr("stroke-width",1.3).attr("opacity",.9);}
  };
  [...pts].sort((a,b)=>(PRI[a.p.cat]-PRI[b.p.cat])||a.x-b.x).forEach(d=>place(d.x,d.y,d.p.short||d.p.name,"lab",d.p.id,[15,30,48,70,96]));
- exits.forEach(e=>place(e.x,e.y,"→ "+(PL.by[e.id].short||PL.by[e.id].name),"lab dlab",e.id,[4,14,26,40]));
+ exits.forEach(e=>place(e.x,e.y,"→ "+(PL.by[e.id].short||PL.by[e.id].name),"lab dlab",e.id,[4,14,26,40,60,90,130]));
  if(!pts.length)g.append("text").attr("class","lab dlab").attr("x",W/2).attr("y",H/2).attr("text-anchor","middle").text("No places from the book in this area");
  plHighlight();
 }
@@ -784,7 +792,7 @@ function placeKey(){
 }
 function placeTable(){
  const nm=id=>byId[id]?byId[id].name.split(" ")[0]:id;
- $("ptbl").querySelector("tbody").innerHTML=PL.places.map(p=>`<tr data-id="${p.id}" tabindex="0"><td data-l="Place"><i class="dot" style="background:${PCAT[p.cat][1]}"></i> ${esc(p.name)}</td><td data-l="Kind">${esc(p.kind||"")}</td><td data-l="Owner">${esc((p.owners||[]).map(nm).join(", ")||"—")}</td><td data-l="Where">${esc(p.region||"")}${p.lat==null?" (not on the map)":""}</td><td data-l="Chapters">${esc((p.chapters||[]).slice(0,6).join(", "))}</td></tr>`).join("");
+ $("ptbl").querySelector("tbody").innerHTML=PL.places.map(p=>`<tr data-id="${p.id}" tabindex="0"><td data-l="Place"><i class="dot" style="background:${PCAT[p.cat][1]}"></i> ${esc(p.name)}</td><td data-l="Kind">${esc(p.kind||"")}</td><td data-l="Owner">${esc((p.owners||[]).map(nm).join(", ")||"—")}</td><td data-l="Where">${esc(p.region||"")}${p.lat==null?" (not on the map)":""}</td><td data-l="Magic doors to">${esc([...new Set(PL.portals.filter(x=>x[0]===p.id||x[1]===p.id).map(x=>x[0]===p.id?x[1]:x[0]))].map(o=>PL.by[o]?PL.by[o].short||PL.by[o].name:o).join(", ")||"—")}</td><td data-l="Chapters">${esc((p.chapters||[]).slice(0,6).join(", "))}</td></tr>`).join("");
 }
 $("ptbl").addEventListener("click",ev=>{const tr=ev.target.closest("tr[data-id]");if(tr)placeSelect(tr.dataset.id,true);});
 $("ptbl").addEventListener("keydown",ev=>{const tr=ev.target.closest("tr[data-id]");if(tr&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();placeSelect(tr.dataset.id,true);}});
@@ -804,9 +812,9 @@ function placeSelect(id,scroll){
  const doors=[...new Map(PL.portals.filter(x=>x[0]===id||x[1]===id).map(x=>{const o=x[0]===id?x[1]:x[0];return [o,x[2]];})).entries()];
  $("pcard").innerHTML=`<h3>${esc(p.name)}</h3><div class="sub">${esc(p.kind||"")}${p.region?" · "+esc(p.region):""}</div>
   <p>${esc(p.desc||"")}</p>
+  ${doors.length?`<p class="doors"><b>Magic doors to:</b> ${doors.map(([o,ch])=>PL.by[o]?`<button data-place="${o}">${esc(PL.by[o].short||PL.by[o].name)}</button>${ch?` <span class="rt">(ch ${ch})</span>`:""}`:"").join(", ")}</p>`:""}
   <dl>${(p.owners||[]).length?`<dt>Owner</dt><dd>${ppl(p.owners)}${p.how?`<br><span class="rt">${esc(p.how)}</span>`:""}</dd>`:p.how?`<dt>History</dt><dd>${esc(p.how)}</dd>`:""}
   ${(p.residents||[]).length?`<dt>Lives or stays here</dt><dd>${ppl(p.residents)}</dd>`:""}
-  ${doors.length?`<dt>Magic doors to</dt><dd>${doors.map(([o,ch])=>PL.by[o]?`<button data-place="${o}">${esc(PL.by[o].name)}</button>${ch?` <span class="rt">ch ${ch}</span>`:""}`:"").join("<br>")}</dd>`:""}
   <dt>Where</dt><dd>${p.where_quote?`<span class="where">“${esc(p.where_quote)}”</span> <span class="rt">ch ${p.where_ch}</span><br>`:""}<span class="rt">${esc(CERT[p.cert]||"")}${p.lat==null?"; not on the map":""}</span></dd>
   ${(p.chapters||[]).length?`<dt>Key chapters</dt><dd>${p.chapters.map(c=>`<button data-ch="${c}" title="${esc(CH[c-1]||"")}">${c}</button>`).join(", ")}</dd>`:""}</dl>
   ${(p.events||[]).length?`<b>What happens here</b><ul class="ev">${p.events.map(e=>`<li>ch ${e[0]}: ${esc(e[1])}</li>`).join("")}</ul>`:""}`;
