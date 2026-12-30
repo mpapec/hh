@@ -149,7 +149,7 @@ td.num{font-variant-numeric:tabular-nums}
 <header class="band">
  <div class="wrap">
   <h1>Lyra Malfoy: who's who</h1>
-  <p>All <span id="nch">215</span> chapters of <i>Lyra Malfoy</i> by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife.</p>
+  <p>All <span id="nch">220</span> chapters of <i>Lyra Malfoy</i> by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife.</p>
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="t-tree" aria-selected="true">Family tree</button>
    <button class="tab" role="tab" id="t-net" aria-selected="false">Network</button>
@@ -162,8 +162,8 @@ td.num{font-variant-numeric:tabular-nums}
   <div id="net">
    <div class="controls" style="margin-top:16px">
    <div class="slider" id="sb">
-    <label for="ch" id="chlab">Up to chapter <b id="chnum">215</b></label>
-    <div class="stepper"><button class="chip step" id="chprev" aria-label="Previous chapter">‹</button><input id="ch" type="range" min="1" max="215" value="215" step="1"><button class="chip step" id="chnext" aria-label="Next chapter">›</button></div>
+    <label for="ch" id="chlab">Up to chapter <b id="chnum">220</b></label>
+    <div class="stepper"><button class="chip step" id="chprev" aria-label="Previous chapter">‹</button><input id="ch" type="range" min="1" max="220" value="220" step="1"><button class="chip step" id="chnext" aria-label="Next chapter">›</button></div>
    </div>
    <div id="chname"></div>
    <p id="chsum" class="chsum"></p>
@@ -224,7 +224,7 @@ td.num{font-variant-numeric:tabular-nums}
 <script>
 // start loading data right away, with real progress and time left
 window.DATA_P=(async()=>{
- const total=170253, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
+ const total=173286, t0=performance.now(), bar=document.getElementById("lbar"), txt=document.getElementById("ltxt");
  const r=await fetch("data.json?v="+total); /* new data = new size = no stale cache */ if(!r.ok) throw new Error("HTTP "+r.status);
  const rd=r.body.getReader(), parts=[]; let got=0;
  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
@@ -511,12 +511,18 @@ function drawTree(){
   const order=r=>{const out=[];r.sort((a,b)=>men(b,N)-men(a,N)).forEach(i=>{if(out.includes(i))return;out.push(i);sp[i].filter(s=>r.includes(s)&&!out.includes(s)).forEach(s=>out.push(s));});return out;};
   lv.forEach(l=>rows[l]=order(rows[l]));
   const cx={};const place=()=>lv.forEach(l=>rows[l].forEach((i,k)=>cx[i]=k));place();
-  for(let p=0;p<4;p++){lv.forEach(l=>{const bc=i=>{const q=par[i].length?par[i]:kids[i];return q.length?d3.mean(q,x=>cx[x]):cx[i];};
+  for(let p=0;p<4;p++){lv.forEach(l=>{const bc0=i=>{const q=par[i].length?par[i]:kids[i];return q.length?d3.mean(q,x=>cx[x]):null;},bc=i=>{const v=bc0(i);if(v!=null)return v;const o=sp[i].map(bc0).filter(x=>x!=null);return o.length?d3.mean(o):cx[i];}; // married-in partners with no family of their own follow their spouse's family
    const units=[];rows[l].forEach(i=>{if(units.some(u=>u.includes(i)))return;units.push([i,...sp[i].filter(s=>rows[l].includes(s)&&!units.some(u=>u.includes(s)))]);});
    // inside a couple, each partner goes on the side of their own parents (Igor by the Krums, Lorena by her sister)
    units.forEach(u=>u.sort((a,b)=>bc(a)-bc(b)));
    units.sort((a,b)=>d3.mean(a,bc)-d3.mean(b,bc));rows[l]=units.flat();
    rows[l].forEach((i,k)=>cx[i]=k);});} // update right away, so the next row follows this one (a stale update made parents and children swap sides forever)
+  // a partner with no family of their own goes on the outer side of the couple, away from the spouse's siblings
+  lv.forEach(l=>{const r=rows[l];for(let k=0;k+1<r.length;k++){const a=r[k],b=r[k+1];if(!sp[a].includes(b))continue;
+   const lone=x=>!par[x].length&&!kids[x].length, sibs=x=>r.filter(y=>y!==x&&par[y].some(p=>par[x].includes(p)));
+   const fixPair=(fam,out)=>{const sb=sibs(fam).map(y=>r.indexOf(y));if(!sb.length)return;const right=d3.mean(sb)>k;
+    if(right&&r[k+1]!==fam||!right&&r[k]!==fam){r[k]=right?out:fam;r[k+1]=right?fam:out;}};
+   if(lone(b)&&!lone(a))fixPair(a,b);else if(lone(a)&&!lone(b))fixPair(b,a);}});
   lv.forEach((l,li)=>rows[l].forEach((i,k)=>{X[i]=PAD+k*(BW+GAP);Y[i]=y0+li*VG;}));
   for(let p=0;p<3;p++)lv.forEach(l=>{let prev=-Infinity;rows[l].forEach((i,k)=>{let want=par[i].length?d3.mean(par[i],x=>X[x]):X[i];if(k&&sp[i].includes(rows[l][k-1]))want=prev+BW+GAP;X[i]=Math.max(want,prev+BW+GAP,PAD);prev=X[i];});});
   // straight vertical lines: each family's parents (the span between their centres) must sit over its children;

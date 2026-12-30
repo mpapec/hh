@@ -1,0 +1,813 @@
+{
+ "characters": [
+  {
+   "id": "igor",
+   "name": "Igor Krum",
+   "aliases": [
+    "Igor"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Krum family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 217,
+     "text": "like Igor and Lorena, eighteen and twenty",
+     "age": "looks 18 or 20"
+    }
+   ],
+   "fate": "Immortal; builds a space-magic door from their castle to Hogwarts; studies for OWLs/NEWTs; urges Lucia to seek Calypso's help.",
+   "role": "Newly immortal husband of Lorena and student-teacher at Hogwarts; Lucia's sibling-like companion.",
+   "quote": {
+    "ch": 216,
+    "text": "Sex first, Arithmancy, Runes and advanced potions later."
+   },
+   "first_ch": 216,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lorena",
+   "name": "Lorena Huxley",
+   "aliases": [
+    "Lorena",
+    "Mrs. Krum"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Krum family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Immortal goddess; receives a huge dowry; comforts Lucia; recognizes her healing from her mother's spiritual injury.",
+   "role": "Igor's wife and Lucia's best friend, healed by God's intervention from her mother's abuse.",
+   "quote": {
+    "ch": 217,
+    "text": "You're still my best friend. Your soul is as beautiful to me as it always was. Nothing changed."
+   },
+   "first_ch": 216,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lucia",
+   "name": "Lucia Malfoy-Potter",
+   "aliases": [
+    "Lucia",
+    "Sis",
+    "goddess"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy-Potter family",
+   "house": "Slytherin",
+   "age_statements": [
+    {
+     "ch": 217,
+     "text": "I'd like us to be like Igor and Lorena, eighteen and twenty",
+     "age": "chooses to look 18/20"
+    }
+   ],
+   "fate": "Feels left behind, then becomes an immortal goddess with Vasili and marries him during the transformation.",
+   "role": "Daughter of Lyra and Harry, called 'the goddess' in Slytherin; Vasili's fiancée, then wife.",
+   "quote": {
+    "ch": 218,
+    "text": "I feel loved and chosen, and incredibly happy. And married."
+   },
+   "first_ch": 217,
+   "mentions_note": "major"
+  },
+  {
+   "id": "vasili",
+   "name": "Vasili Dolohov",
+   "aliases": [
+    "Vasili"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Slytherin students",
+   "house": "Slytherin",
+   "age_statements": [
+    {
+     "ch": 217,
+     "text": "He's finishing his fourth year in school",
+     "age": "~15 (4th year)"
+    }
+   ],
+   "fate": "God orders Calypso to transform him; becomes immortal and marries Lucia; tells Amy about God.",
+   "role": "Lucia's fiancé and husband, a non-wandless mage made immortal by God's command.",
+   "quote": {
+    "ch": 217,
+    "text": "My life is in your hands, goddess"
+   },
+   "first_ch": 217,
+   "mentions_note": "major"
+  },
+  {
+   "id": "jamesmp",
+   "name": "James Malfoy-Potter",
+   "aliases": [
+    "James"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Malfoy-Potter family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 217,
+     "text": "Like our parents, I think. Twenty-five or so",
+     "age": "chooses to look ~25"
+    }
+   ],
+   "fate": "Becomes immortal and marries Lily during the transformation; attains soul crystallization alongside Amy.",
+   "role": "Son of Lyra and Harry, bonded to Lily Krum.",
+   "quote": {
+    "ch": 220,
+    "text": "But we should have listened to what God actually said."
+   },
+   "first_ch": 216,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lilyk",
+   "name": "Lily Krum",
+   "aliases": [
+    "Lily"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Krum family",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 217,
+     "text": "Like our parents, I think. Twenty-five or so",
+     "age": "chooses to look ~25"
+    }
+   ],
+   "fate": "Becomes immortal and marries James; takes Amy to Calypso and attains initiation too.",
+   "role": "Daughter of Hermione and Viktor, James's partner.",
+   "quote": {
+    "ch": 220,
+    "text": "In the end, Amy was the wisest and the holiest of us all"
+   },
+   "first_ch": 216,
+   "mentions_note": "major"
+  },
+  {
+   "id": "calypso",
+   "name": "Calypso Malfoy-Potter",
+   "aliases": [
+    "Calypso",
+    "Mother Calypso",
+    "Lady Calypso",
+    "Mistress",
+    "goddess"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy-Potter family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 217,
+     "text": "I used to look 17 for 3200 years and shifted to 25 only recently",
+     "age": "~3200"
+    }
+   ],
+   "fate": "Guides Lucia, Vasili, James and Lily to immortality; initiates Amy, then teaches Michael.",
+   "role": "Ancient goddess, God's sister, the children's spiritual mother and teacher.",
+   "quote": {
+    "ch": 217,
+    "text": "Lucia, I can make you, James and Lily immortal within an hour, today. Would you leave Vasili behind to do it?"
+   },
+   "first_ch": 217,
+   "mentions_note": "major"
+  },
+  {
+   "id": "vishnu",
+   "name": "Lord Vishnu",
+   "aliases": [
+    "the Lord",
+    "the Presence of God",
+    "God",
+    "Father",
+    "My Lord"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "gods",
+   "house": "—",
+   "age_statements": [],
+   "fate": "Orders Vasili's transformation, calls Lucia and Amy his daughters, appears to Michael.",
+   "role": "God, appearing as a Presence; brother of Calypso and Hecate.",
+   "quote": {
+    "ch": 217,
+    "text": "Had you not been worthy, my daughter wouldn't have chosen you as her husband"
+   },
+   "first_ch": 217,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lyra",
+   "name": "Lyra Malfoy-Potter",
+   "aliases": [
+    "Lyra"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy-Potter family",
+   "house": "Slytherin",
+   "age_statements": [],
+   "fate": "Plans a huge wedding for all the couples; threatens Mrs. Huxley; registers four more marriages.",
+   "role": "Mother of the children, head of the Auror Office.",
+   "quote": {
+    "ch": 217,
+    "text": "Will I ever be allowed to be at my children's wedding?"
+   },
+   "first_ch": 217,
+   "mentions_note": "major"
+  },
+  {
+   "id": "joan",
+   "name": "Joan Huxley",
+   "aliases": [
+    "Mrs. Huxley"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Huxley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Warned by Lyra not to spoil Lorena's wedding.",
+   "role": "Lorena's mother, whose spiritual violence wounded her daughter.",
+   "quote": {
+    "ch": 218,
+    "text": "be quiet, I'm not finished yet"
+   },
+   "first_ch": 217,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "amy",
+   "name": "Amanda Nott",
+   "aliases": [
+    "Amy",
+    "Amanda"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Slytherin students",
+   "house": "Slytherin",
+   "age_statements": [],
+   "fate": "Learns God exists, asks Calypso to teach her, and achieves soul crystallization (blue vajra).",
+   "role": "Michael's fiancée/wife; turns out to be the holiest of them all.",
+   "quote": {
+    "ch": 219,
+    "text": "Learn how to pray"
+   },
+   "first_ch": 219,
+   "mentions_note": "major"
+  },
+  {
+   "id": "michael",
+   "name": "Michael Weasley",
+   "aliases": [
+    "Michael"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
+   "age_statements": [],
+   "fate": "Kneels before Calypso begging to be taught; sees God's Presence.",
+   "role": "Amy's husband-to-be, who wants to follow her spiritually.",
+   "quote": {
+    "ch": 220,
+    "text": "I don't want my wife to go where I can't follow"
+   },
+   "first_ch": 219,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "hecate",
+   "name": "Hecate Malfoy-Potter",
+   "aliases": [
+    "Hecate",
+    "Mother Hecate"
+   ],
+   "sex": "F",
+   "species": "god",
+   "group": "Malfoy-Potter family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 218,
+     "text": "Mother Hecate is over twice her age",
+     "age": ">6400"
+    }
+   ],
+   "fate": "Only mentioned; remembered as Lucia's childhood comfort.",
+   "role": "Ancient goddess, God's sister.",
+   "quote": {
+    "ch": 218,
+    "text": "Close. Woolly mammoths, in Siberia"
+   },
+   "first_ch": 218,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "mcgonagall",
+   "name": "Headmistress McGonagall",
+   "aliases": [
+    "McGonagall",
+    "Headmistress"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Hogwarts staff",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Exasperated by the new marriages.",
+   "role": "Hogwarts headmistress who gave Igor and Lorena an apartment.",
+   "quote": {
+    "ch": 218,
+    "text": "I need an aspirin"
+   },
+   "first_ch": 216,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "harry",
+   "name": "Harry Malfoy-Potter",
+   "aliases": [
+    "Harry"
+   ],
+   "sex": "M",
+   "species": "god",
+   "group": "Malfoy-Potter family",
+   "house": "Gryffindor",
+   "age_statements": [],
+   "fate": "Receives McGonagall's exasperation.",
+   "role": "Lyra's husband, father of the children.",
+   "quote": {
+    "ch": 218,
+    "text": "I need an aspirin"
+   },
+   "first_ch": 218,
+   "mentions_note": "cameo"
+  }
+ ],
+ "relationships": [
+  {
+   "a": "igor",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 216,
+     "type": "love",
+     "note": "Married couple setting up their castle home"
+    },
+    {
+     "ch": 220,
+     "type": "love",
+     "note": "Lorena credits Igor's process with saving her soul"
+    }
+   ]
+  },
+  {
+   "a": "lucia",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "friend",
+     "note": "Lorena comforts Lucia: still best friends and role model"
+    }
+   ]
+  },
+  {
+   "a": "lucia",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "family",
+     "note": "Raised as siblings; Igor takes her to Calypso"
+    }
+   ]
+  },
+  {
+   "a": "lucia",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "love",
+     "note": "Fiancés; refuses immortality without him"
+    },
+    {
+     "ch": 217,
+     "type": "love",
+     "note": "Married during the immortal transformation"
+    },
+    {
+     "ch": 218,
+     "type": "love",
+     "note": "Wait until the wedding, promised to Lyra"
+    }
+   ]
+  },
+  {
+   "a": "jamesmp",
+   "b": "lilyk",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "love",
+     "note": "Married each other during transformation"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "mentor",
+     "note": "Guides her transformation into immortal goddess"
+    },
+    {
+     "ch": 218,
+     "type": "family",
+     "note": "Lucia calls her Mother Calypso"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "mentor",
+     "note": "Overrides his functions to make him immortal"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "jamesmp",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "mentor",
+     "note": "Transforms him; he calls her Mother"
+    },
+    {
+     "ch": 219,
+     "type": "mentor",
+     "note": "He attains initiation copying Amy"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "lilyk",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "mentor",
+     "note": "Transforms her; she calls her Mother"
+    },
+    {
+     "ch": 219,
+     "type": "mentor",
+     "note": "She attains initiation copying Amy"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "amy",
+   "stages": [
+    {
+     "ch": 219,
+     "type": "mentor",
+     "note": "Initiates Amy into blue vajra soul crystallization"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "michael",
+   "stages": [
+    {
+     "ch": 220,
+     "type": "mentor",
+     "note": "Michael kneels, begs to be taught"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "vishnu",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "family",
+     "note": "His sister; he commands her to transform Vasili"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "vishnu",
+   "stages": [
+    {
+     "ch": 218,
+     "type": "family",
+     "note": "Hecate is God's sister"
+    }
+   ]
+  },
+  {
+   "a": "vishnu",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "mentor",
+     "note": "Calls her his daughter, approves her husband"
+    }
+   ]
+  },
+  {
+   "a": "vishnu",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "mentor",
+     "note": "Orders his transformation; Vasili deemed worthy"
+    }
+   ]
+  },
+  {
+   "a": "vishnu",
+   "b": "amy",
+   "stages": [
+    {
+     "ch": 219,
+     "type": "mentor",
+     "note": "Greets her as daughter; she calls Him Father"
+    }
+   ]
+  },
+  {
+   "a": "vishnu",
+   "b": "michael",
+   "stages": [
+    {
+     "ch": 220,
+     "type": "mentor",
+     "note": "Appears to Michael, tells him to obey Calypso"
+    }
+   ]
+  },
+  {
+   "a": "vishnu",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "mentor",
+     "note": "Pushed her ahead to heal spiritual injuries"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "family",
+     "note": "Lyra plans her children's wedding"
+    },
+    {
+     "ch": 218,
+     "type": "family",
+     "note": "Lucia keeps promise to Lyra, owes her"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "jamesmp",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "family",
+     "note": "Lyra insists on dressing them for wedding"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "family",
+     "note": "Lyra will dress Lorena in white anyway"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "joan",
+   "stages": [
+    {
+     "ch": 218,
+     "type": "hostile",
+     "note": "Lyra threatens her with Siberian 'accident'"
+    }
+   ]
+  },
+  {
+   "a": "joan",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 217,
+     "type": "hostile",
+     "note": "Her mother caused Lorena's spiritual injuries"
+    },
+    {
+     "ch": 220,
+     "type": "hostile",
+     "note": "Lorena: wounded by my earthly mother"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 219,
+     "type": "friend",
+     "note": "Vasili tells her God appeared; calls her sis"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "michael",
+   "stages": [
+    {
+     "ch": 219,
+     "type": "love",
+     "note": "Amy plans to marry Michael"
+    },
+    {
+     "ch": 220,
+     "type": "love",
+     "note": "Michael won't part from his wife Amy"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "jamesmp",
+   "stages": [
+    {
+     "ch": 219,
+     "type": "friend",
+     "note": "James takes Amy to Calypso"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "lilyk",
+   "stages": [
+    {
+     "ch": 219,
+     "type": "friend",
+     "note": "Lily calls Amy sister, brings her to Calypso"
+    }
+   ]
+  },
+  {
+   "a": "igor",
+   "b": "mcgonagall",
+   "stages": [
+    {
+     "ch": 216,
+     "type": "mentor",
+     "note": "She granted them use of a Hogwarts apartment"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "mcgonagall",
+   "stages": [
+    {
+     "ch": 218,
+     "type": "friend",
+     "note": "McGonagall resignedly asks Harry for aspirin"
+    }
+   ]
+  }
+ ],
+ "family": [
+  {
+   "kind": "spouse",
+   "a": "igor",
+   "b": "lorena",
+   "note": "Igor and Lorena are married",
+   "ch": 216
+  },
+  {
+   "kind": "spouse",
+   "a": "lucia",
+   "b": "vasili",
+   "note": "married during immortal transformation",
+   "ch": 217
+  },
+  {
+   "kind": "spouse",
+   "a": "jamesmp",
+   "b": "lilyk",
+   "note": "married during immortal transformation",
+   "ch": 217
+  },
+  {
+   "kind": "spouse",
+   "a": "michael",
+   "b": "amy",
+   "note": "Michael calls Amy his wife",
+   "ch": 220
+  },
+  {
+   "kind": "parent",
+   "a": "joan",
+   "b": "lorena",
+   "note": "Mrs. Huxley is Lorena's mother",
+   "ch": 218
+  },
+  {
+   "kind": "parent",
+   "a": "lyra",
+   "b": "lucia",
+   "note": "Lyra is Lucia's mother",
+   "ch": 217
+  },
+  {
+   "kind": "parent",
+   "a": "lyra",
+   "b": "jamesmp",
+   "note": "Lyra is James's mother",
+   "ch": 217
+  },
+  {
+   "kind": "sibling",
+   "a": "calypso",
+   "b": "vishnu",
+   "note": "Calypso is God's sister",
+   "ch": 217
+  },
+  {
+   "kind": "sibling",
+   "a": "hecate",
+   "b": "vishnu",
+   "note": "Hecate is God's sister",
+   "ch": 218
+  }
+ ],
+ "story_time": [
+  {
+   "ch": 216,
+   "when": "years later (May, before OWL/NEWT exams)"
+  },
+  {
+   "ch": 217,
+   "when": "years later (May, Vasili's 4th year)"
+  },
+  {
+   "ch": 218,
+   "when": "years later"
+  },
+  {
+   "ch": 219,
+   "when": "years later"
+  },
+  {
+   "ch": 220,
+   "when": "years later"
+  }
+ ]
+}
