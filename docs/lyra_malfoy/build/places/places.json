@@ -1,0 +1,995 @@
+{
+ "places": [
+  {
+   "id": "grimmauld",
+   "name": "12 Grimmauld Place",
+   "kind": "town house",
+   "cat": "house",
+   "region": "London",
+   "lat": 51.535,
+   "lon": -0.105,
+   "cert": "region",
+   "desc": "The Black family town house Harry inherited from Sirius. After the war Harry and Lyra make it their home, Hermione and Viktor soon move into an apartment on the upper floor, and one room is spatially merged with their Ministry office. Its door room later links to every family estate; the children call it 'our house in London'.",
+   "owners": [
+    "harry"
+   ],
+   "residents": [
+    "harry",
+    "lyra",
+    "hermione",
+    "viktor",
+    "kreacher",
+    "jamesmp",
+    "lilyk",
+    "lucia",
+    "igor"
+   ],
+   "how": "Black family inheritance from Sirius, as the last male family member",
+   "where_quote": "Mom taught me how to open a portal to our house in London",
+   "where_ch": 197,
+   "chapters": [
+    6,
+    25,
+    49,
+    76,
+    108,
+    111,
+    197,
+    198
+   ],
+   "events": [
+    [
+     25,
+     "The four make it their home; Walburga's portrait goes to the crypt"
+    ],
+    [
+     25,
+     "A room is spatially merged with their Ministry office"
+    ],
+    [
+     49,
+     "Attackers try to break in for the children; Kreacher raises alarm"
+    ],
+    [
+     76,
+     "Kreacher marries Colette; doors to Dorset and France revealed"
+    ]
+   ]
+  },
+  {
+   "id": "ministry",
+   "name": "Ministry of Magic – Auror Office",
+   "kind": "government office",
+   "cat": "public",
+   "region": "London",
+   "lat": 51.503,
+   "lon": -0.127,
+   "cert": "region",
+   "desc": "The Ministry of Magic, where Harry and Lyra head the Auror Office and Hermione and Viktor serve as Aurors. After Lyra's lobbying, their office is spatially merged with a room at home, and later every estate has a door 'to work'. Here the House of Malfoy-Potter is registered and Calypso is presented to Minister Kingsley.",
+   "owners": [],
+   "residents": [],
+   "how": "Workplace: Auror Office headed by Harry and Lyra",
+   "where_quote": "Ministry office in London is a mere movement of will away",
+   "where_ch": 103,
+   "chapters": [
+    25,
+    42,
+    75,
+    88,
+    103,
+    104,
+    113,
+    195
+   ],
+   "events": [
+    [
+     25,
+     "Office spatially merged with a room at Grimmauld Place"
+    ],
+    [
+     75,
+     "The House of Malfoy-Potter is formally registered"
+    ],
+    [
+     103,
+     "American delegation is taken by door to Provence"
+    ],
+    [
+     113,
+     "Calypso registered as a House member before Kingsley"
+    ]
+   ]
+  },
+  {
+   "id": "diagon",
+   "name": "Diagon Alley and Gringotts",
+   "kind": "magical shopping street and bank",
+   "cat": "public",
+   "region": "London",
+   "lat": 51.513,
+   "lon": -0.128,
+   "cert": "region",
+   "desc": "The wizarding shopping street. Lyra buys Madam Malkin's indebted shop and turns it into the Tongo mall of muggle fashion brands, keeping a store for Malkin inside; the family shops there for clothes. Ollivander, whose workshop is here, becomes Hermione's master when she takes up wandmaking, and Gringotts holds the Malfoy-Potter vault.",
+   "owners": [
+    "lyra"
+   ],
+   "residents": [],
+   "how": "Public street; Lyra owns the Tongo mall (Madam Malkin's former shop) and the House keeps its vault at Gringotts",
+   "where_quote": "the family moved North, and eventually ended up here in London",
+   "where_ch": 93,
+   "chapters": [
+    33,
+    75,
+    79,
+    81,
+    93,
+    98,
+    134,
+    208
+   ],
+   "events": [
+    [
+     79,
+     "Lyra's Tongo shopping mall opens at Madam Malkin's"
+    ],
+    [
+     93,
+     "Visit to Ollivander about the origins of wand lore"
+    ],
+    [
+     98,
+     "Mistress wandmaker Hermione shows her wands at Ollivander's"
+    ],
+    [
+     134,
+     "Calypso and Hecate get access to the family vault"
+    ]
+   ]
+  },
+  {
+   "id": "chateau",
+   "name": "Château Lestrange",
+   "kind": "château with vineyards, lavender fields and olive groves",
+   "cat": "house",
+   "region": "Provence, a few miles east of Gémenos",
+   "lat": 43.285,
+   "lon": 5.7,
+   "cert": "exact",
+   "desc": "The Lestrange château in Provence, with vineyards, lavender fields, olive and cherry trees, kept by the House-elf Colette. Lyra inherited it and had it redecorated; it becomes the family's favourite warm 'office', a door away from London, where Hermione makes wands and the family holds holidays and parties. Hecate's medieval abbey of Saint-Pons lies a few miles to the west.",
+   "owners": [
+    "lyra"
+   ],
+   "residents": [
+    "colette",
+    "hermione",
+    "lyra",
+    "calypso",
+    "hecate"
+   ],
+   "how": "Lestrange inheritance: the Lestranges left Lyra everything in their will",
+   "where_quote": "Not exactly here; a few miles to the West, in the Abbey of Saint-Pons de Gémenos",
+   "where_ch": 162,
+   "chapters": [
+    76,
+    81,
+    83,
+    103,
+    131,
+    162,
+    208,
+    215
+   ],
+   "events": [
+    [
+     76,
+     "Redecorated under Kreacher; linked by door into a ring"
+    ],
+    [
+     103,
+     "Harry and Lyra host the American delegation for lunch"
+    ],
+    [
+     162,
+     "Hecate tells Calypso she once lived nearby as a nun"
+    ],
+    [
+     208,
+     "Christmas holidays: families gather, Igor introduces Lorena"
+    ]
+   ]
+  },
+  {
+   "id": "dorset",
+   "name": "Lestrange castle, Dorset",
+   "kind": "old Norman castle with a House-elf farm village",
+   "cat": "house",
+   "region": "Dorset",
+   "lat": 50.75,
+   "lon": -2.35,
+   "cert": "region",
+   "desc": "An old Norman castle where the Lestranges were established in the times of William the Conqueror, with a small House-elf village in the valley that farms cows and sheep and makes cheese and ale. Lyra has it renovated with see-through walls and heating drawn from deep earth; during the first visit Helen Burke, Rodolphus's former lover, ambushes Hermione in the woods and Viktor stops her. Later Hermione makes wands here from the local wood.",
+   "owners": [
+    "lyra"
+   ],
+   "residents": [],
+   "how": "Lestrange inheritance (Lyra)",
+   "where_quote": "two magical doors – one leading to the estate in Dorset, and the other to the estate in France",
+   "where_ch": 76,
+   "chapters": [
+    76,
+    101,
+    102,
+    103,
+    104,
+    198
+   ],
+   "events": [
+    [
+     101,
+     "Renovation finished; lunch from the estate's own farm"
+    ],
+    [
+     101,
+     "Helen Burke ambushes Hermione; Viktor subdues her"
+    ],
+    [
+     103,
+     "The children stay here with their grandparents"
+    ],
+    [
+     198,
+     "Hermione works through her wand orders here"
+    ]
+   ]
+  },
+  {
+   "id": "manor",
+   "name": "Malfoy Manor",
+   "kind": "manor house",
+   "cat": "family",
+   "region": "(Wiltshire in the original books)",
+   "lat": 51.35,
+   "lon": -1.95,
+   "cert": "canon",
+   "desc": "The Malfoy family home where Lyra grew up, and where during the war she refused to identify the captured Harry. Death Eaters filled it after Voldemort's return, so Lyra refuses to live there after marrying. Later Harry transfigures a training village on its outskirts, and its front door is linked to the family's front door.",
+   "owners": [
+    "lucius",
+    "narcissa"
+   ],
+   "residents": [
+    "lucius",
+    "narcissa"
+   ],
+   "how": "Malfoy ancestral home; Lyra is the heir",
+   "where_quote": "",
+   "where_ch": 0,
+   "chapters": [
+    2,
+    4,
+    7,
+    15,
+    25,
+    70,
+    73,
+    105
+   ],
+   "events": [
+    [
+     4,
+     "Lyra refuses to identify the captured Harry"
+    ],
+    [
+     25,
+     "Lyra refuses to live there after her marriage"
+    ],
+    [
+     70,
+     "Harry builds a training village on the outskirts"
+    ],
+    [
+     105,
+     "Front door linked to the family's front door"
+    ]
+   ]
+  },
+  {
+   "id": "godric",
+   "name": "Potter house ruins, Godric's Hollow",
+   "kind": "ruined house in a magical village",
+   "cat": "house",
+   "region": "(West Country in the original books)",
+   "lat": 50.95,
+   "lon": -3.1,
+   "cert": "canon",
+   "desc": "The ruins of Harry's parents' house, kept as a memorial in the magical village of Godric's Hollow, which Harry owns. Lyra plans to rebuild it so the family can stay in touch with the community there. No scene takes place there; in ch137 it is still only going to be added to the estate.",
+   "owners": [
+    "harry"
+   ],
+   "residents": [],
+   "how": "Potter inheritance",
+   "where_quote": "",
+   "where_ch": 0,
+   "chapters": [
+    103,
+    104,
+    106,
+    137
+   ],
+   "events": [
+    [
+     104,
+     "Lyra plans to rebuild the ruins and reconnect"
+    ],
+    [
+     137,
+     "Hecate notes it will soon join the estate"
+    ]
+   ]
+  },
+  {
+   "id": "burrow",
+   "name": "The Burrow",
+   "kind": "Weasley family home",
+   "cat": "family",
+   "region": "(Devon in the original books)",
+   "lat": 50.75,
+   "lon": -3.28,
+   "cert": "canon",
+   "desc": "The Weasley family home. The Weasleys gather here to mourn Ron after his death, and Ron had left his owl Pigwidgeon here during the war. In ch105 Lyra links its front door to the family's front-door network.",
+   "owners": [
+    "arthur",
+    "molly"
+   ],
+   "residents": [
+    "arthur",
+    "molly"
+   ],
+   "how": "Weasley family home",
+   "where_quote": "",
+   "where_ch": 0,
+   "chapters": [
+    39,
+    57,
+    104,
+    105,
+    111
+   ],
+   "events": [
+    [
+     39,
+     "The Weasleys mourn Ron"
+    ],
+    [
+     105,
+     "Front door linked to the Malfoy-Potter front door"
+    ]
+   ]
+  },
+  {
+   "id": "hogwarts",
+   "name": "Hogwarts",
+   "kind": "castle school",
+   "cat": "public",
+   "region": "Scottish Highlands (unplottable)",
+   "lat": 56.82,
+   "lon": -5.1,
+   "cert": "region",
+   "desc": "The castle school by the Black Lake, with the Forbidden Forest beside it. Harry and Lyra reconcile by the lake after the final battle, the four clear an acromantula colony from the forest, and later their children study here. Igor and Lorena get a staff apartment in a faculty tower and link it to their Highlands castle.",
+   "owners": [],
+   "residents": [
+    "mcgonagall",
+    "jamesmp",
+    "lilyk",
+    "lucia",
+    "igor",
+    "lorena"
+   ],
+   "how": "School; Headmistress McGonagall",
+   "where_quote": "the snowed down hill and forest of Scottish Highlands, overlooking the Black Lake, with Hogwarts castle in the distance",
+   "where_ch": 113,
+   "chapters": [
+    16,
+    20,
+    71,
+    183,
+    191,
+    204,
+    212,
+    216
+   ],
+   "events": [
+    [
+     20,
+     "Harry and Lyra make peace by the lake"
+    ],
+    [
+     71,
+     "Acromantula colony destroyed in the Forbidden Forest"
+    ],
+    [
+     204,
+     "Lucia catches the Snitch; Igor asks Lorena out"
+    ],
+    [
+     216,
+     "Igor links their tower room to the Highlands castle"
+    ]
+   ]
+  },
+  {
+   "id": "highlands",
+   "name": "Highlands castle and forest",
+   "kind": "castle on a hill with about 400 km² of forest",
+   "cat": "house",
+   "region": "Scottish Highlands, across the Black Lake from Hogwarts",
+   "lat": 56.86,
+   "lon": -5.02,
+   "cert": "region",
+   "desc": "Crown land in the Highlands, about five times the Hogwarts area, that Harry claims for the House by right of conquest and folds out of the muggle world. On a hill across the lake from Hogwarts he rebuilds an ancient ruin into a castle and finds veins of gold and silver below. Igor and Lorena retreat here, marry, and receive it as their own sacred place with the gold as dowry.",
+   "owners": [
+    "igor",
+    "lorena"
+   ],
+   "residents": [
+    "igor",
+    "lorena"
+   ],
+   "how": "Claimed for the House by Harry (ch108); given to Igor and Lorena (ch215)",
+   "where_quote": "There’s a hill overlooking the Black Lake, on the opposite side of the Hogwarts castle, and the land connects to Hogsmeade",
+   "where_ch": 108,
+   "chapters": [
+    108,
+    113,
+    134,
+    198,
+    209,
+    211,
+    215,
+    216
+   ],
+   "events": [
+    [
+     108,
+     "Harry claims the land, rebuilds the castle, finds gold"
+    ],
+    [
+     113,
+     "Calypso sees and plays in snow for the first time"
+    ],
+    [
+     211,
+     "Igor and Lorena retreat here after the mess"
+    ],
+    [
+     215,
+     "Lyra gives the castle and forest to Igor and Lorena"
+    ]
+   ]
+  },
+  {
+   "id": "hogsmeade",
+   "name": "Malfoy-Potter house, Hogsmeade",
+   "kind": "rebuilt cottage with an oriental interior",
+   "cat": "house",
+   "region": "outskirts of Hogsmeade",
+   "lat": 56.8,
+   "lon": -5.16,
+   "cert": "region",
+   "desc": "An abandoned cottage on the outskirts of Hogsmeade that Aberforth finds and Harry buys for 20,000 Galleons, meant for when the children go to Hogwarts. Harry rebuilds it, Calypso and Hecate furnish it in a lavish oriental style with real gold, and it is made unplottable and linked to the rest of the estate. Enlarged with space magic, it becomes the family's main gathering house, full of guests at Christmas.",
+   "owners": [
+    "harry"
+   ],
+   "residents": [
+    "harry",
+    "lyra",
+    "hermione",
+    "viktor",
+    "calypso",
+    "hecate",
+    "lucia",
+    "lilyk",
+    "jamesmp",
+    "igor"
+   ],
+   "how": "Bought by Harry from the late owner's daughter (ch123)",
+   "where_quote": "It’s an abandoned cottage on the outskirts of Hogsmeade",
+   "where_ch": 123,
+   "chapters": [
+    123,
+    124,
+    131,
+    188,
+    197,
+    201,
+    206,
+    219
+   ],
+   "events": [
+    [
+     123,
+     "Harry buys and rebuilds it; goddesses decorate it"
+    ],
+    [
+     131,
+     "Hecate answers little Lily's questions"
+    ],
+    [
+     201,
+     "Christmas gathering in the vastly enlarged house"
+    ],
+    [
+     219,
+     "James and Lily bring Amy to meet Calypso"
+    ]
+   ]
+  },
+  {
+   "id": "hogshead",
+   "name": "Hog's Head",
+   "kind": "inn",
+   "cat": "public",
+   "region": "Hogsmeade",
+   "lat": 56.803,
+   "lon": -5.155,
+   "cert": "region",
+   "desc": "Aberforth Dumbledore's inn in Hogsmeade. The four ask Aberforth to help them buy land before the expected lockdown, and later Harry introduces Calypso and Hecate to him there before he shows them the cottage for sale. Lucia and Vasili choose it for their second date.",
+   "owners": [
+    "aberforth"
+   ],
+   "residents": [
+    "aberforth"
+   ],
+   "how": "Aberforth's inn",
+   "where_quote": "Still interested in a house here in Hogsmeade?",
+   "where_ch": 123,
+   "chapters": [
+    106,
+    123,
+    134,
+    213
+   ],
+   "events": [
+    [
+     106,
+     "The four recruit Aberforth for their land plan"
+    ],
+    [
+     123,
+     "Aberforth meets Calypso and Hecate, offers a cottage"
+    ],
+    [
+     213,
+     "Lucia and Vasili set their second date here"
+    ]
+   ]
+  },
+  {
+   "id": "krum",
+   "name": "Krum estate",
+   "kind": "mansion",
+   "cat": "family",
+   "region": "Bulgaria",
+   "lat": 42.7,
+   "lon": 25.3,
+   "cert": "region",
+   "desc": "The mansion of Viktor's parents, Sasha and Galina, in Bulgaria. Lyra links its front door to the family's front door, her longest bridge so far, with Sasha and Galina invoking magic on their side as a beacon. The younger children stay here with Calypso and Hecate during the summer holidays.",
+   "owners": [
+    "sasha",
+    "galina"
+   ],
+   "residents": [
+    "sasha",
+    "galina"
+   ],
+   "how": "Viktor's parents' home",
+   "where_quote": "The little ones are with Sasha and Galina in Bulgaria",
+   "where_ch": 198,
+   "chapters": [
+    21,
+    100,
+    104,
+    105,
+    111,
+    198
+   ],
+   "events": [
+    [
+     105,
+     "Door linked with the help of Sasha and Galina"
+    ],
+    [
+     198,
+     "The little ones stay here with Calypso and Hecate"
+    ]
+   ]
+  },
+  {
+   "id": "ogygia",
+   "name": "Ogygia",
+   "kind": "enchanted island",
+   "cat": "divine",
+   "region": "near Malta (2100 km from London)",
+   "lat": 36.05,
+   "lon": 14.25,
+   "cert": "region",
+   "desc": "Calypso's island 'close to Malta', which she hid with folded space after it was abandoned, living alone there for millennia after Hecate's curse; Odysseus stayed with her here. Hermione spots it on her map of unplottable sites, the family visits and adopts Calypso, and it is linked by a permanent door as one of their homes and their Mediterranean resort.",
+   "owners": [
+    "calypso"
+   ],
+   "residents": [
+    "calypso"
+   ],
+   "how": "Calypso's home island since her youth",
+   "where_quote": "However, there’s something interesting close to Malta",
+   "where_ch": 111,
+   "chapters": [
+    111,
+    115,
+    145,
+    152,
+    171,
+    174,
+    189,
+    212
+   ],
+   "events": [
+    [
+     111,
+     "The family finds Calypso and takes her into the House"
+    ],
+    [
+     115,
+     "Calypso tells of Odysseus and their children"
+    ],
+    [
+     174,
+     "Hecate and Calypso on the beach before Hecate leaves"
+    ],
+    [
+     189,
+     "The two goddesses watch the Milky Way"
+    ]
+   ]
+  },
+  {
+   "id": "siberia",
+   "name": "Hecate's Siberian domain",
+   "kind": "folded-out wilderness the size of the continental USA, with her cabin",
+   "cat": "divine",
+   "region": "Siberia",
+   "lat": 63,
+   "lon": 100,
+   "cert": "region",
+   "desc": "Hecate's ancient homeland: a part of Siberia the size of the continental USA that she folded out of the world when she became immortal. In it stands her small cabin, her 'girl cave', where she slept, bathed and brought lovers. She shows it to Harry and Lyra, who decide it stays her private sacred place, entered only by her invitation and never linked to the estate.",
+   "owners": [
+    "hecate"
+   ],
+   "residents": [
+    "hecate"
+   ],
+   "how": "Claimed and folded out by Hecate after she became immortal",
+   "where_quote": "It’s my ancient homeland, parts of Siberia I folded out, and nobody could access for millennia",
+   "where_ch": 143,
+   "chapters": [
+    119,
+    120,
+    134,
+    143,
+    146,
+    153,
+    173,
+    215
+   ],
+   "events": [
+    [
+     119,
+     "Hecate's childhood among the wolves in Siberia"
+    ],
+    [
+     143,
+     "Hecate shows Harry and Lyra her cabin and forest"
+    ],
+    [
+     173,
+     "Hecate wakes in her cabin, her body re-formed"
+    ]
+   ]
+  },
+  {
+   "id": "delos",
+   "name": "Delos",
+   "kind": "sacred island",
+   "cat": "story",
+   "region": "Cyclades, Greece",
+   "lat": 37.4,
+   "lon": 25.27,
+   "cert": "exact",
+   "desc": "A Greek island a short jump from Ogygia. Igor picks magical yellow flowers here while teaching Lorena space magic, and gives them to Calypso as a wreath with his apology.",
+   "owners": [],
+   "residents": [],
+   "how": "",
+   "where_quote": "On Delos, of course",
+   "where_ch": 212,
+   "chapters": [
+    212
+   ],
+   "events": [
+    [
+     212,
+     "Igor picks flowers for Calypso's apology wreath"
+    ]
+   ]
+  },
+  {
+   "id": "stpons",
+   "name": "Abbey of Saint-Pons de Gémenos",
+   "kind": "Cistercian abbey (ruins today)",
+   "cat": "story",
+   "region": "Gémenos, Provence",
+   "lat": 43.3,
+   "lon": 5.63,
+   "cert": "exact",
+   "desc": "A Cistercian abbey a few miles west of the Château, in a cold mountain valley. Hecate tells Calypso she once lived here as Sister Agathe under a vow of silence, and met Philemon in a new body as the abbey's Pater Immediatus.",
+   "owners": [],
+   "residents": [
+    "hecate"
+   ],
+   "how": "",
+   "where_quote": "a few miles to the West, in the Abbey of Saint-Pons de Gémenos",
+   "where_ch": 162,
+   "chapters": [
+    162
+   ],
+   "events": [
+    [
+     162,
+     "Hecate recalls life here as Sister Agathe"
+    ]
+   ]
+  },
+  {
+   "id": "thoronet",
+   "name": "Abbaye du Thoronet",
+   "kind": "Cistercian abbey",
+   "cat": "story",
+   "region": "Var, Provence",
+   "lat": 43.46,
+   "lon": 6.3,
+   "cert": "exact",
+   "desc": "A Cistercian abbey two days' ride from Saint-Pons. In Hecate's story, Philemon, reborn, was stationed here as Pater Immediatus and blessed her once a year.",
+   "owners": [],
+   "residents": [
+    "philemon"
+   ],
+   "how": "",
+   "where_quote": "stationed in Abbaye du Thoronet, two days ride from our Abbey",
+   "where_ch": 162,
+   "chapters": [
+    162
+   ],
+   "events": [
+    [
+     162,
+     "Philemon, reborn, serves here as Pater Immediatus"
+    ]
+   ]
+  },
+  {
+   "id": "ithaca",
+   "name": "Ithaca",
+   "kind": "island",
+   "cat": "story",
+   "region": "Ionian Sea, Greece",
+   "lat": 38.37,
+   "lon": 20.72,
+   "cert": "exact",
+   "desc": "Odysseus's home island, where his wife and grown son waited. Calypso tells how she finally transported him back here, without telling him she was pregnant again. Mentioned only in her story; no scene is set there.",
+   "owners": [],
+   "residents": [
+    "odysseus"
+   ],
+   "how": "",
+   "where_quote": "he had a wife and a grown up son in Ithaca",
+   "where_ch": 115,
+   "chapters": [
+    115
+   ],
+   "events": [
+    [
+     115,
+     "Calypso sends Odysseus home here"
+    ]
+   ]
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "kind": "island",
+   "cat": "story",
+   "region": "Greece",
+   "lat": 35.24,
+   "lon": 24.8,
+   "cert": "exact",
+   "desc": "Where Philemon fled by the first boat after the scandal on Ogygia, and where he later died when a building collapsed in an earthquake. Known only from his recollections in heaven.",
+   "owners": [],
+   "residents": [
+    "philemon"
+   ],
+   "how": "",
+   "where_quote": "I made a run for it and escaped for Crete on the first boat",
+   "where_ch": 161,
+   "chapters": [
+    161,
+    166
+   ],
+   "events": [
+    [
+     161,
+     "Philemon flees here from Ogygia"
+    ],
+    [
+     166,
+     "Philemon dies in an earthquake here"
+    ]
+   ]
+  },
+  {
+   "id": "pataliputra",
+   "name": "Pataliputra",
+   "kind": "ancient city",
+   "cat": "story",
+   "region": "Bihar, India (modern Patna)",
+   "lat": 25.61,
+   "lon": 85.14,
+   "cert": "exact",
+   "desc": "Hecate comes down from the southern Himalayan slopes along the Gandaki river and joins a Vedic agnihotra fire ritual, chanting in her mother tongue. The brahmana sends her to the Buddha in Rajagriha, and she leaves Pataliputra in a burst of light after blessing the crowd.",
+   "owners": [],
+   "residents": [],
+   "how": "",
+   "where_quote": "she bade them farewell and departed from Pataliputra in a spectacular enough way",
+   "where_ch": 172,
+   "chapters": [
+    171,
+    172
+   ],
+   "events": [
+    [
+     171,
+     "Hecate joins the agnihotra and chants the Vedas"
+    ],
+    [
+     172,
+     "She blesses the crowd and departs in light"
+    ]
+   ]
+  },
+  {
+   "id": "rajagriha",
+   "name": "Rajagriha",
+   "kind": "ancient city",
+   "cat": "story",
+   "region": "Bihar, India",
+   "lat": 25.03,
+   "lon": 85.42,
+   "cert": "exact",
+   "desc": "The city where Shakyamuni, the Buddha, was teaching. Hecate joins his audience and asks him about transcendence of the elements and enlightenment; afterwards he tells his disciple Śāriputra that she is an ancient goddess to be met with humility.",
+   "owners": [],
+   "residents": [],
+   "how": "",
+   "where_quote": "the Buddha, down south in Rajagriha",
+   "where_ch": 171,
+   "chapters": [
+    162,
+    171,
+    172,
+    175
+   ],
+   "events": [
+    [
+     172,
+     "Hecate listens to the Buddha teaching"
+    ],
+    [
+     175,
+     "The Buddha tells Śāriputra about her"
+    ]
+   ]
+  }
+ ],
+ "portals": [
+  [
+   "grimmauld",
+   "ministry",
+   25
+  ],
+  [
+   "grimmauld",
+   "dorset",
+   76
+  ],
+  [
+   "grimmauld",
+   "chateau",
+   76
+  ],
+  [
+   "dorset",
+   "chateau",
+   76
+  ],
+  [
+   "dorset",
+   "ministry",
+   103
+  ],
+  [
+   "chateau",
+   "ministry",
+   103
+  ],
+  [
+   "grimmauld",
+   "manor",
+   105
+  ],
+  [
+   "grimmauld",
+   "burrow",
+   105
+  ],
+  [
+   "grimmauld",
+   "krum",
+   105
+  ],
+  [
+   "grimmauld",
+   "ogygia",
+   111
+  ],
+  [
+   "grimmauld",
+   "highlands",
+   113
+  ],
+  [
+   "hogsmeade",
+   "grimmauld",
+   123
+  ],
+  [
+   "hogsmeade",
+   "highlands",
+   201
+  ],
+  [
+   "hogsmeade",
+   "ogygia",
+   204
+  ],
+  [
+   "highlands",
+   "hogwarts",
+   216
+  ]
+ ],
+ "notes": [
+  "Portals ch76: the ring hub is the 'work room' in their home (12 Grimmauld Place, whose room was merged with the Ministry office in ch25), not the Ministry itself; so the draft's ministry–dorset/ministry–chateau links for ch76 became grimmauld–dorset/grimmauld–chateau. Ch103 adds that every estate has a room with doors 'to all of them, and to work', hence dorset–ministry and chateau–ministry at ch103.",
+  "Portals ch105: Lucius advises binding the external links to the front door, connected 'to all the front doors in all your mansions'; the doors to Malfoy Manor, the Burrow and the Krum estate thus open from whichever home they are in. Listed from grimmauld (their London home) as the representative endpoint.",
+  "Highlands door: ch108 is an ad hoc portal Hermione opens 'inside their living room' (house not named); the permanent door 'that said Highlands' first appears in ch113, opened right after leaving the Minister, room not named. Listed as grimmauld–highlands ch113. Ch201/216 confirm the Highlands castle has doors to London and Hogsmeade.",
+  "Ogygia ch111: Calypso asks to 'link it up with a permanent spatial doorway'; the home end is not named (grimmauld assumed). Ch204: Igor says 'the actual long-distance portals are at my home', i.e. the Hogsmeade house, and takes Lorena to 'a cave with a beach' in the south of Greece (Ogygia implied) – hence hogsmeade–ogygia.",
+  "Hogsmeade house (ch123) is bought by Harry 'for when children go to school'; it is not a divine-only place, so cat changed from 'divine' to 'house'. Calypso and Hecate only decorated it. In ch131 Hecate is there with Lily Krum (Lucia's bedroom is there); 'mommy' making wands in Provence is Hermione (Lily's mother; 'daddy' = Viktor). In ch198 'she' making wands in Dorset is also Hermione (Viktor's wife).",
+  "Siberia: Harry and Lyra decide (ch143) NOT to link Hecate's domain to the estate; she opens portals to it herself. No portal listed.",
+  "Godric's Hollow is never visited and is still only planned to be added in ch137; no portal.",
+  "cert: the book places 12 Grimmauld Place ('our house in London', ch197; 'our sofa from London', ch108), the Ministry ('Ministry office in London', ch103) and, via Ollivander's 'here in London' (ch93, said at his Diagon Alley shop), Diagon Alley in London – set to 'region' (the exact points still come from canon). Malfoy Manor, the Burrow and Godric's Hollow are never located in the book (no Wiltshire/Devon/West Country) – kept 'canon'.",
+  "Hogwarts, Hogsmeade, the Hog's Head and the Highlands castle changed from 'fictional' to 'region': the book puts them in the Scottish Highlands (ch108, ch113); the points remain guesses.",
+  "Ogygia changed from 'exact' to 'region': the book says only 'close to Malta' and '2100 km from London' (ch111), though Calypso's registration says 'Ogygia, Greece' (ch113) and ch204 calls it south of Greece. The point is on Gozo.",
+  "Château Lestrange: kept 'exact', but it is derived from Hecate's remark that Saint-Pons is 'a few miles to the West' (ch162); the precise spot is approximate.",
+  "Lestrange estates 'how': ch50 says the Lestranges left Lyra everything in their will (they died in the final battle); ch75 adds she inherited her mother's (Black) blood and the Lestrange inheritance. The draft's 'through Lyra's mother's line' is only partly right.",
+  "Hogwarts owners: McGonagall moved from owners to residents (she is Headmistress, not owner).",
+  "Pataliputra: the agnihotra settlement in ch171 is not named there; ch172 says Hecate departed 'from Pataliputra' after blessing the crowd, so the scene is assumed to be there. Rajagriha's scene is ch172 (draft had only ch171, where it is just named).",
+  "Ithaca is only mentioned in Calypso's story (ch115), no scene; kept from the draft as a story place.",
+  "Residents of the family houses are approximate: the family moves freely between all connected properties ('all properties are connected via spatial corridors', ch197); Hermione 'mostly resided' in the south of France around ch101.",
+  "Considered but not added (no scene there): Durmstrang, Azkaban, Iceland (only proposed, ch105/113), Vladivostok, Hecate's other cottage (ch129), Circe's island (ch139), the Himalayas (only passed through in ch171)."
+ ]
+}

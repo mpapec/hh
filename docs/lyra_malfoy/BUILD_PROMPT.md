@@ -301,8 +301,31 @@ There is no JS runtime in the build environment. These checks were run in a real
 
 ### 7. Publish
 
-Copy `index.html` and `data.json` to `docs/lyra_malfoy/` in `mpapec/hh` and push to `master`. GitHub Pages serves it at https://mpapec.github.io/hh/lyra_malfoy/ about a minute later. Don't use Claude artifacts for hosting.
+Copy `index.html`, `data.json`, `places.json` and `mapdata.json` to `docs/lyra_malfoy/` in `mpapec/hh` and push to `master`. GitHub Pages serves it at https://mpapec.github.io/hh/lyra_malfoy/ about a minute later. Don't use Claude artifacts for hosting.
 
 ## Chapters section
 
 Below the Characters table, a section **Chapters** with the note "Short summaries, grouped by when they happen in the story; book order within each group. Tap a chapter number to see its network." It has one collapsed `<details>` per era (summary line: era name plus "N chapters" in --ink2, ▸/▾ marker, 48px tall). Inside, a list: per chapter a button "ch N" (bold, left column), the title in bold and the summary in --ink2 14px. Tapping "ch N" switches to the Network tab, sets the slider to N (fires its input event) and scrolls to the network. If the data has no summaries the section is removed.
+
+## Places tab (third tab)
+
+A place-oriented map of the whole book. Like the Family tree it ignores the chapter slider (setTab sets N=NCH for every tab except Network).
+
+**Data (two extra files beside index.html, both loaded only when the tab is first opened, `?v=` + the PV constant = sum of their byte sizes):**
+- `mapdata.json`: country outlines, ~150 KB. Made from Natural Earth via world-atlas `countries-50m.json` (public domain): decode TopoJSON arcs in Python, keep countries with any point in lon -25..110 / lat 12..78, keep only the outer ring of each polygon, drop small islands (area < 0.15 deg²) except in UK, Ireland, Malta, France, Greece, Bulgaria, Isle of Man; thin points (Manhattan step ≥ 0.03° for the UK, 0.005 Malta, 0.06–0.08 for the other key countries, 0.35 elsewhere); round to 1–2 decimals. Format: `[[name,[[ [x,y,x,y,…] ]…]]…]` (flat coordinate rings).
+- `places.json`: `{places:[…],portals:[[from,to,ch]…],notes:[…]}`. Each place: id, name, short (map label), kind, cat (house | family | divine | public | story), region, lat, lon (null = not on the map), cert (exact | region | canon | fictional), owners, residents (character ids), how, desc (2–3 sentences), where_quote + where_ch, chapters, events [[ch,text]…]; Hecate's domain also has `area` (circle radius in degrees, 13).
+- How it was made: a hand-written draft from a places study (owners, portal doors, locating quotes; Château Lestrange is "a few miles" east of the Abbey of Saint-Pons de Gémenos, ch 162; Ogygia is near Malta, 2100 km from London, ch 111), then one agent checked every entry against the text, wrote descriptions/quotes/events and added missed places. Files in `build/places/` (draft, agent brief inputs, shorts.json).
+
+**Drawing (d3-geo, no tiles):**
+- Two panels side by side (stacked under 1100px), each a `<figure class="mapbox">` with an uppercase caption: "Europe and the Mediterranean" (760×560, geoConicConformal, parallels 38/56, rotate -14, fitted to lon -10..30 / lat 33.6..60) and "Britain" (460×560, geoConicConformal, parallels 50/58, rotate 3, fitted to lon -8..1.8 / lat 49.9..58.8). Card beside them (the same .stage grid).
+- Land fill --bg3, borders --line; key countries slightly lighter.
+- British places appear in the Europe panel without labels, inside a dashed box "Britain: see map"; they're labelled in the Britain panel.
+- Places outside a panel (Hecate's domain, Rajagriha) become edge markers with a small arrow and a "→ name" label.
+- Pins: colour by cat (house = accent pink, family = --g2, divine = --g7, public = silver, story = --g8). cert exact = filled circle; region = filled circle with a soft 16px halo; canon = hollow dashed circle; fictional = hollow diamond. 22px invisible tap target.
+- Pins closer than 16px are fanned out in a 15px circle with a thin line back to the true spot.
+- Labels: greedy placement, priority house → divine → family → public → story, trying 12/26/44/66/92px offsets in 8 directions, avoiding pins, earlier labels, the caption and the edges; a leader line when the label is not adjacent. Labels are 12px Inter 600 with a background-coloured halo (paint-order stroke) and are tappable.
+- Portals: curved dashed silver lines (quadratic, bend 0.18) between places in the same panel; the selected place's doors become solid.
+- Key under the maps: the categories, the four certainty styles and "magic door".
+- Card (#pcard): name, kind · region, description, Owner (character buttons open the Family tree card), Lives or stays here, Magic doors to (place buttons, with chapter), Where (quote, chapter, certainty sentence), Key chapters (buttons that open the Network at that chapter), What happens here (events). Selecting a place dims pins not linked to it by a door when it has doors.
+- Places table under the map: Place, Kind, Owner, Where (+ "not on the map"), Chapters; rows open the card.
+- "Open places map as SVG" exports the Europe panel.
