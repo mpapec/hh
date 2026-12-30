@@ -227,7 +227,7 @@ td.num{font-variant-numeric:tabular-nums}
  </div>
 </main>
 
-<section class="band" style="padding-top:0">
+<section class="band" style="padding-top:0" id="charsec">
  <div class="wrap">
   <h2>Characters</h2>
   <div class="scroll">
@@ -324,7 +324,7 @@ $("key").innerHTML=Object.entries(G).filter(([k])=>usedGroups.includes(k)).map((
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Male</span>`+
  `<span><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/></svg>Other / unknown</span>`+
  `<span>Bigger name = more mentions</span>`;
-const setTab=t=>{tab=t;["net","tree","places"].forEach(k=>{$("t-"+k).setAttribute("aria-selected",t===k);$(k).style.display=t===k?(k==="net"?"":"block"):"none";});N=t==="net"?+$("ch").value:NCH;
+const setTab=t=>{tab=t;["net","tree","places"].forEach(k=>{$("t-"+k).setAttribute("aria-selected",t===k);$(k).style.display=t===k?(k==="net"?"":"block"):"none";});N=t==="net"?+$("ch").value:NCH;$("charsec").style.display=t==="places"?"none":"";
  // pause the layout while the network is hidden; on return, only finish whatever motion was left (no new kick)
  if(t!=="net"){sim.stop();update();if(t==="places")showPlaces();}else{fit();update();if(sim.alpha()>sim.alphaMin())sim.restart();}};
 $("t-net").onclick=()=>setTab("net"); $("t-tree").onclick=()=>setTab("tree"); $("t-places").onclick=()=>setTab("places");

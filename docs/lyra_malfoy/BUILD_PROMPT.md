@@ -329,3 +329,4 @@ A place-oriented map of the whole book. Like the Family tree it ignores the chap
 - Card (#pcard): name, kind · region, description, Owner (character buttons open the Family tree card), Lives or stays here, Magic doors to (place buttons, with chapter), Where (quote, chapter, certainty sentence), Key chapters (buttons that open the Network at that chapter), What happens here (events). Selecting a place dims pins not linked to it by a door when it has doors.
 - Places table under the map: Place, Kind, Owner, Where (+ "not on the map"), Chapters; rows open the card.
 - "Open places map as SVG" exports the Europe panel.
+- The Characters table section (`#charsec`) is hidden while the Places tab is open; the Chapters section stays.
