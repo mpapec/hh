@@ -672,7 +672,7 @@ const detailProj=c=>{const p=d3.geoStereographic().rotate([-c.lon,-c.lat]).scale
 const hMin=()=>150/111/2*DH/DW, hMax=32;
 function drawPlaces(){
  // drawing units follow the real width, so text stays readable on a phone
- const bw=$("msvg-gb").parentNode.clientWidth||760; DW=Math.round(Math.max(400,Math.min(900,bw))); DH=Math.round(DW*(bw<700?1:0.62));
+ const bw=$("msvg-gb").parentNode.clientWidth||760; DW=Math.round(Math.max(400,Math.min(900,bw))); DH=Math.round(DW*(bw<700?1.33:0.83));
  const keep=OV&&OV.c?{...OV.c}:null;
  const coarse=landGeo(PL.land), fine=landGeo(PL.fine), fn=new Set(PL.fine.map(f=>f[0]));
  PL.geoD={type:"FeatureCollection",features:coarse.features.filter(f=>!fn.has(f.properties.name)).concat(fine.features)};
