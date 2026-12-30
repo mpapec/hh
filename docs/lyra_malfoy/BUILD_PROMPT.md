@@ -333,3 +333,7 @@ A place-oriented map of the whole book. Like the Family tree it ignores the chap
 - Places table under the map: Place, Kind, Owner, Where (+ "not on the map"), Magic doors to, Chapters; rows open the card.
 - "Open places map as SVG" exports the current map view.
 - The Characters table section (`#charsec`) is hidden while the Places tab is open; the Chapters section stays.
+
+## Selecting never scrolls
+
+Tapping a network node, a tree box, a map pin or a row in either table selects it and updates the card, but the page does not scroll to the card. Only a jump to another tab scrolls: a person button on a place card (opens the Family tree card, `treeSelect(id,true)`) and a chapter button (opens the Network).

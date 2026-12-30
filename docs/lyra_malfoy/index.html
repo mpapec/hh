@@ -485,7 +485,8 @@ function card(){
   ${rel?`<ul>${rel}</ul>`:""}`;
 }
 // tree tab: tapping a box or a name in its card stays in the tree
-function treeSelect(id,always){sel=id;card();drawTree();if(always||matchMedia("(max-width:900px)").matches)$("tcard").scrollIntoView({behavior:"smooth",block:"start"});}
+// selecting never scrolls the page; only arriving from another tab (always=true) brings the card into view
+function treeSelect(id,always){sel=id;card();drawTree();if(always)$("tcard").scrollIntoView({behavior:"smooth",block:"start"});}
 $("tcard").addEventListener("click",ev=>{const b=ev.target.closest("button[data-id]");if(b)treeSelect(b.dataset.id);});
 $("card").addEventListener("click",ev=>{const b=ev.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;
  if(!nodeSel.data().some(d=>d.id===id)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=id;update();}else select(id);});
@@ -501,9 +502,9 @@ const sortBy=th=>{const k=th.dataset.k;sortDir=k===sortK?-sortDir:(k==="men"||k=
 document.querySelector("#tbl thead").addEventListener("click",ev=>{const th=ev.target.closest("th");if(th)sortBy(th);});
 document.querySelector("#tbl thead").addEventListener("keydown",ev=>{const th=ev.target.closest("th");if(th&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();sortBy(th);}});
 document.querySelector("#tbl tbody").addEventListener("click",ev=>{const tr=ev.target.closest("tr");if(!tr)return;
- if(tab==="tree"){treeSelect(tr.dataset.id,true);return;}
+ if(tab==="tree"){treeSelect(tr.dataset.id);return;}
  if(!nodeSel.data().some(d=>d.id===tr.dataset.id)){focus="all";$("focus").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));sel=tr.dataset.id;update();}else select(tr.dataset.id);
- $("card").scrollIntoView({behavior:"smooth",block:"start"});});
+ });
 
 sim.on("tick",()=>{
  // hidden (Family tree tab): width is 0, clamping would squeeze every node into one spot
@@ -819,7 +820,6 @@ function placeSelect(id,scroll){
   <dt>Where</dt><dd>${p.where_quote?`<span class="where">“${esc(p.where_quote)}”</span> <span class="rt">ch ${p.where_ch}</span><br>`:""}<span class="rt">${esc(CERT[p.cert]||"")}${p.lat==null?"; not on the map":""}</span></dd>
   ${(p.chapters||[]).length?`<dt>Key chapters</dt><dd>${p.chapters.map(c=>`<button data-ch="${c}" title="${esc(CH[c-1]||"")}">${c}</button>`).join(", ")}</dd>`:""}</dl>
   ${(p.events||[]).length?`<b>What happens here</b><ul class="ev">${p.events.map(e=>`<li>ch ${e[0]}: ${esc(e[1])}</li>`).join("")}</ul>`:""}`;
- if(scroll&&matchMedia("(max-width:900px)").matches)$("pcard").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 $("pcard").addEventListener("click",ev=>{
  const b=ev.target.closest("button");if(!b)return;
