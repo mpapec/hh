@@ -787,7 +787,7 @@ function placeKey(){
  $("pkey").innerHTML=cats.map(c=>`<span>${dot(PCAT[c][1],1)}${PCAT[c][0]}</span>`).join("")+
   `<span>${dot("var(--ink2)",1)}placed by the book</span><span><svg width="26" height="18" aria-hidden="true"><circle cx="13" cy="9" r="8" fill="var(--ink2)" fill-opacity=".2"/><circle cx="13" cy="9" r="5" fill="var(--ink2)"/></svg>region only</span>`+
   `<span>${dot("var(--ink2)",0,1)}position from the original books</span>`+(PL.places.some(p=>p.cert==="fictional")?`<span><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="var(--bg2)" stroke="var(--ink2)" stroke-width="2"/></svg>fictional, rough position</span>`:"")+
-  `<span><svg width="30" height="10" aria-hidden="true"><path d="M1,5H29" stroke="var(--silver)" stroke-width="1.6" stroke-dasharray="2 4"/></svg>magic door (portal)</span>`+
+  `<span><svg width="30" height="10" aria-hidden="true"><path d="M1,5H29" stroke="var(--silver)" stroke-width="1.6" stroke-dasharray="2 4"/></svg>magic door (portal)</span><span><svg width="30" height="10" aria-hidden="true"><path d="M1,5H29" stroke="var(--silver)" stroke-width="2.4"/></svg>doors of the selected place</span>`+
   `<span style="flex-basis:100%;height:0"></span>`+used.filter(k=>ICL[k]).map(k=>`<span>${ic(k)}${ICL[k]}</span>`).join("");
 }
 function placeTable(){

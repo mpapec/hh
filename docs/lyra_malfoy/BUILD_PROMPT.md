@@ -328,7 +328,7 @@ A place-oriented map of the whole book. Like the Family tree it ignores the chap
 - Pins closer than 22px are fanned out (13px apart for pairs, 16px for 3+) with a thin line back to the true spot.
 - Labels: greedy placement, priority house → divine → family → public → story, trying 15/30/48/70/96px offsets in 8 directions, avoiding pins, earlier labels, the caption and the edges; a leader line when the label is not adjacent. Labels are 12px Inter 600 with a background-coloured halo (paint-order stroke) and are tappable.
 - Portals: curved dashed silver lines (quadratic, bend 0.18) between places in the same panel; the selected place's doors become solid.
-- Key under the maps: the categories, the four certainty styles and "magic door".
+- Key under the map: the categories, the certainty styles, "magic door" (dotted) and "doors of the selected place" (solid, thick).
 - Card (#pcard): name, kind · region, description, then "Magic doors to:" (place buttons with chapter) right under it, then Owner (character buttons open the Family tree card), Lives or stays here, Where (quote, chapter, certainty sentence), Key chapters (buttons that open the Network at that chapter), What happens here (events). Selecting a place dims pins not linked to it by a door when it has doors.
 - Places table under the map: Place, Kind, Owner, Where (+ "not on the map"), Magic doors to, Chapters; rows open the card.
 - "Open places map as SVG" exports the current map view.
