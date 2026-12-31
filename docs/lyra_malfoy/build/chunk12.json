@@ -1,0 +1,603 @@
+{
+ "characters": [
+  {
+   "id": "mcgonagall",
+   "name": "Headmistress McGonagall",
+   "fate": "Grants the young gods married quarters; then seeks Calypso, is initiated at 80 and meets the Lord, who tells her 'Remember me'.",
+   "first_ch": 221,
+   "mentions_note": "major",
+   "age_statements": [
+    {
+     "ch": 224,
+     "text": "She was 80 years old.",
+     "age": "80"
+    }
+   ],
+   "quote": {
+    "ch": 225,
+    "text": "I thought I knew what power meant. And then I met Calypso"
+   }
+  },
+  {
+   "id": "jamesmp",
+   "name": "James Malfoy-Potter",
+   "fate": "Explains to McGonagall why the four became gods; gets married quarters at Hogwarts and shares Dorset castle with Amy and Michael.",
+   "first_ch": 221,
+   "mentions_note": "major"
+  },
+  {
+   "id": "lilyk",
+   "name": "Lily Krum",
+   "fate": "Explains the group's bond to McGonagall; receives spiritual initiation with James and Amy.",
+   "first_ch": 221,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lucia",
+   "name": "Lucia Malfoy-Potter",
+   "fate": "Settles with Vasili in a castle at Loch Lomond that Hecate decorated; meditates on Vishnu, Calypso and Hecate.",
+   "first_ch": 221,
+   "mentions_note": "major"
+  },
+  {
+   "id": "vasili",
+   "name": "Vasili Dolohov",
+   "fate": "Made a god at the Lord's request; after initiation prays to Calypso as his God.",
+   "first_ch": 221,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "igor",
+   "name": "Igor Krum",
+   "fate": "Admits to McGonagall the spatial link from their Hogwarts room; initiated after Amy and Michael.",
+   "first_ch": 221,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lorena",
+   "name": "Lorena Huxley",
+   "fate": "Confident and joyful after her healing; initiated with Igor.",
+   "first_ch": 221,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "amy",
+   "name": "Amanda Nott",
+   "fate": "Greeted by God as His daughter and initiated; respected by the other children; moving into Dorset castle with Michael.",
+   "first_ch": 221,
+   "mentions_note": "major",
+   "aliases": [
+    "Amy"
+   ],
+   "quote": {
+    "ch": 223,
+    "text": "What have I ever done to deserve this?"
+   }
+  },
+  {
+   "id": "michael",
+   "name": "Michael Weasley",
+   "fate": "Initiated by Calypso so as not to fall behind Amy; lives with her in Dorset castle.",
+   "first_ch": 221,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "calypso",
+   "name": "Calypso Malfoy-Potter",
+   "fate": "Transforms and initiates the children, then initiates McGonagall and teleports her back through the Hogwarts wards.",
+   "first_ch": 221,
+   "mentions_note": "major"
+  },
+  {
+   "id": "hecate",
+   "name": "Hecate Malfoy-Potter",
+   "fate": "Builds the interior of Lucia and Vasili's Loch Lomond castle; teaches McGonagall how to meditate.",
+   "first_ch": 222,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "vishnu",
+   "name": "Lord Vishnu",
+   "fate": "Calls Amy His daughter; appears to McGonagall: 'Remember me'.",
+   "first_ch": 221,
+   "mentions_note": "minor",
+   "aliases": [
+    "God",
+    "the Lord",
+    "the Presence"
+   ]
+  },
+  {
+   "id": "lyra",
+   "name": "Lyra Malfoy-Potter",
+   "fate": "Rebuilds a Loch Lomond castle with Harry and Hecate for Lucia and Vasili.",
+   "first_ch": 222,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "harry",
+   "name": "Harry Malfoy-Potter",
+   "fate": "Restores the Loch Lomond castle, makes two tons of gold and binds the castle to Hogsmeade, London and Provence.",
+   "first_ch": 222,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "daphne",
+   "name": "Daphne Greengrass",
+   "fate": "Pleased that her daughter Amy is treated with respect.",
+   "first_ch": 222,
+   "mentions_note": "minor",
+   "aliases": [
+    "Daphne Nott"
+   ]
+  },
+  {
+   "id": "theodore",
+   "name": "Theodore Nott",
+   "fate": "Learns from McGonagall why Amy is revered: 'adopted into royalty'.",
+   "first_ch": 222,
+   "mentions_note": "cameo",
+   "aliases": [
+    "Theodore"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Nott family",
+   "house": "Slytherin",
+   "role": "Amy's father, Daphne's husband; amazed at how the Malfoy-Potter circle treats his daughter.",
+   "quote": {
+    "ch": 222,
+    "text": "I guess our daughter is adopted into royalty now"
+   }
+  },
+  {
+   "id": "alice",
+   "name": "Alice Huxley",
+   "fate": "Freed from her mother's hold by Calypso; will marry Louis as soon as she is of age.",
+   "first_ch": 223,
+   "mentions_note": "minor",
+   "age_statements": [
+    {
+     "ch": 223,
+     "text": "she will be of age in a week",
+     "age": "~17"
+    }
+   ]
+  },
+  {
+   "id": "louis",
+   "name": "Louis Weasley",
+   "fate": "Lives with Alice at the Highlands castle; already of age.",
+   "first_ch": 223,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "teddy",
+   "name": "Teddy",
+   "fate": "Married to Victoire; living in a cottage on the Provence estate.",
+   "first_ch": 222,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "victoire",
+   "name": "Victoire",
+   "fate": "Married to Teddy; living in a cottage on the Provence estate.",
+   "first_ch": 222,
+   "mentions_note": "cameo"
+  }
+ ],
+ "relationships": [
+  {
+   "a": "jamesmp",
+   "b": "mcgonagall",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "mentor",
+     "note": "Explains their transformation; given married quarters"
+    }
+   ]
+  },
+  {
+   "a": "lucia",
+   "b": "mcgonagall",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "mentor",
+     "note": "Lucia explains feeling left behind; accommodations granted"
+    }
+   ]
+  },
+  {
+   "a": "mcgonagall",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "mentor",
+     "note": "Praises him for following Lucia into transformation"
+    }
+   ]
+  },
+  {
+   "a": "igor",
+   "b": "mcgonagall",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "mentor",
+     "note": "Admits the spatial link from his Hogwarts room"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "jamesmp",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "mentor",
+     "note": "Transforms him and gives him spiritual initiation"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "lilyk",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "mentor",
+     "note": "Transforms her and gives her spiritual initiation"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "mentor",
+     "note": "Transforms him at God's word"
+    },
+    {
+     "ch": 223,
+     "type": "mentor",
+     "note": "Vasili prays to Calypso as his God"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "calypso",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "mentor",
+     "note": "Guides Amy through spiritual initiation"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "vishnu",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "mentor",
+     "note": "God greets Amy as His own daughter"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "michael",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "mentor",
+     "note": "Tests his seriousness and initiates him"
+    }
+   ]
+  },
+  {
+   "a": "lucia",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "love",
+     "note": "Married; followed each other into transformation"
+    },
+    {
+     "ch": 223,
+     "type": "love",
+     "note": "Settled in their Loch Lomond castle"
+    }
+   ]
+  },
+  {
+   "a": "jamesmp",
+   "b": "lilyk",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "love",
+     "note": "Inseparable married couple"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "michael",
+   "stages": [
+    {
+     "ch": 221,
+     "type": "love",
+     "note": "Betrothed; he follows her into initiation"
+    },
+    {
+     "ch": 223,
+     "type": "love",
+     "note": "Share an apartment in Dorset castle"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "jamesmp",
+   "stages": [
+    {
+     "ch": 222,
+     "type": "friend",
+     "note": "Amy and Michael will live with James and Lily"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "lilyk",
+   "stages": [
+    {
+     "ch": 223,
+     "type": "friend",
+     "note": "Amy loves James and Lily for pampering them"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "hecate",
+   "stages": [
+    {
+     "ch": 222,
+     "type": "family",
+     "note": "Rebuild the Loch Lomond castle together"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 223,
+     "type": "family",
+     "note": "Hecate's castle feels made of her love"
+    }
+   ]
+  },
+  {
+   "a": "lucia",
+   "b": "vishnu",
+   "stages": [
+    {
+     "ch": 223,
+     "type": "mentor",
+     "note": "Lucia meditates on Vishnu, Calypso and Hecate"
+    }
+   ]
+  },
+  {
+   "a": "daphne",
+   "b": "mcgonagall",
+   "stages": [
+    {
+     "ch": 222,
+     "type": "friend",
+     "note": "McGonagall explains Amy's spiritual standing"
+    }
+   ]
+  },
+  {
+   "a": "mcgonagall",
+   "b": "theodore",
+   "stages": [
+    {
+     "ch": 222,
+     "type": "friend",
+     "note": "McGonagall explains Amy's spiritual standing"
+    }
+   ]
+  },
+  {
+   "a": "daphne",
+   "b": "theodore",
+   "stages": [
+    {
+     "ch": 222,
+     "type": "love",
+     "note": "Married; Amy's parents"
+    }
+   ]
+  },
+  {
+   "a": "teddy",
+   "b": "victoire",
+   "stages": [
+    {
+     "ch": 222,
+     "type": "love",
+     "note": "Married; live in a cottage in Provence"
+    }
+   ]
+  },
+  {
+   "a": "alice",
+   "b": "louis",
+   "stages": [
+    {
+     "ch": 223,
+     "type": "love",
+     "note": "To marry as soon as she is of age"
+    }
+   ]
+  },
+  {
+   "a": "alice",
+   "b": "calypso",
+   "stages": [
+    {
+     "ch": 223,
+     "type": "mentor",
+     "note": "Calypso healed the damage from her mother"
+    }
+   ]
+  },
+  {
+   "a": "alice",
+   "b": "vishnu",
+   "stages": [
+    {
+     "ch": 223,
+     "type": "mentor",
+     "note": "Alice worships Vishnu, who saved her"
+    }
+   ]
+  },
+  {
+   "a": "alice",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 223,
+     "type": "friend",
+     "note": "Alice adores Igor and Lorena"
+    }
+   ]
+  },
+  {
+   "a": "alice",
+   "b": "lorena",
+   "stages": [
+    {
+     "ch": 223,
+     "type": "family",
+     "note": "Proud of her transformed baby sister"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "mcgonagall",
+   "stages": [
+    {
+     "ch": 224,
+     "type": "mentor",
+     "note": "Calypso embraces and initiates Minerva"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "mcgonagall",
+   "stages": [
+    {
+     "ch": 225,
+     "type": "friend",
+     "note": "Lyra congratulates her and shows her the door"
+    }
+   ]
+  },
+  {
+   "a": "hecate",
+   "b": "mcgonagall",
+   "stages": [
+    {
+     "ch": 225,
+     "type": "mentor",
+     "note": "Hecate teaches her how to meditate"
+    }
+   ]
+  },
+  {
+   "a": "mcgonagall",
+   "b": "vishnu",
+   "stages": [
+    {
+     "ch": 225,
+     "type": "mentor",
+     "note": "The Lord appears to her: 'Remember me'"
+    }
+   ]
+  },
+  {
+   "a": "calypso",
+   "b": "hecate",
+   "stages": [
+    {
+     "ch": 225,
+     "type": "love",
+     "note": "Calypso introduces Hecate as her wife"
+    }
+   ]
+  }
+ ],
+ "family": [
+  {
+   "kind": "parent",
+   "a": "theodore",
+   "b": "amy",
+   "note": "Theodore is Amy's father",
+   "ch": 222
+  },
+  {
+   "kind": "spouse",
+   "a": "daphne",
+   "b": "theodore",
+   "note": "Daphne and Theodore Nott are married",
+   "ch": 222
+  },
+  {
+   "kind": "spouse",
+   "a": "teddy",
+   "b": "victoire",
+   "note": "Teddy and Victoire are married",
+   "ch": 222
+  }
+ ],
+ "story_time": [
+  {
+   "ch": 221,
+   "when": "years later (after the transformations, Hogwarts)"
+  },
+  {
+   "ch": 222,
+   "when": "years later"
+  },
+  {
+   "ch": 223,
+   "when": "years later (summer before Alice's 7th year)"
+  },
+  {
+   "ch": 224,
+   "when": "years later (summer holidays)"
+  },
+  {
+   "ch": 225,
+   "when": "years later (summer holidays)"
+  }
+ ]
+}

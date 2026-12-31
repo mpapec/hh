@@ -167,7 +167,9 @@
     "hermione",
     "lyra",
     "calypso",
-    "hecate"
+    "hecate",
+    "teddy",
+    "victoire"
    ],
    "how": "Lestrange inheritance: the Lestranges left Lyra everything in their will",
    "where_quote": "Not exactly here; a few miles to the West, in the Abbey of Saint-Pons de Gémenos",
@@ -180,7 +182,8 @@
     131,
     162,
     208,
-    215
+    215,
+    222
    ],
    "events": [
     [
@@ -198,6 +201,10 @@
     [
      208,
      "Christmas holidays: families gather, Igor introduces Lorena"
+    ],
+    [
+     222,
+     "Teddy and Victoire live in a cottage Lyra built near the castle"
     ]
    ],
    "icon": "castle"
@@ -215,7 +222,12 @@
    "owners": [
     "lyra"
    ],
-   "residents": [],
+   "residents": [
+    "jamesmp",
+    "lilyk",
+    "amy",
+    "michael"
+   ],
    "how": "Lestrange inheritance (Lyra)",
    "where_quote": "two magical doors – one leading to the estate in Dorset, and the other to the estate in France",
    "where_ch": 76,
@@ -225,7 +237,9 @@
     102,
     103,
     104,
-    198
+    198,
+    222,
+    223
    ],
    "events": [
     [
@@ -243,6 +257,14 @@
     [
      198,
      "Hermione works through her wand orders here"
+    ],
+    [
+     222,
+     "Lyra's wedding gift to James and Lily; Harry stores a ton of gold in the dungeons"
+    ],
+    [
+     223,
+     "Amy and Michael settle into an apartment James and Lily designed"
     ]
    ],
    "icon": "castle"
@@ -441,7 +463,9 @@
    ],
    "residents": [
     "igor",
-    "lorena"
+    "lorena",
+    "alice",
+    "louis"
    ],
    "how": "Claimed for the House by Harry (ch108); given to Igor and Lorena (ch215)",
    "where_quote": "There’s a hill overlooking the Black Lake, on the opposite side of the Hogwarts castle, and the land connects to Hogsmeade",
@@ -454,7 +478,8 @@
     209,
     211,
     215,
-    216
+    216,
+    223
    ],
    "events": [
     [
@@ -472,6 +497,52 @@
     [
      215,
      "Lyra gives the castle and forest to Igor and Lorena"
+    ],
+    [
+     223,
+     "Alice and Louis meditate and plan their wedding here"
+    ]
+   ],
+   "icon": "castle"
+  },
+  {
+   "id": "lochlomond",
+   "name": "Loch Lomond castle",
+   "kind": "restored castle with many apartments",
+   "cat": "house",
+   "region": "edge of Loch Lomond, south part of the Highlands estate",
+   "lat": 56.08,
+   "lon": -4.62,
+   "cert": "region",
+   "desc": "A ruined castle with a hill behind it, on the Malfoy-Potters' Highlands estate. Harry restores it, Lyra adds plumbing, heating and light, and Hecate fills it with apartments and nephrite decorations for Lucia and Vasili and their guests.",
+   "owners": [
+    "lucia",
+    "vasili"
+   ],
+   "residents": [
+    "lucia",
+    "vasili"
+   ],
+   "how": "Part of the Highlands estate; rebuilt by Harry, Lyra and Hecate as Lucia and Vasili's home (ch 222).",
+   "where_quote": "the ruined castle on the edge of Loch Lomond, with a hill behind it",
+   "where_ch": 222,
+   "chapters": [
+    222,
+    223,
+    225
+   ],
+   "events": [
+    [
+     222,
+     "Harry restores the ruin, stores a ton of gold, and binds it to Hogsmeade, London and Provence"
+    ],
+    [
+     223,
+     "Lucia and Vasili settle into Hecate's lavish interior"
+    ],
+    [
+     225,
+     "McGonagall meets Calypso, Hecate and the Lord here"
     ]
    ],
    "icon": "castle"
@@ -993,6 +1064,21 @@
    "highlands",
    "hogwarts",
    216
+  ],
+  [
+   "lochlomond",
+   "hogsmeade",
+   222
+  ],
+  [
+   "lochlomond",
+   "grimmauld",
+   222
+  ],
+  [
+   "lochlomond",
+   "chateau",
+   222
   ]
  ],
  "notes": [
@@ -1012,6 +1098,7 @@
   "Pataliputra: the agnihotra settlement in ch171 is not named there; ch172 says Hecate departed 'from Pataliputra' after blessing the crowd, so the scene is assumed to be there. Rajagriha's scene is ch172 (draft had only ch171, where it is just named).",
   "Ithaca is only mentioned in Calypso's story (ch115), no scene; kept from the draft as a story place.",
   "Residents of the family houses are approximate: the family moves freely between all connected properties ('all properties are connected via spatial corridors', ch197); Hermione 'mostly resided' in the south of France around ch101.",
-  "Considered but not added (no scene there): Durmstrang, Azkaban, Iceland (only proposed, ch105/113), Vladivostok, Hecate's other cottage (ch129), Circe's island (ch139), the Himalayas (only passed through in ch171)."
+  "Considered but not added (no scene there): Durmstrang, Azkaban, Iceland (only proposed, ch105/113), Vladivostok, Hecate's other cottage (ch129), Circe's island (ch139), the Himalayas (only passed through in ch171).",
+  "Portals ch222: Harry binds the Loch Lomond castle 'to Hogsmeade, London and Provence'; London is drawn as Grimmauld Place, Provence as Château Lestrange."
  ]
 }

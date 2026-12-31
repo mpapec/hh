@@ -10,8 +10,8 @@ Files in this folder that the prompt refers to:
 | `data.json` | the finished data the page loads |
 | `build/epub2txt.py` | epub to plain text |
 | `build/split.py` | plain text to chapters, 7 chunks, `chtitles.json` |
-| `build/summ1.json` … `summ10.json` | chapter summaries (step 3b), `[{ch, summary}]` |
-| `build/chunk1.json` … `chunk11.json` | what the extraction agents produced (step 3): chunk1–7 = chapters 1–174 of the first edition, chunk8 = 174–189, chunk9 = 190–205, chunk10 = 206–215, chunk11 = 216–220 |
+| `build/summ1.json` … `summ11.json` | chapter summaries (step 3b), `[{ch, summary}]` |
+| `build/chunk1.json` … `chunk12.json` | what the extraction agents produced (step 3): chunk1–7 = chapters 1–174 of the first edition, chunk8 = 174–189, chunk9 = 190–205, chunk10 = 206–215, chunk11 = 216–220, chunk12 = 221–225 |
 | `build/merge.py` | chunk JSON + book text to `data.json` (step 4) |
 | `build/chtitles.json` | chapter titles |
 | `build/lyraharry.json` | 14 verified Lyra–Harry quotes; merge.py copies them into data.json, but the page no longer shows them |
@@ -30,7 +30,7 @@ You are building a single-page, interactive character map for the novel **"Lyra 
 
 ### 0. Inputs and environment
 
-- The book: `lm_1_20261229_1.epub` (in `LyraMalfoy.zip`, Dropbox link from the user; a PDF of the same book is in the zip too, use the epub). It has 220 chapters plus a title page and contents page. The chapters are dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different times, **not in story order**.
+- The book: `lm_1_20261230_1.epub` (in `LyraMalfoy.zip`, Dropbox link from the user; a PDF of the same book is in the zip too, use the epub). It has 225 chapters plus a title page and contents page. The chapters are dated blog-style entries: early ones are the author's essays about the idea, and later ones are scenes from different times, **not in story order**.
 - Python 3 with no extra packages is enough for the data pipeline. The page uses d3 v7.8.5 from cdnjs and Google Fonts; there is no build step.
 - Use a scratch folder for the book text and never commit it.
 
@@ -41,11 +41,11 @@ Run `python3 -I build/epub2txt.py book.epub lyra.txt`. It walks the OPF spine in
 ### 2. Split into chapters and chunks
 
 Run `python3 -I build/split.py lyra.txt BUILD`. It does three things:
-- Drops `title-page.xhtml` and `contents.xhtml`. That leaves 220 chapters, and the first line of each is its title.
-- Writes `chtitles.json`, a list of the 220 titles.
+- Drops `title-page.xhtml` and `contents.xhtml`. That leaves 225 chapters, and the first line of each is its title.
+- Writes `chtitles.json`, a list of the 225 titles.
 - Writes 7 word-balanced files `chunk1.txt` … `chunk7.txt`, where each chapter starts with `=== CHAPTER N: Title ===` and N is the global number.
 
-**How the published data was made:** the book grew. The first edition (`lm_1_20261219_2.epub`, 174 chapters) was split into 7 chunks: 1–21, 22–52, 53–81, 82–109, 110–126, 127–149 and 150–174. When the 205-chapter edition arrived, chapters 1–173 were unchanged, so only chapters 174–205 were extracted again, as `chunk8` (174–189) and `chunk9` (190–205), with the same agent prompt plus the list of ids already in use (see step 3). To reproduce exactly, use the published `chunk1–9.json`. From scratch, run `split.py` on the new text and extract its 7 chunks; the results will differ slightly. The 2026-12-28 edition (`lm_1_20261228_1.epub`, 215 chapters, 1–205 unchanged) added `chunk10` (206–215) and `summ9`; `merge.py` reads chunk numbers with `chunk(\d+)` (a single-digit pattern would read chunk10 as chunk1). In chunk10 "the Lord"/"the Presence" is **Lord Vishnu** (confirmed by the user), so his ties to Igor and Calypso in ch 210 stay. The 2026-12-29 edition (`lm_1_20261229_1.epub`, 220 chapters, 1–215 unchanged) added `chunk11` (216–220) and `summ10`; the agent was told that "the Lord" is `vishnu` and to record people who are present but only called "she/he".
+**How the published data was made:** the book grew. The first edition (`lm_1_20261219_2.epub`, 174 chapters) was split into 7 chunks: 1–21, 22–52, 53–81, 82–109, 110–126, 127–149 and 150–174. When the 205-chapter edition arrived, chapters 1–173 were unchanged, so only chapters 174–205 were extracted again, as `chunk8` (174–189) and `chunk9` (190–205), with the same agent prompt plus the list of ids already in use (see step 3). To reproduce exactly, use the published `chunk1–9.json`. From scratch, run `split.py` on the new text and extract its 7 chunks; the results will differ slightly. The 2026-12-28 edition (`lm_1_20261228_1.epub`, 215 chapters, 1–205 unchanged) added `chunk10` (206–215) and `summ9`; `merge.py` reads chunk numbers with `chunk(\d+)` (a single-digit pattern would read chunk10 as chunk1). In chunk10 "the Lord"/"the Presence" is **Lord Vishnu** (confirmed by the user), so his ties to Igor and Calypso in ch 210 stay. The 2026-12-29 edition (`lm_1_20261229_1.epub`, 220 chapters, 1–215 unchanged) added `chunk11` (216–220) and `summ10`; the agent was told that "the Lord" is `vishnu` and to record people who are present but only called "she/he". The 2026-12-30 edition (`lm_1_20261230_1.epub`, 225 chapters, 1–220 unchanged apart from a blank line) added `chunk12` (221–225, extracted by reading the five chapters directly with the same brief; new character Theodore Nott, Amy's father; Daphne gets the alias "Daphne Nott") and `summ11`.
 
 ### 3. Extract characters with 7 parallel agents
 
@@ -77,11 +77,11 @@ The agents disagree on the children's ids and parents. Step 4 fixes that from fa
 
 ### 3b. Chapter summaries (8 parallel agents)
 
-Split the chapters into 8 word-balanced parts (1–21, 22–52, 53–80, 81–109, 110–126, 127–149, 150–174, 175–205; then 206–215 as `summ9`, 216–220 as `summ10`), each chapter marked `=== CHAPTER N: Title ===`, and give each part to one agent with this brief: read the whole part; write `summN.json`, a list with one `{"ch": N, "summary": "..."}` per chapter in order; 1–2 plain sentences, 15–35 words, saying what happens and who is involved; essay chapters start with "Essay:"; use the map's names (Lyra, Harry, James jr, Lily jr, Lord Shiva, Lady Shakti, …); say when a flashback or later scene is set ("In their third year, …", "Years later, …"); faithful to the text, no spoilers from other chapters, no quote longer than 6 words. `merge.py` reads every `summ*.json` into `summ`.
+Split the chapters into 8 word-balanced parts (1–21, 22–52, 53–80, 81–109, 110–126, 127–149, 150–174, 175–205; then 206–215 as `summ9`, 216–220 as `summ10`, 221–225 as `summ11`), each chapter marked `=== CHAPTER N: Title ===`, and give each part to one agent with this brief: read the whole part; write `summN.json`, a list with one `{"ch": N, "summary": "..."}` per chapter in order; 1–2 plain sentences, 15–35 words, saying what happens and who is involved; essay chapters start with "Essay:"; use the map's names (Lyra, Harry, James jr, Lily jr, Lord Shiva, Lady Shakti, …); say when a flashback or later scene is set ("In their third year, …", "Years later, …"); faithful to the text, no spoilers from other chapters, no quote longer than 6 words. `merge.py` reads every `summ*.json` into `summ`.
 
 ### 4. Merge into data.json
 
-Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and run `python3 -I merge.py data.json`. Expected output: `11 chunks; 98 people; 251 edges; 69 family`. The script is the specification, but these are the rules it applies:
+Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and run `python3 -I merge.py data.json`. Expected output: `12 chunks; 99 people; 263 edges; 72 family`. The script is the specification, but these are the rules it applies:
 
 - **Ids:**
   - Merge duplicates:
@@ -134,9 +134,9 @@ Put `merge.py`, `chtitles.json`, `lyra.txt` and `chunk*.json` in one folder and 
 
 `data.json` shape (compact, UTF-8, about 95 KB):
 ```
-{chapters:[220 titles], summ:[220 summaries, 15–35 words each], eras:[6 names], chera:[220 era indexes], when:[220 story_time strings], lyraharry:[…unused, may be empty],
+{chapters:[225 titles], summ:[225 summaries, 15–35 words each], eras:[6 names], chera:[225 era indexes], when:[225 story_time strings], lyraharry:[…unused, may be empty],
  groups:{key:{label,slot}},
- people:[{id,name,label,sex:"F|M|?",aka:[…],species,group,house,age,ages:[[ch,text]],fate,role,quote,qch,first,men:[220 counts]}]  (sorted by total mentions),
+ people:[{id,name,label,sex:"F|M|?",aka:[…],species,group,house,age,ages:[[ch,text]],fate,role,quote,qch,first,men:[225 counts]}]  (sorted by total mentions),
  edges:[[a,b,[[ch,type,note],…]]],
  family:[[kind,a,b,ch]]   kind = parent (a is parent of b) | spouse | sibling | ancestor}
 ```
@@ -164,11 +164,11 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
 **Page layout, top to bottom:**
 1. **Header**
    - Title "Lyra Malfoy: who's who".
-   - One sentence: "All 220 chapters of *Lyra Malfoy* by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife."
+   - One sentence: "All 225 chapters of *Lyra Malfoy* by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife."
    - Two tabs, in this order: **Family tree** (selected, shown on load) and **Network**. They are big: each takes half the width (max 280px), 52px tall, 19px text, 10px gap, a 1px `--line` rule under the row. The selected tab has `--ink` text and a 4px `--accent` underline; the other has `--ink2` text and no fill or border.
 2. **Loader**, shown until the data arrives. It streams `data.json?v=<total>` (the total byte size as a version tag, so a changed `data.json` is never served from a stale browser cache) with `fetch` + `body.getReader()` and computes progress from a hard-coded total byte size; update that number whenever `data.json` changes. It shows a progress bar and "Loading the book's data: X of Y KB, about N s left". Put this script before the d3 script tag so loading starts immediately, and expose the promise as `window.DATA_P`. On failure it shows "Couldn't load the data: …".
 3. **Family tree tab**
-   - **Whole book:** the tree (and the table and cards while this tab is open) always uses all 220 chapters; there is no slider here.
+   - **Whole book:** the tree (and the table and cards while this tab is open) always uses all 225 chapters; there is no slider here.
    - **Note:** "Blood and marriage ties stated anywhere in the book. Each family is drawn separately. A pink bar joins spouses and lines drop to their children. Tap anyone to see their card."
    - **Layout:** a two-column grid, with the tree on the left (scrollable box, max 80vh) and the character card on the right (340px). It becomes one column below 900px wide.
    - **The tree** (`drawTree`) uses the family ties revealed so far:
@@ -189,7 +189,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
    - **Button:** "Open family tree as SVG".
 4. **Network tab**
    - **Chapter summary:** a paragraph `#chsum` right under the `ch N "Title" · Era` line (15px, --ink2, max 75ch) shows `summ[N-1]`; it updates with the slider and the ‹ › buttons.
-   - **Chapter slider, only in this tab, at its top:** one slider (1–220, starts at 220) labelled "Up to chapter **N**", with **‹ and › buttons** (44px round chips) on either side that step one chapter back or forward and are disabled at 1 and 220, and a line below it: `ch N "Title" · <era name>`. Switching to the tree sets N to 205; switching back restores the slider's value.
+   - **Chapter slider, only in this tab, at its top:** one slider (1–225, starts at 225) labelled "Up to chapter **N**", with **‹ and › buttons** (44px round chips) on either side that step one chapter back or forward and are disabled at 1 and 220, and a line below it: `ch N "Title" · <era name>`. Switching to the tree sets N to 205; switching back restores the slider's value.
    - **First row:** a segmented control with three buttons, in this order:
      - **This chapter** (default)
      - **Main cast**
@@ -312,6 +312,7 @@ Below the Characters table, a section **Chapters** with the note "Short summarie
 A place-oriented map of the whole book. Like the Family tree it ignores the chapter slider (setTab sets N=NCH for every tab except Network).
 
 **Data (two extra files beside index.html, both loaded only when the tab is first opened, `?v=` + the PV constant = sum of their byte sizes):**
+- 2026-12-30 edition (ch 221–225): added `lochlomond` (Loch Lomond castle, 56.08 N 4.62 W, cert region, Lucia and Vasili's home, ch 222) with doors to Hogsmeade, Grimmauld ("London") and Château Lestrange ("Provence") at ch 222; new residents: Dorset (James jr, Lily jr, Amy, Michael; Lyra's wedding gift), Château (Teddy and Victoire's cottage), Highlands castle (Alice, Louis). Now 23 places, 18 doors.
 - `mapdata.json`: country outlines, ~150 KB. Made from Natural Earth via world-atlas `countries-50m.json` (public domain): decode TopoJSON arcs in Python, keep countries with any point in lon -25..110 / lat 12..78, keep only the outer ring of each polygon, drop small islands (area < 0.15 deg²) except in UK, Ireland, Malta, France, Greece, Bulgaria, Isle of Man; thin points (Manhattan step ≥ 0.03° for the UK, 0.005 Malta, 0.06–0.08 for the other key countries, 0.35 elsewhere); round to 1–2 decimals. Format: `[[name,[[ [x,y,x,y,…] ]…]]…]` (flat coordinate rings).
 - `places.json`: `{places:[…],portals:[[from,to,ch]…],notes:[…]}`. Each place: id, name, short (map label), kind, cat (house | family | divine | public | story), region, lat, lon (null = not on the map), cert (exact | region | canon | fictional), owners, residents (character ids), how, desc (2–3 sentences), where_quote + where_ch, chapters, events [[ch,text]…]; Hecate's domain also has `area` (circle radius in degrees, 13).
 - How it was made: a hand-written draft from a places study (owners, portal doors, locating quotes; Château Lestrange is "a few miles" east of the Abbey of Saint-Pons de Gémenos, ch 162; Ogygia is near Malta, 2100 km from London, ch 111), then one agent checked every entry against the text, wrote descriptions/quotes/events and added missed places. Files in `build/places/` (draft, agent brief inputs, shorts.json).
@@ -324,7 +325,7 @@ A place-oriented map of the whole book. Like the Family tree it ignores the chap
 - Gestures (`touch-action: none` on the map, pointer events): one finger or the mouse drags; two fingers pinch-zoom and pan; the wheel zooms about the pointer. Zooming keeps the map point under the fingers/pointer fixed (computed through the projection). While a gesture runs, the last drawing is moved with a transform; it is redrawn properly when the gesture ends (wheel: 180ms after the last event). To prevent tearing, land, pins and door lines are drawn a full view beyond every edge (clipExtent and pin/door limits of ±W/±H; labels only for pins in view), and during a long drag or big zoom (moved past half the margin, or scale < 0.6 or > 1.7) the map is redrawn, at most every 200ms. A click within 350ms after a drag is swallowed (mouse drags end with a click; touch drags don't, so no one-shot listener).
 - Choosing a place (table row, door, card) that's outside the map recentres it there at the same zoom. The default selection is Grimmauld Place.
 - On the map, places outside the view are not drawn. Doors with both ends in view are curves. Every other door whose straight line crosses the view (one end or both ends off the map) is drawn as that line cut at the frame (Liang–Barsky against a 6px inset), and each off-map end gets a small "→ name" label where the line leaves (one label per place; label offsets up to 130px so they can clear the caption).
-- Pins: 11px badges coloured by cat (house = accent pink, family = --g2, divine = --g7, public = silver, story = --g8), with a 1.5px line icon inside (place field `icon`: castle = Dorset, Highlands castle, Hogwarts, Château Lestrange; house = Grimmauld, Malfoy Manor, Krum estate, the Burrow, Hogsmeade cottage; ruin = Godric's Hollow; columns = Ministry, Delos, Rajagriha, Pataliputra; shop = Diagon Alley; mug = Hog's Head; island = Ogygia, Ithaca, Crete; abbey (cross) = Saint-Pons, Le Thoronet; forest = Hecate's domain). cert exact = filled badge, dark icon; region = filled badge plus a soft 16px halo; canon = hollow dashed badge with a coloured icon; fictional = hollow solid badge. 22px invisible tap target. No browser focus outline on pins (`.pin:focus{outline:none}`); the selected pin has a white ring, keyboard focus a dashed ring. The key lists only the icons and certainty styles in use.
+- Pins: 11px badges coloured by cat (house = accent pink, family = --g2, divine = --g7, public = silver, story = --g8), with a 1.5px line icon inside (place field `icon`: castle = Dorset, Highlands castle, Loch Lomond castle, Hogwarts, Château Lestrange; house = Grimmauld, Malfoy Manor, Krum estate, the Burrow, Hogsmeade cottage; ruin = Godric's Hollow; columns = Ministry, Delos, Rajagriha, Pataliputra; shop = Diagon Alley; mug = Hog's Head; island = Ogygia, Ithaca, Crete; abbey (cross) = Saint-Pons, Le Thoronet; forest = Hecate's domain). cert exact = filled badge, dark icon; region = filled badge plus a soft 16px halo; canon = hollow dashed badge with a coloured icon; fictional = hollow solid badge. 22px invisible tap target. No browser focus outline on pins (`.pin:focus{outline:none}`); the selected pin has a white ring, keyboard focus a dashed ring. The key lists only the icons and certainty styles in use.
 - Pins closer than 22px are fanned out (13px apart for pairs, 16px for 3+) with a thin line back to the true spot.
 - Labels: greedy placement, priority house → divine → family → public → story, trying 15/30/48/70/96px offsets in 8 directions, avoiding pins, earlier labels, the caption and the edges; a leader line when the label is not adjacent. Labels are 12px Inter 600 with a background-coloured halo (paint-order stroke) and are tappable.
 - Portals: curved dashed silver lines (quadratic, bend 0.18) between places in the same panel; the selected place's doors become solid.
