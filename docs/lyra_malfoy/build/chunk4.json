@@ -1,409 +1,2017 @@
 {
  "characters": [
-  {"id": "lyra", "name": "Lyra Malfoy-Potter", "aliases": ["Lyra", "aunt Lyra", "Mistress Lyra", "young Mistress", "Ms. Malfoy-Potter", "mum", "mommy"], "sex": "F", "species": "human", "group": "Malfoy family / Aurors", "house": "Slytherin",
-   "age_statements": [{"ch": 86, "text": "I felt that about you when we were eleven", "age": "11 (recalled)"}, {"ch": 99, "text": "I watched Dobby do it when I was eight", "age": "8 (recalled)"}, {"ch": 103, "text": "they seemed to be half his age", "age": "young adult"}],
+  {
+   "id": "lyra",
+   "name": "Lyra Malfoy-Potter",
+   "aliases": [
+    "Lyra",
+    "aunt Lyra",
+    "Mistress Lyra",
+    "young Mistress",
+    "Ms. Malfoy-Potter",
+    "mum",
+    "mommy"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy family / Aurors",
+   "house": "Slytherin",
+   "age_statements": [
+    {
+     "ch": 86,
+     "text": "I felt that about you when we were eleven",
+     "age": "11 (recalled)"
+    },
+    {
+     "ch": 99,
+     "text": "I watched Dobby do it when I was eight",
+     "age": "8 (recalled)"
+    },
+    {
+     "ch": 103,
+     "text": "they seemed to be half his age",
+     "age": "young adult"
+    }
+   ],
    "fate": "Gives birth to green-eyed daughter Mira; joint Head of the Auror Office; renovates Dorset estate, builds portal network, helps claim Highland land from the muggle Crown.",
    "role": "Harry's wife and joint Head of the Auror Office, inventor of wandless magic and head of the House of Malfoy-Potter with Harry. Mother of Lily, James and Mira.",
-   "quote": {"ch": 86, "text": "After all, I couldn’t allow my future husband to be ignorant"}, "first_ch": 82, "mentions_note": "major"},
-  {"id": "harry", "name": "Harry Potter", "aliases": ["Harry", "uncle Harry", "Master Harry", "Mr. Potter", "dad"], "sex": "M", "species": "human", "group": "Malfoy-Potter family / Aurors", "house": "Gryffindor",
-   "age_statements": [{"ch": 86, "text": "I felt that about you when we were eleven", "age": "11 (recalled)"}, {"ch": 103, "text": "they seemed to be half his age", "age": "young adult"}],
+   "quote": {
+    "ch": 86,
+    "text": "After all, I couldn’t allow my future husband to be ignorant"
+   },
+   "first_ch": 82,
+   "mentions_note": "major"
+  },
+  {
+   "id": "harry",
+   "name": "Harry Potter",
+   "aliases": [
+    "Harry",
+    "uncle Harry",
+    "Master Harry",
+    "Mr. Potter",
+    "dad"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy-Potter family / Aurors",
+   "house": "Gryffindor",
+   "age_statements": [
+    {
+     "ch": 86,
+     "text": "I felt that about you when we were eleven",
+     "age": "11 (recalled)"
+    },
+    {
+     "ch": 103,
+     "text": "they seemed to be half his age",
+     "age": "young adult"
+    }
+   ],
    "fate": "Joint Head of the Auror Office; father of newborn Mira; claims a vast Highland territory by right of conquest, raises a castle and draws gold from the ground; Kingsley asks him for a war contingency plan.",
    "role": "Lyra's husband, killer of Voldemort, joint Head of the Auror Office and Head of the House of Malfoy-Potter who states its territorial claims.",
-   "quote": {"ch": 84, "text": "Had he learned to love people, he wouldn’t have been so scared of death as to destroy himself eventually"}, "first_ch": 82, "mentions_note": "major"},
-  {"id": "hermione", "name": "Hermione Krum", "aliases": ["Hermione", "Aunt Hermione", "Mrs. Krum", "Lady Hermione", "Hermione Krum of the house of Malfoy-Potter", "mistress wandmaker"], "sex": "F", "species": "human", "group": "Malfoy-Potter family / Aurors", "house": "unknown",
-   "age_statements": [{"ch": 103, "text": "they seemed to be half his age", "age": "young adult"}],
+   "quote": {
+    "ch": 84,
+    "text": "Had he learned to love people, he wouldn’t have been so scared of death as to destroy himself eventually"
+   },
+   "first_ch": 82,
+   "mentions_note": "major"
+  },
+  {
+   "id": "hermione",
+   "name": "Hermione Krum",
+   "aliases": [
+    "Hermione",
+    "Aunt Hermione",
+    "Mrs. Krum",
+    "Lady Hermione",
+    "Hermione Krum of the house of Malfoy-Potter",
+    "mistress wandmaker"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy-Potter family / Aurors",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 103,
+     "text": "they seemed to be half his age",
+     "age": "young adult"
+    }
+   ],
    "fate": "Apprentices with Ollivander and becomes a mistress wandmaker in six months; gives birth to son Albus; ambushed by Helen Burke and rescued by Viktor; plans the Highland land claim.",
    "role": "Auror, Viktor's wife and Lyra's adopted sister in the House of Malfoy-Potter; becomes Ollivander's successor in wandmaking.",
-   "quote": {"ch": 82, "text": "I just direct it very selectively, so I’m not dangerous to good people"}, "first_ch": 82, "mentions_note": "major"},
-  {"id": "viktor", "name": "Viktor Krum", "aliases": ["Viktor", "Mr. Krum"], "sex": "M", "species": "human", "group": "Malfoy-Potter family / Aurors / Durmstrang", "house": "—",
-   "age_statements": [{"ch": 103, "text": "they seemed to be half his age", "age": "young adult"}],
+   "quote": {
+    "ch": 82,
+    "text": "I just direct it very selectively, so I’m not dangerous to good people"
+   },
+   "first_ch": 82,
+   "mentions_note": "major"
+  },
+  {
+   "id": "viktor",
+   "name": "Viktor Krum",
+   "aliases": [
+    "Viktor",
+    "Mr. Krum"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy-Potter family / Aurors / Durmstrang",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 103,
+     "text": "they seemed to be half his age",
+     "age": "young adult"
+    }
+   ],
    "fate": "Rescues Hermione from Helen Burke's ambush with protective enchantments and the Ignicrucio curse; helps plan land purchases.",
    "role": "Bulgarian Auror, Hermione's husband, called brother by Harry and Lyra; father of Igor, Lucia and Albus.",
-   "quote": {"ch": 101, "text": "I will try to improve the impression"}, "first_ch": 82, "mentions_note": "major"},
-  {"id": "teddy", "name": "Teddy", "aliases": ["Teddy"], "sex": "M", "species": "human", "group": "Malfoy-Potter family (extended)", "house": "—",
-   "age_statements": [{"ch": 82, "text": "He was slightly over six", "age": "6"}],
+   "quote": {
+    "ch": 101,
+    "text": "I will try to improve the impression"
+   },
+   "first_ch": 82,
+   "mentions_note": "major"
+  },
+  {
+   "id": "teddy",
+   "name": "Teddy",
+   "aliases": [
+    "Teddy"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy-Potter family (extended)",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 82,
+     "text": "He was slightly over six",
+     "age": "6"
+    }
+   ],
    "fate": "Hears from Hermione how Harry defeated Voldemort.",
    "role": "Young boy of the extended family who calls Harry and Hermione uncle and aunt and can change his looks without a wand.",
-   "quote": {"ch": 82, "text": "You’re not dangerous because you’re good, but if some bad man knew it, he could do terrible things"}, "first_ch": 82, "mentions_note": "minor"},
-  {"id": "lily-child", "name": "Lily Malfoy-Potter", "aliases": ["Lily"], "sex": "F", "species": "human", "group": "Malfoy-Potter family", "house": "—",
-   "age_statements": [{"ch": 86, "text": "They already know how to read and write in decent handwriting", "age": "young child"}],
+   "quote": {
+    "ch": 82,
+    "text": "You’re not dangerous because you’re good, but if some bad man knew it, he could do terrible things"
+   },
+   "first_ch": 82,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "lily-child",
+   "name": "Lily Malfoy-Potter",
+   "aliases": [
+    "Lily"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy-Potter family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 86,
+     "text": "They already know how to read and write in decent handwriting",
+     "age": "young child"
+    }
+   ],
    "fate": "Learns about the Lestranges, slavery and House Elves from her grandparents.",
    "role": "Daughter of Lyra and Harry (not Harry's mother); thoughtful, fond of the Elves.",
-   "quote": {"ch": 83, "text": "They look funny, but they are very nice, and it would make me very sad if someone treated them poorly"}, "first_ch": 82, "mentions_note": "minor"},
-  {"id": "james-child", "name": "James Malfoy-Potter", "aliases": ["James"], "sex": "M", "species": "human", "group": "Malfoy-Potter family", "house": "—",
-   "age_statements": [{"ch": 86, "text": "They already know how to read and write in decent handwriting", "age": "young child"}],
+   "quote": {
+    "ch": 83,
+    "text": "They look funny, but they are very nice, and it would make me very sad if someone treated them poorly"
+   },
+   "first_ch": 82,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "james-child",
+   "name": "James Malfoy-Potter",
+   "aliases": [
+    "James"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy-Potter family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 86,
+     "text": "They already know how to read and write in decent handwriting",
+     "age": "young child"
+    }
+   ],
    "fate": "Pokes an asp, then talks with Harry about snakes, Voldemort and heaven.",
    "role": "Son of Lyra and Harry (not Harry's father); curious and adventurous.",
-   "quote": {"ch": 83, "text": "Imagine being a slave and not knowing what your master will be like. If he’s bad, you can’t do anything about it"}, "first_ch": 82, "mentions_note": "minor"},
-  {"id": "mira", "name": "Mira", "aliases": ["Mira"], "sex": "F", "species": "human", "group": "Malfoy-Potter family", "house": "—",
-   "age_statements": [{"ch": 99, "text": "eight days after childbirth", "age": "newborn"}],
+   "quote": {
+    "ch": 83,
+    "text": "Imagine being a slave and not knowing what your master will be like. If he’s bad, you can’t do anything about it"
+   },
+   "first_ch": 82,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "mira",
+   "name": "Mira",
+   "aliases": [
+    "Mira"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy-Potter family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 99,
+     "text": "eight days after childbirth",
+     "age": "newborn"
+    }
+   ],
    "fate": "Born (ch 98-99); has Harry's green eyes.",
    "role": "Third child of Lyra and Harry, the green-eyed daughter Lyra wished for.",
-   "quote": null, "first_ch": 99, "mentions_note": "cameo"},
-  {"id": "igor", "name": "Igor Krum", "aliases": ["Igor"], "sex": "M", "species": "human", "group": "Krum family", "house": "—",
-   "age_statements": [{"ch": 82, "text": "when Harry was a baby, younger than Igor and Lucia", "age": "young child"}],
+   "quote": null,
+   "first_ch": 99,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "igor",
+   "name": "Igor Krum",
+   "aliases": [
+    "Igor"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Krum family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 82,
+     "text": "when Harry was a baby, younger than Igor and Lucia",
+     "age": "young child"
+    }
+   ],
    "fate": "Greets his Krum grandparents.",
    "role": "Son of Viktor and Hermione.",
-   "quote": {"ch": 100, "text": "But she is stealing my pencils"}, "first_ch": 82, "mentions_note": "cameo"},
-  {"id": "lucia", "name": "Lucia Krum", "aliases": ["Lucia"], "sex": "F", "species": "human", "group": "Krum family", "house": "—",
-   "age_statements": [{"ch": 82, "text": "when Harry was a baby, younger than Igor and Lucia", "age": "young child"}],
+   "quote": {
+    "ch": 100,
+    "text": "But she is stealing my pencils"
+   },
+   "first_ch": 82,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "lucia",
+   "name": "Lucia Krum",
+   "aliases": [
+    "Lucia"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Krum family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 82,
+     "text": "when Harry was a baby, younger than Igor and Lucia",
+     "age": "young child"
+    }
+   ],
    "fate": "Greets her Krum grandparents.",
    "role": "Daughter of Viktor and Hermione, Igor's sister.",
-   "quote": {"ch": 100, "text": "Grandpa, grandma!"}, "first_ch": 82, "mentions_note": "cameo"},
-  {"id": "albus-krum", "name": "Albus Krum", "aliases": ["Albus"], "sex": "M", "species": "human", "group": "Krum family", "house": "—",
-   "age_statements": [{"ch": 99, "text": "eight days after childbirth", "age": "newborn"}],
+   "quote": {
+    "ch": 100,
+    "text": "Grandpa, grandma!"
+   },
+   "first_ch": 82,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "albus-krum",
+   "name": "Albus Krum",
+   "aliases": [
+    "Albus"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Krum family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 99,
+     "text": "eight days after childbirth",
+     "age": "newborn"
+    }
+   ],
    "fate": "Born to Hermione at the same time as Mira.",
    "role": "Newborn son of Hermione and Viktor; looks like his grandfather Sasha.",
-   "quote": null, "first_ch": 99, "mentions_note": "cameo"},
-  {"id": "lucius", "name": "Lucius Malfoy", "aliases": ["Lucius", "Grandpa", "dad"], "sex": "M", "species": "human", "group": "Malfoy family", "house": "Slytherin",
+   "quote": null,
+   "first_ch": 99,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "lucius",
+   "name": "Lucius Malfoy",
+   "aliases": [
+    "Lucius",
+    "Grandpa",
+    "dad"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "Slytherin",
    "age_statements": [],
    "fate": "Teaches the grandchildren family history; apologises to Ollivander; advises Lyra on portal links.",
    "role": "Lyra's father, a reformed former Death Eater and doting grandfather who now treats the House Elves as family.",
-   "quote": {"ch": 83, "text": "Narcissa and I weren’t much different, but fortunately we had Lyra"}, "first_ch": 82, "mentions_note": "minor"},
-  {"id": "narcissa", "name": "Narcissa Malfoy", "aliases": ["Narcissa", "grandma"], "sex": "F", "species": "human", "group": "Malfoy family", "house": "Slytherin",
+   "quote": {
+    "ch": 83,
+    "text": "Narcissa and I weren’t much different, but fortunately we had Lyra"
+   },
+   "first_ch": 82,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "narcissa",
+   "name": "Narcissa Malfoy",
+   "aliases": [
+    "Narcissa",
+    "grandma"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy family",
+   "house": "Slytherin",
    "age_statements": [],
    "fate": "Looks after the grandchildren in Provence and Dorset.",
    "role": "Lyra's mother and grandmother of her children.",
-   "quote": {"ch": 83, "text": "Being a slave doesn’t mean you need to be treated poorly, but unfortunately some of us forgot"}, "first_ch": 82, "mentions_note": "minor"},
-  {"id": "andromeda", "name": "Andromeda", "aliases": ["Andromeda", "aunt"], "sex": "F", "species": "human", "group": "Malfoy-Potter family (extended)", "house": "unknown",
-   "age_statements": [{"ch": 89, "text": "the older lady smiled", "age": "older adult"}],
+   "quote": {
+    "ch": 83,
+    "text": "Being a slave doesn’t mean you need to be treated poorly, but unfortunately some of us forgot"
+   },
+   "first_ch": 82,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "andromeda",
+   "name": "Andromeda",
+   "aliases": [
+    "Andromeda",
+    "aunt"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Malfoy-Potter family (extended)",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 89,
+     "text": "the older lady smiled",
+     "age": "older adult"
+    }
+   ],
    "fate": "Comments on the backfiring press campaign against the family.",
    "role": "Lyra's aunt, a sharp political commentator at the family table.",
-   "quote": {"ch": 89, "text": "To criticise a woman for being pregnant these days is the stupidest thing they could have possibly done"}, "first_ch": 89, "mentions_note": "minor"},
-  {"id": "molly", "name": "Molly Weasley", "aliases": ["Molly"], "sex": "F", "species": "human", "group": "Weasley family", "house": "unknown",
+   "quote": {
+    "ch": 89,
+    "text": "To criticise a woman for being pregnant these days is the stupidest thing they could have possibly done"
+   },
+   "first_ch": 89,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "molly",
+   "name": "Molly Weasley",
+   "aliases": [
+    "Molly"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
    "age_statements": [],
    "fate": "Joins the family in the south of France.",
    "role": "Family friend vacationing with them.",
-   "quote": {"ch": 85, "text": "It’s a very good cake"}, "first_ch": 83, "mentions_note": "cameo"},
-  {"id": "arthur", "name": "Arthur Weasley", "aliases": ["Arthur"], "sex": "M", "species": "human", "group": "Weasley family / Ministry", "house": "unknown",
+   "quote": {
+    "ch": 85,
+    "text": "It’s a very good cake"
+   },
+   "first_ch": 83,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "arthur",
+   "name": "Arthur Weasley",
+   "aliases": [
+    "Arthur"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family / Ministry",
+   "house": "unknown",
    "age_statements": [],
    "fate": "Offered and takes the post of Head of Magical Law Enforcement; attends the MACUSA meeting.",
    "role": "Family friend promoted to Head of the Department of Magical Law Enforcement on Harry's and Hermione's advice.",
-   "quote": {"ch": 90, "text": "It was a government of incompetent cowards elected by a nation of ostriches putting their heads in the sand"}, "first_ch": 83, "mentions_note": "minor"},
-  {"id": "kingsley", "name": "Kingsley Shacklebolt", "aliases": ["Kingsley", "Minister Shacklebolt", "the Minister"], "sex": "M", "species": "human", "group": "Ministry", "house": "unknown",
+   "quote": {
+    "ch": 90,
+    "text": "It was a government of incompetent cowards elected by a nation of ostriches putting their heads in the sand"
+   },
+   "first_ch": 83,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "kingsley",
+   "name": "Kingsley Shacklebolt",
+   "aliases": [
+    "Kingsley",
+    "Minister Shacklebolt",
+    "the Minister"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Ministry",
+   "house": "unknown",
    "age_statements": [],
    "fate": "Defends the Aurors to the press; scolds Harry and Lyra for the land grab, then backs it and orders a war contingency plan.",
    "role": "Minister for Magic, friend and boss of Harry and Lyra.",
-   "quote": {"ch": 109, "text": "If there gets to be a war with the Muggles, I want us to win. Decisively."}, "first_ch": 83, "mentions_note": "minor"},
-  {"id": "winky", "name": "Winky", "aliases": ["Winky"], "sex": "F", "species": "house-elf", "group": "Malfoy family", "house": "—",
+   "quote": {
+    "ch": 109,
+    "text": "If there gets to be a war with the Muggles, I want us to win. Decisively."
+   },
+   "first_ch": 83,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "winky",
+   "name": "Winky",
+   "aliases": [
+    "Winky"
+   ],
+   "sex": "F",
+   "species": "house-elf",
+   "group": "Malfoy family",
+   "house": "—",
    "age_statements": [],
    "fate": "Reveals that Elves speak an ancient Gaelic forest tongue and do magic of 'the Trees and the Serpent'; takes part in Harry's magic experiment.",
    "role": "House Elf of the Malfoys, now treated as family; her revelation starts the wand-lore discoveries.",
-   "quote": {"ch": 91, "text": "Winky no longer drinks butterbeer"}, "first_ch": 91, "mentions_note": "minor"},
-  {"id": "kreacher", "name": "Kreacher", "aliases": ["Kreacher"], "sex": "M", "species": "house-elf", "group": "Malfoy-Potter family", "house": "—",
+   "quote": {
+    "ch": 91,
+    "text": "Winky no longer drinks butterbeer"
+   },
+   "first_ch": 91,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "kreacher",
+   "name": "Kreacher",
+   "aliases": [
+    "Kreacher"
+   ],
+   "sex": "M",
+   "species": "house-elf",
+   "group": "Malfoy-Potter family",
+   "house": "—",
    "age_statements": [],
    "fate": "Prepares the birthing room; finishes the Dorset renovation with Colette, who has just had a baby.",
    "role": "Loyal House Elf of the Malfoy-Potter household.",
-   "quote": {"ch": 101, "text": "Kreacher and Colette redecorated, and removed portraits of nasty people and other nasty Death Eater things into the dungeons"}, "first_ch": 98, "mentions_note": "minor"},
-  {"id": "colette", "name": "Colette", "aliases": ["Colette"], "sex": "F", "species": "house-elf", "group": "Malfoy-Potter family", "house": "—",
+   "quote": {
+    "ch": 101,
+    "text": "Kreacher and Colette redecorated, and removed portraits of nasty people and other nasty Death Eater things into the dungeons"
+   },
+   "first_ch": 98,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "colette",
+   "name": "Colette",
+   "aliases": [
+    "Colette"
+   ],
+   "sex": "F",
+   "species": "house-elf",
+   "group": "Malfoy-Potter family",
+   "house": "—",
    "age_statements": [],
    "fate": "Gives birth and is nursing; helped redecorate the Dorset estate.",
    "role": "French House Elf of the family, playmate of the children.",
-   "quote": null, "first_ch": 83, "mentions_note": "cameo"},
-  {"id": "genevieve", "name": "Geneviève", "aliases": ["Geneviève"], "sex": "F", "species": "house-elf", "group": "Malfoy-Potter family", "house": "—",
+   "quote": null,
+   "first_ch": 83,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "genevieve",
+   "name": "Geneviève",
+   "aliases": [
+    "Geneviève"
+   ],
+   "sex": "F",
+   "species": "house-elf",
+   "group": "Malfoy-Potter family",
+   "house": "—",
    "age_statements": [],
    "fate": "Bakes cake and serves coffee to the MACUSA delegation.",
    "role": "House Elf at the French estate, liked by the children.",
-   "quote": null, "first_ch": 83, "mentions_note": "cameo"},
-  {"id": "ollivander", "name": "Garrick Ollivander", "aliases": ["Mr. Ollivander", "Garrick", "Ollivander", "master"], "sex": "M", "species": "human", "group": "other", "house": "unknown",
-   "age_statements": [{"ch": 94, "text": "Ollivander is very old and didn’t train a successor", "age": "old"}],
+   "quote": null,
+   "first_ch": 83,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "ollivander",
+   "name": "Garrick Ollivander",
+   "aliases": [
+    "Mr. Ollivander",
+    "Garrick",
+    "Ollivander",
+    "master"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 94,
+     "text": "Ollivander is very old and didn’t train a successor",
+     "age": "old"
+    }
+   ],
    "fate": "Reveals his family's Greek origins; takes Hermione as apprentice and names her a mistress wandmaker.",
    "role": "Wandmaker once imprisoned at Malfoy Manor, where Lyra kept him alive; becomes Hermione's master.",
-   "quote": {"ch": 97, "text": "I cannot but see you as a fellow master from this point on"}, "first_ch": 92, "mentions_note": "minor"},
-  {"id": "sasha", "name": "Alexander Krum", "aliases": ["Sasha", "Alexander", "Grandpa"], "sex": "M", "species": "human", "group": "Krum family", "house": "—",
-   "age_statements": [{"ch": 100, "text": "Lyra beamed at the seniors", "age": "senior"}],
+   "quote": {
+    "ch": 97,
+    "text": "I cannot but see you as a fellow master from this point on"
+   },
+   "first_ch": 92,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "sasha",
+   "name": "Alexander Krum",
+   "aliases": [
+    "Sasha",
+    "Alexander",
+    "Grandpa"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Krum family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 100,
+     "text": "Lyra beamed at the seniors",
+     "age": "senior"
+    }
+   ],
    "fate": "Visits with rakia and sausages, praises Hermione's wands.",
    "role": "Viktor's warm Bulgarian father, who calls Lyra and Hermione daughters and Lucius brother.",
-   "quote": {"ch": 100, "text": "there’s no proper celebration without rakia"}, "first_ch": 100, "mentions_note": "minor"},
-  {"id": "galina", "name": "Galina Krum", "aliases": ["Galina", "grandma"], "sex": "F", "species": "human", "group": "Krum family", "house": "—",
-   "age_statements": [{"ch": 100, "text": "Lyra beamed at the seniors", "age": "senior"}],
+   "quote": {
+    "ch": 100,
+    "text": "there’s no proper celebration without rakia"
+   },
+   "first_ch": 100,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "galina",
+   "name": "Galina Krum",
+   "aliases": [
+    "Galina",
+    "grandma"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Krum family",
+   "house": "—",
+   "age_statements": [
+    {
+     "ch": 100,
+     "text": "Lyra beamed at the seniors",
+     "age": "senior"
+    }
+   ],
    "fate": "Visits the newborns.",
    "role": "Viktor's mother, who calls Harry her son.",
-   "quote": {"ch": 100, "text": "Albus looks just like you, Sasha."}, "first_ch": 100, "mentions_note": "cameo"},
-  {"id": "helen", "name": "Helen Burke", "aliases": ["Helen", "Helen Burke"], "sex": "F", "species": "human", "group": "other", "house": "unknown",
+   "quote": {
+    "ch": 100,
+    "text": "Albus looks just like you, Sasha."
+   },
+   "first_ch": 100,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "helen",
+   "name": "Helen Burke",
+   "aliases": [
+    "Helen",
+    "Helen Burke"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "other",
+   "house": "unknown",
    "age_statements": [],
    "fate": "Ambushes Hermione near Dorset; cursed with Ignicrucio by Viktor, captured and confesses.",
    "role": "Pureblood witch and rumoured lover of Rodolphus Lestrange who resents Lyra inheriting the Lestrange estate.",
-   "quote": {"ch": 101, "text": "I expected more from Aurors"}, "first_ch": 101, "mentions_note": "minor"},
-  {"id": "aberforth", "name": "Aberforth Dumbledore", "aliases": ["Aberforth", "Mr. Dumbledore"], "sex": "M", "species": "human", "group": "other", "house": "unknown",
-   "age_statements": [{"ch": 106, "text": "the old man", "age": "old"}],
+   "quote": {
+    "ch": 101,
+    "text": "I expected more from Aurors"
+   },
+   "first_ch": 101,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "aberforth",
+   "name": "Aberforth Dumbledore",
+   "aliases": [
+    "Aberforth",
+    "Mr. Dumbledore"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 106,
+     "text": "the old man",
+     "age": "old"
+    }
+   ],
    "fate": "Agrees to consider joining the plan to buy and enchant land around Hogsmeade.",
    "role": "Hog's Head barman and Albus Dumbledore's brother, approached as an ally for the Hogsmeade expansion.",
-   "quote": {"ch": 106, "text": "Ah, the saviours of the world remembered I exist, at last"}, "first_ch": 106, "mentions_note": "minor"},
-  {"id": "thaddeus", "name": "Thaddeus Graves", "aliases": ["Mr. Graves"], "sex": "M", "species": "human", "group": "MACUSA", "house": "—",
+   "quote": {
+    "ch": 106,
+    "text": "Ah, the saviours of the world remembered I exist, at last"
+   },
+   "first_ch": 106,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "thaddeus",
+   "name": "Thaddeus Graves",
+   "aliases": [
+    "Mr. Graves"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "MACUSA",
+   "house": "—",
    "age_statements": [],
    "fate": "Protests the Statute amendment, then asks for advice; MACUSA ratifies.",
    "role": "Head of the American delegation, undersecretary for international magical cooperation.",
-   "quote": {"ch": 103, "text": "Ladies and gentlemen, what is your recommendation for us? What should we do?"}, "first_ch": 103, "mentions_note": "minor"},
-  {"id": "evelyn", "name": "Evelyn Steward", "aliases": ["Ms. Steward", "Evelyn"], "sex": "F", "species": "human", "group": "MACUSA", "house": "—",
+   "quote": {
+    "ch": 103,
+    "text": "Ladies and gentlemen, what is your recommendation for us? What should we do?"
+   },
+   "first_ch": 103,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "evelyn",
+   "name": "Evelyn Steward",
+   "aliases": [
+    "Ms. Steward",
+    "Evelyn"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "MACUSA",
+   "house": "—",
    "age_statements": [],
    "fate": "Protests, then is alarmed by the surveillance threat.",
    "role": "Senior MACUSA envoy for magical law and secrecy compliance.",
-   "quote": {"ch": 103, "text": "How can we possibly counter a threat as pervasive as global technological surveillance?"}, "first_ch": 103, "mentions_note": "cameo"},
-  {"id": "joseph", "name": "Joseph Wolfe", "aliases": ["Mr. Wolfe"], "sex": "M", "species": "human", "group": "MACUSA", "house": "—",
+   "quote": {
+    "ch": 103,
+    "text": "How can we possibly counter a threat as pervasive as global technological surveillance?"
+   },
+   "first_ch": 103,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "joseph",
+   "name": "Joseph Wolfe",
+   "aliases": [
+    "Mr. Wolfe"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "MACUSA",
+   "house": "—",
    "age_statements": [],
    "fate": "Amazed by their wandless magic, urges his colleagues to listen.",
    "role": "MACUSA tribal and wandless magic advisor.",
-   "quote": {"ch": 103, "text": "Rather than use our mouths, we should be using our ears and our minds, and listen"}, "first_ch": 103, "mentions_note": "cameo"},
-  {"id": "voldemort", "name": "Lord Voldemort", "aliases": ["Voldemort", "the Dark Lord", "Heir of Slytherin"], "sex": "M", "species": "human", "group": "Death Eaters", "house": "Slytherin",
+   "quote": {
+    "ch": 103,
+    "text": "Rather than use our mouths, we should be using our ears and our minds, and listen"
+   },
+   "first_ch": 103,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "voldemort",
+   "name": "Lord Voldemort",
+   "aliases": [
+    "Voldemort",
+    "the Dark Lord",
+    "Heir of Slytherin"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Death Eaters",
+   "house": "Slytherin",
    "age_statements": [],
    "fate": "Dead; recalled as killed by his own backfiring curse because the Elder Wand recognised Harry.",
    "role": "Past enemy, retold to the children; he killed Gregorovitch and kept the Malfoys prisoner.",
-   "quote": null, "first_ch": 82, "mentions_note": "minor"},
-  {"id": "dumbledore", "name": "Albus Dumbledore", "aliases": ["Headmaster Dumbledore", "Dumbledore", "Albus"], "sex": "M", "species": "human", "group": "Hogwarts staff", "house": "unknown",
-   "age_statements": [{"ch": 82, "text": "dying already from a curse and from old age", "age": "old"}],
+   "quote": null,
+   "first_ch": 82,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "dumbledore",
+   "name": "Albus Dumbledore",
+   "aliases": [
+    "Headmaster Dumbledore",
+    "Dumbledore",
+    "Albus"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Hogwarts staff",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 82,
+     "text": "dying already from a curse and from old age",
+     "age": "old"
+    }
+   ],
    "fate": "Dead; recalled as disarmed by Lyra and then killed at his own request.",
    "role": "Harry's past mentor, discussed by Harry and Aberforth.",
-   "quote": null, "first_ch": 82, "mentions_note": "minor"},
-  {"id": "bellatrix", "name": "Bellatrix Lestrange", "aliases": ["Bellatrix", "aunt Bella"], "sex": "F", "species": "human", "group": "Death Eaters", "house": "unknown",
+   "quote": null,
+   "first_ch": 82,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "bellatrix",
+   "name": "Bellatrix Lestrange",
+   "aliases": [
+    "Bellatrix",
+    "aunt Bella"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Death Eaters",
+   "house": "unknown",
    "age_statements": [],
    "fate": "Dead; died childless.",
    "role": "Narcissa's sister and Rodolphus's wife; with him she left the Lestrange estate to Lyra.",
-   "quote": null, "first_ch": 83, "mentions_note": "cameo"},
-  {"id": "rodolphus", "name": "Rodolphus Lestrange", "aliases": ["Rodolphus"], "sex": "M", "species": "human", "group": "Death Eaters", "house": "unknown",
+   "quote": null,
+   "first_ch": 83,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "rodolphus",
+   "name": "Rodolphus Lestrange",
+   "aliases": [
+    "Rodolphus"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Death Eaters",
+   "house": "unknown",
    "age_statements": [],
    "fate": "Dead; killed fighting for Voldemort, left everything to Lyra.",
    "role": "The last Lestrange, whose will gave Lyra the Lestrange estates; Helen Burke's rumoured lover.",
-   "quote": null, "first_ch": 83, "mentions_note": "cameo"},
-  {"id": "fudge", "name": "Cornelius Fudge", "aliases": ["Fudge"], "sex": "M", "species": "human", "group": "Ministry", "house": "unknown",
-   "age_statements": [{"ch": 89, "text": "Fudge is an old fool", "age": "old"}],
+   "quote": null,
+   "first_ch": 83,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "fudge",
+   "name": "Cornelius Fudge",
+   "aliases": [
+    "Fudge"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Ministry",
+   "house": "unknown",
+   "age_statements": [
+    {
+     "ch": 89,
+     "text": "Fudge is an old fool",
+     "age": "old"
+    }
+   ],
    "fate": "Suspected of being behind the press campaign against the Aurors, which backfires.",
    "role": "Former Minister, now a shadowy political opponent of the family.",
-   "quote": null, "first_ch": 88, "mentions_note": "cameo"},
-  {"id": "gregorovitch", "name": "Gregorovitch", "aliases": ["Gregorovitch", "Mykew"], "sex": "M", "species": "human", "group": "other", "house": "—",
+   "quote": null,
+   "first_ch": 88,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "gregorovitch",
+   "name": "Gregorovitch",
+   "aliases": [
+    "Gregorovitch",
+    "Mykew"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "other",
+   "house": "—",
    "age_statements": [],
    "fate": "Dead; killed by Voldemort.",
    "role": "Late wandmaker whose death inspires Hermione to take up wandmaking; a Krum family friend.",
-   "quote": null, "first_ch": 82, "mentions_note": "cameo"},
-  {"id": "charlie", "name": "Charlie Weasley", "aliases": ["Charlie", "Charlie Weasley"], "sex": "M", "species": "human", "group": "Weasley family", "house": "unknown",
+   "quote": null,
+   "first_ch": 82,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "charlie",
+   "name": "Charlie Weasley",
+   "aliases": [
+    "Charlie",
+    "Charlie Weasley"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Weasley family",
+   "house": "unknown",
    "age_statements": [],
    "fate": "Sends Hermione Hungarian Horntail heartstring.",
    "role": "Dragon keeper in Romania who supplies wand cores.",
-   "quote": null, "first_ch": 97, "mentions_note": "cameo"},
-  {"id": "hagrid", "name": "Hagrid", "aliases": ["Hagrid"], "sex": "M", "species": "human", "group": "Hogwarts staff", "house": "unknown",
+   "quote": null,
+   "first_ch": 97,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "hagrid",
+   "name": "Hagrid",
+   "aliases": [
+    "Hagrid"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Hogwarts staff",
+   "house": "unknown",
    "age_statements": [],
    "fate": "Sends Hermione Unicorn hair.",
    "role": "Supplier of unicorn hair for Hermione's wands.",
-   "quote": null, "first_ch": 97, "mentions_note": "cameo"},
-  {"id": "dobby", "name": "Dobby", "aliases": ["Dobby"], "sex": "M", "species": "house-elf", "group": "Malfoy family", "house": "—",
+   "quote": null,
+   "first_ch": 97,
+   "mentions_note": "cameo"
+  },
+  {
+   "id": "dobby",
+   "name": "Dobby",
+   "aliases": [
+    "Dobby"
+   ],
+   "sex": "M",
+   "species": "house-elf",
+   "group": "Malfoy family",
+   "house": "—",
    "age_statements": [],
    "fate": "Recalled teaching young Lyra to cook steak.",
    "role": "Former Malfoy elf from Lyra's childhood.",
-   "quote": null, "first_ch": 99, "mentions_note": "cameo"}
+   "quote": null,
+   "first_ch": 99,
+   "mentions_note": "cameo"
+  }
  ],
  "relationships": [
-  {"a": "lyra", "b": "harry", "stages": [
-    {"ch": 86, "type": "love", "note": "Married; recall her teaching him to argue at school"},
-    {"ch": 87, "type": "love", "note": "His Patronus became an arctic fox: her"},
-    {"ch": 102, "type": "hostile", "note": "Recalled: her Crucio, his near-fatal retaliation in bathroom"},
-    {"ch": 108, "type": "love", "note": "Jointly claim Highland land as House Heads"}]},
-  {"a": "hermione", "b": "viktor", "stages": [
-    {"ch": 87, "type": "love", "note": "Married; his eagle-owl Patronus is how he sees her"},
-    {"ch": 101, "type": "love", "note": "He rescues her from Helen Burke's ambush"}]},
-  {"a": "lyra", "b": "hermione", "stages": [
-    {"ch": 82, "type": "family", "note": "Sisters; Lyra taught her wandless magic"},
-    {"ch": 93, "type": "family", "note": "Lyra gifted rare wand book as restitution for childhood cruelty"},
-    {"ch": 97, "type": "family", "note": "Lyra celebrates Hermione's wandmaking mastery"},
-    {"ch": 99, "type": "family", "note": "Give birth together, nurse each other's babies"}]},
-  {"a": "harry", "b": "hermione", "stages": [
-    {"ch": 82, "type": "friend", "note": "Friends since school, later family"},
-    {"ch": 87, "type": "family", "note": "She calls Harry her brother"}]},
-  {"a": "lyra", "b": "viktor", "stages": [
-    {"ch": 88, "type": "family", "note": "Called his sister; discuss press attacks"}]},
-  {"a": "harry", "b": "viktor", "stages": [
-    {"ch": 83, "type": "friend", "note": "Joke about leaving office for south of France"},
-    {"ch": 101, "type": "family", "note": "Harry calls Viktor his brother"}]},
-  {"a": "harry", "b": "voldemort", "stages": [
-    {"ch": 82, "type": "hostile", "note": "Harry defeated him; Elder Wand curse backfired"},
-    {"ch": 84, "type": "hostile", "note": "Harry hunted and destroyed his soul fragments"}]},
-  {"a": "lyra", "b": "voldemort", "stages": [
-    {"ch": 82, "type": "hostile", "note": "He held her family prisoner, ordered Dumbledore's murder"}]},
-  {"a": "lyra", "b": "dumbledore", "stages": [
-    {"ch": 82, "type": "hostile", "note": "She disarmed him under Voldemort's orders"}]},
-  {"a": "harry", "b": "dumbledore", "stages": [
-    {"ch": 82, "type": "mentor", "note": "Taught Harry about Voldemort for years"},
-    {"ch": 106, "type": "mentor", "note": "Harry analyses Albus's self-restraint for Aberforth"}]},
-  {"a": "lucius", "b": "narcissa", "stages": [
-    {"ch": 83, "type": "love", "note": "Married; exchange loving smile over Lyra"}]},
-  {"a": "lucius", "b": "lyra", "stages": [
-    {"ch": 83, "type": "family", "note": "Father; 'fortunately we had Lyra'"},
-    {"ch": 105, "type": "family", "note": "Advises her on front-door portal links"}]},
-  {"a": "narcissa", "b": "lyra", "stages": [
-    {"ch": 83, "type": "family", "note": "Mother, helps raise grandchildren"}]},
-  {"a": "harry", "b": "lucius", "stages": [
-    {"ch": 105, "type": "family", "note": "Harry wishes the Malfoys had adopted him"}]},
-  {"a": "lucius", "b": "lily-child", "stages": [
-    {"ch": 83, "type": "family", "note": "Grandpa teaches history of slaves and Elves"}]},
-  {"a": "lucius", "b": "james-child", "stages": [
-    {"ch": 83, "type": "family", "note": "Grandpa explains Lestranges and Latin"}]},
-  {"a": "narcissa", "b": "lily-child", "stages": [
-    {"ch": 83, "type": "family", "note": "Grandma promises to teach French"}]},
-  {"a": "lyra", "b": "james-child", "stages": [
-    {"ch": 83, "type": "family", "note": "Mother; stops him poking an asp"}]},
-  {"a": "lyra", "b": "lily-child", "stages": [
-    {"ch": 83, "type": "family", "note": "Mother; explains snakes aren't evil"}]},
-  {"a": "harry", "b": "james-child", "stages": [
-    {"ch": 84, "type": "family", "note": "Father; talks about snakes and Voldemort"}]},
-  {"a": "harry", "b": "lily-child", "stages": [
-    {"ch": 86, "type": "family", "note": "Father, impressed by her arguing"}]},
-  {"a": "lyra", "b": "mira", "stages": [
-    {"ch": 99, "type": "family", "note": "Newborn daughter, nursed by Lyra"}]},
-  {"a": "harry", "b": "mira", "stages": [
-    {"ch": 100, "type": "family", "note": "Daughter with his green eyes"}]},
-  {"a": "hermione", "b": "albus-krum", "stages": [
-    {"ch": 99, "type": "family", "note": "Newborn son, nursed by Hermione"}]},
-  {"a": "viktor", "b": "lucia", "stages": [
-    {"ch": 87, "type": "family", "note": "Father carrying Lucia"}]},
-  {"a": "viktor", "b": "igor", "stages": [
-    {"ch": 87, "type": "family", "note": "Father leading Igor by hand"}]},
-  {"a": "hermione", "b": "teddy", "stages": [
-    {"ch": 82, "type": "family", "note": "Aunt telling him how Harry beat Voldemort"}]},
-  {"a": "lucius", "b": "ollivander", "stages": [
-    {"ch": 93, "type": "hostile", "note": "Ollivander was imprisoned in Lucius's home"},
-    {"ch": 93, "type": "friend", "note": "Lucius apologises; all debts repaid"}]},
-  {"a": "lyra", "b": "ollivander", "stages": [
-    {"ch": 93, "type": "mentor", "note": "She smuggled food and medicine to his cell"}]},
-  {"a": "hermione", "b": "ollivander", "stages": [
-    {"ch": 93, "type": "mentor", "note": "Accepts her as wandmaking apprentice"},
-    {"ch": 97, "type": "mentor", "note": "Proclaims her mistress wandmaker"}]},
-  {"a": "harry", "b": "winky", "stages": [
-    {"ch": 91, "type": "mentor", "note": "Elf reveals ancient forest language to Master Harry"},
-    {"ch": 92, "type": "mentor", "note": "Joint magic experiment; he comforts her"}]},
-  {"a": "lucius", "b": "winky", "stages": [
-    {"ch": 91, "type": "mentor", "note": "Her Master, teaches her French like family"}]},
-  {"a": "lyra", "b": "kreacher", "stages": [
-    {"ch": 98, "type": "mentor", "note": "Prepares the birthing room for young Mistress"},
-    {"ch": 101, "type": "mentor", "note": "Finishes Dorset renovation for her"}]},
-  {"a": "kreacher", "b": "colette", "stages": [
-    {"ch": 101, "type": "love", "note": "Proud of Colette's new baby; congratulated"}]},
-  {"a": "arthur", "b": "harry", "stages": [
-    {"ch": 90, "type": "friend", "note": "Harry urges him to accept promotion"}]},
-  {"a": "arthur", "b": "hermione", "stages": [
-    {"ch": 90, "type": "friend", "note": "She backs his promotion; 'Thank you, kids'"}]},
-  {"a": "kingsley", "b": "harry", "stages": [
-    {"ch": 103, "type": "friend", "note": "Calls Harry and friends for MACUSA meeting"},
-    {"ch": 109, "type": "mentor", "note": "Angry at land grab, then orders contingency plan"}]},
-  {"a": "kingsley", "b": "lyra", "stages": [
-    {"ch": 109, "type": "mentor", "note": "'Yes, boss'; she invites him to visit"}]},
-  {"a": "kingsley", "b": "viktor", "stages": [
-    {"ch": 83, "type": "friend", "note": "Viktor wants to buy him a beer"}]},
-  {"a": "andromeda", "b": "lyra", "stages": [
-    {"ch": 96, "type": "family", "note": "'Thank you, aunt'; praises her speech"}]},
-  {"a": "andromeda", "b": "fudge", "stages": [
-    {"ch": 89, "type": "hostile", "note": "Calls him an old fool behind press attacks"}]},
-  {"a": "fudge", "b": "harry", "stages": [
-    {"ch": 90, "type": "hostile", "note": "Fudge's regime villainised Harry during school"}]},
-  {"a": "sasha", "b": "galina", "stages": [
-    {"ch": 100, "type": "love", "note": "Married couple visiting together"}]},
-  {"a": "sasha", "b": "viktor", "stages": [
-    {"ch": 100, "type": "family", "note": "Father brings rakia to celebrate"}]},
-  {"a": "galina", "b": "viktor", "stages": [
-    {"ch": 100, "type": "family", "note": "Mother: 'Son, I missed you so much'"}]},
-  {"a": "sasha", "b": "hermione", "stages": [
-    {"ch": 100, "type": "family", "note": "Calls her daughter, proud of her wands"}]},
-  {"a": "sasha", "b": "lyra", "stages": [
-    {"ch": 100, "type": "family", "note": "'Hello, my beautiful daughter'"}]},
-  {"a": "galina", "b": "harry", "stages": [
-    {"ch": 100, "type": "family", "note": "Calls him son; he calls her mother"}]},
-  {"a": "sasha", "b": "lucius", "stages": [
-    {"ch": 100, "type": "friend", "note": "Greets Lucius as brother"}]},
-  {"a": "sasha", "b": "lucia", "stages": [
-    {"ch": 100, "type": "family", "note": "Grandpa lifts her in the air"}]},
-  {"a": "sasha", "b": "gregorovitch", "stages": [
-    {"ch": 100, "type": "friend", "note": "Family friend 'uncle Mykew'"}]},
-  {"a": "voldemort", "b": "gregorovitch", "stages": [
-    {"ch": 94, "type": "hostile", "note": "Voldemort killed him"}]},
-  {"a": "helen", "b": "hermione", "stages": [
-    {"ch": 101, "type": "hostile", "note": "Ambushes and disables Hermione as bait"}]},
-  {"a": "viktor", "b": "helen", "stages": [
-    {"ch": 101, "type": "hostile", "note": "Curses her with Ignicrucio, captures her"}]},
-  {"a": "helen", "b": "rodolphus", "stages": [
-    {"ch": 101, "type": "dated", "note": "Rumoured lover for years; sees herself true wife"}]},
-  {"a": "rodolphus", "b": "bellatrix", "stages": [
-    {"ch": 83, "type": "family", "note": "Married, loveless; devoted only to Voldemort"}]},
-  {"a": "bellatrix", "b": "voldemort", "stages": [
-    {"ch": 83, "type": "mentor", "note": "Fanatical servant of the Dark Lord"}]},
-  {"a": "rodolphus", "b": "lyra", "stages": [
-    {"ch": 83, "type": "family", "note": "Will leaves Lestrange estate to Lyra"}]},
-  {"a": "bellatrix", "b": "narcissa", "stages": [
-    {"ch": 83, "type": "family", "note": "Sisters; spoke French privately"}]},
-  {"a": "aberforth", "b": "harry", "stages": [
-    {"ch": 106, "type": "friend", "note": "Welcomed at Hog's Head; asked to join land plan"}]},
-  {"a": "aberforth", "b": "dumbledore", "stages": [
-    {"ch": 106, "type": "family", "note": "Brother; criticises Albus's loose ends"}]},
-  {"a": "thaddeus", "b": "harry", "stages": [
-    {"ch": 103, "type": "hostile", "note": "Protests Britain's Statute amendment"},
-    {"ch": 103, "type": "friend", "note": "Asks the young Aurors for recommendations"}]},
-  {"a": "evelyn", "b": "lyra", "stages": [
-    {"ch": 103, "type": "hostile", "note": "Protests unilateral action; Lyra rebuts"}]},
-  {"a": "joseph", "b": "harry", "stages": [
-    {"ch": 103, "type": "friend", "note": "Awed by wandless magic, urges listening"}]},
-  {"a": "charlie", "b": "hermione", "stages": [
-    {"ch": 97, "type": "friend", "note": "Sends Horntail heartstring for her wands"}]},
-  {"a": "hagrid", "b": "hermione", "stages": [
-    {"ch": 97, "type": "friend", "note": "Sends Unicorn hair"}]},
-  {"a": "dobby", "b": "lyra", "stages": [
-    {"ch": 99, "type": "mentor", "note": "Taught eight-year-old Lyra to cook steak"}]},
-  {"a": "lily-child", "b": "genevieve", "stages": [
-    {"ch": 83, "type": "friend", "note": "Lily likes playing with the Elves"}]},
-  {"a": "lily-child", "b": "colette", "stages": [
-    {"ch": 83, "type": "friend", "note": "Lily likes playing with the Elves"}]}
+  {
+   "a": "lyra",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 86,
+     "type": "love",
+     "note": "Married; recall her teaching him to argue at school"
+    },
+    {
+     "ch": 87,
+     "type": "love",
+     "note": "His Patronus became an arctic fox: her"
+    },
+    {
+     "ch": 102,
+     "type": "hostile",
+     "note": "Recalled: her Crucio, his near-fatal retaliation in bathroom"
+    },
+    {
+     "ch": 108,
+     "type": "love",
+     "note": "Jointly claim Highland land as House Heads"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 87,
+     "type": "love",
+     "note": "Married; his eagle-owl Patronus is how he sees her"
+    },
+    {
+     "ch": 101,
+     "type": "love",
+     "note": "He rescues her from Helen Burke's ambush"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 82,
+     "type": "family",
+     "note": "Sisters; Lyra taught her wandless magic"
+    },
+    {
+     "ch": 93,
+     "type": "family",
+     "note": "Lyra gifted rare wand book as restitution for childhood cruelty"
+    },
+    {
+     "ch": 97,
+     "type": "family",
+     "note": "Lyra celebrates Hermione's wandmaking mastery"
+    },
+    {
+     "ch": 99,
+     "type": "family",
+     "note": "Give birth together, nurse each other's babies"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 82,
+     "type": "friend",
+     "note": "Friends since school, later family"
+    },
+    {
+     "ch": 87,
+     "type": "family",
+     "note": "She calls Harry her brother"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 88,
+     "type": "family",
+     "note": "Called his sister; discuss press attacks"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "friend",
+     "note": "Joke about leaving office for south of France"
+    },
+    {
+     "ch": 101,
+     "type": "family",
+     "note": "Harry calls Viktor his brother"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "voldemort",
+   "stages": [
+    {
+     "ch": 82,
+     "type": "hostile",
+     "note": "Harry defeated him; Elder Wand curse backfired"
+    },
+    {
+     "ch": 84,
+     "type": "hostile",
+     "note": "Harry hunted and destroyed his soul fragments"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "voldemort",
+   "stages": [
+    {
+     "ch": 82,
+     "type": "hostile",
+     "note": "He held her family prisoner, ordered Dumbledore's murder"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "dumbledore",
+   "stages": [
+    {
+     "ch": 82,
+     "type": "mentor",
+     "note": "Taught Harry about Voldemort for years"
+    },
+    {
+     "ch": 106,
+     "type": "mentor",
+     "note": "Harry analyses Albus's self-restraint for Aberforth"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "narcissa",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "love",
+     "note": "Married; exchange loving smile over Lyra"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "family",
+     "note": "Father; 'fortunately we had Lyra'"
+    },
+    {
+     "ch": 105,
+     "type": "family",
+     "note": "Advises her on front-door portal links"
+    }
+   ]
+  },
+  {
+   "a": "narcissa",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "family",
+     "note": "Mother, helps raise grandchildren"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "lucius",
+   "stages": [
+    {
+     "ch": 105,
+     "type": "family",
+     "note": "Harry wishes the Malfoys had adopted him"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "lily-child",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "family",
+     "note": "Grandpa teaches history of slaves and Elves"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "james-child",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "family",
+     "note": "Grandpa explains Lestranges and Latin"
+    }
+   ]
+  },
+  {
+   "a": "narcissa",
+   "b": "lily-child",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "family",
+     "note": "Grandma promises to teach French"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "james-child",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "family",
+     "note": "Mother; stops him poking an asp"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "lily-child",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "family",
+     "note": "Mother; explains snakes aren't evil"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "james-child",
+   "stages": [
+    {
+     "ch": 84,
+     "type": "family",
+     "note": "Father; talks about snakes and Voldemort"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "lily-child",
+   "stages": [
+    {
+     "ch": 86,
+     "type": "family",
+     "note": "Father, impressed by her arguing"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "mira",
+   "stages": [
+    {
+     "ch": 99,
+     "type": "family",
+     "note": "Newborn daughter, nursed by Lyra"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "mira",
+   "stages": [
+    {
+     "ch": 100,
+     "type": "family",
+     "note": "Daughter with his green eyes"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "albus-krum",
+   "stages": [
+    {
+     "ch": 99,
+     "type": "family",
+     "note": "Newborn son, nursed by Hermione"
+    }
+   ]
+  },
+  {
+   "a": "viktor",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 87,
+     "type": "family",
+     "note": "Father carrying Lucia"
+    }
+   ]
+  },
+  {
+   "a": "viktor",
+   "b": "igor",
+   "stages": [
+    {
+     "ch": 87,
+     "type": "family",
+     "note": "Father leading Igor by hand"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "teddy",
+   "stages": [
+    {
+     "ch": 82,
+     "type": "family",
+     "note": "Aunt telling him how Harry beat Voldemort"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "ollivander",
+   "stages": [
+    {
+     "ch": 93,
+     "type": "hostile",
+     "note": "Ollivander was imprisoned in Lucius's home"
+    },
+    {
+     "ch": 93,
+     "type": "friend",
+     "note": "Lucius apologises; all debts repaid"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "ollivander",
+   "stages": [
+    {
+     "ch": 93,
+     "type": "mentor",
+     "note": "She smuggled food and medicine to his cell"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "ollivander",
+   "stages": [
+    {
+     "ch": 93,
+     "type": "mentor",
+     "note": "Accepts her as wandmaking apprentice"
+    },
+    {
+     "ch": 97,
+     "type": "mentor",
+     "note": "Proclaims her mistress wandmaker"
+    }
+   ]
+  },
+  {
+   "a": "harry",
+   "b": "winky",
+   "stages": [
+    {
+     "ch": 91,
+     "type": "mentor",
+     "note": "Elf reveals ancient forest language to Master Harry"
+    },
+    {
+     "ch": 92,
+     "type": "mentor",
+     "note": "Joint magic experiment; he comforts her"
+    }
+   ]
+  },
+  {
+   "a": "lucius",
+   "b": "winky",
+   "stages": [
+    {
+     "ch": 91,
+     "type": "mentor",
+     "note": "Her Master, teaches her French like family"
+    }
+   ]
+  },
+  {
+   "a": "lyra",
+   "b": "kreacher",
+   "stages": [
+    {
+     "ch": 98,
+     "type": "mentor",
+     "note": "Prepares the birthing room for young Mistress"
+    },
+    {
+     "ch": 101,
+     "type": "mentor",
+     "note": "Finishes Dorset renovation for her"
+    }
+   ]
+  },
+  {
+   "a": "kreacher",
+   "b": "colette",
+   "stages": [
+    {
+     "ch": 101,
+     "type": "love",
+     "note": "Proud of Colette's new baby; congratulated"
+    }
+   ]
+  },
+  {
+   "a": "arthur",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 90,
+     "type": "friend",
+     "note": "Harry urges him to accept promotion"
+    }
+   ]
+  },
+  {
+   "a": "arthur",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 90,
+     "type": "friend",
+     "note": "She backs his promotion; 'Thank you, kids'"
+    }
+   ]
+  },
+  {
+   "a": "kingsley",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 103,
+     "type": "friend",
+     "note": "Calls Harry and friends for MACUSA meeting"
+    },
+    {
+     "ch": 109,
+     "type": "mentor",
+     "note": "Angry at land grab, then orders contingency plan"
+    }
+   ]
+  },
+  {
+   "a": "kingsley",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 109,
+     "type": "mentor",
+     "note": "'Yes, boss'; she invites him to visit"
+    }
+   ]
+  },
+  {
+   "a": "kingsley",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "friend",
+     "note": "Viktor wants to buy him a beer"
+    }
+   ]
+  },
+  {
+   "a": "andromeda",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 96,
+     "type": "family",
+     "note": "'Thank you, aunt'; praises her speech"
+    }
+   ]
+  },
+  {
+   "a": "andromeda",
+   "b": "fudge",
+   "stages": [
+    {
+     "ch": 89,
+     "type": "hostile",
+     "note": "Calls him an old fool behind press attacks"
+    }
+   ]
+  },
+  {
+   "a": "fudge",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 90,
+     "type": "hostile",
+     "note": "Fudge's regime villainised Harry during school"
+    }
+   ]
+  },
+  {
+   "a": "sasha",
+   "b": "galina",
+   "stages": [
+    {
+     "ch": 100,
+     "type": "love",
+     "note": "Married couple visiting together"
+    }
+   ]
+  },
+  {
+   "a": "sasha",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 100,
+     "type": "family",
+     "note": "Father brings rakia to celebrate"
+    }
+   ]
+  },
+  {
+   "a": "galina",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 100,
+     "type": "family",
+     "note": "Mother: 'Son, I missed you so much'"
+    }
+   ]
+  },
+  {
+   "a": "sasha",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 100,
+     "type": "family",
+     "note": "Calls her daughter, proud of her wands"
+    }
+   ]
+  },
+  {
+   "a": "sasha",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 100,
+     "type": "family",
+     "note": "'Hello, my beautiful daughter'"
+    }
+   ]
+  },
+  {
+   "a": "galina",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 100,
+     "type": "family",
+     "note": "Calls him son; he calls her mother"
+    }
+   ]
+  },
+  {
+   "a": "sasha",
+   "b": "lucius",
+   "stages": [
+    {
+     "ch": 100,
+     "type": "friend",
+     "note": "Greets Lucius as brother"
+    }
+   ]
+  },
+  {
+   "a": "sasha",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 100,
+     "type": "family",
+     "note": "Grandpa lifts her in the air"
+    }
+   ]
+  },
+  {
+   "a": "sasha",
+   "b": "gregorovitch",
+   "stages": [
+    {
+     "ch": 100,
+     "type": "friend",
+     "note": "Family friend 'uncle Mykew'"
+    }
+   ]
+  },
+  {
+   "a": "voldemort",
+   "b": "gregorovitch",
+   "stages": [
+    {
+     "ch": 94,
+     "type": "hostile",
+     "note": "Voldemort killed him"
+    }
+   ]
+  },
+  {
+   "a": "helen",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 101,
+     "type": "hostile",
+     "note": "Ambushes and disables Hermione as bait"
+    }
+   ]
+  },
+  {
+   "a": "viktor",
+   "b": "helen",
+   "stages": [
+    {
+     "ch": 101,
+     "type": "hostile",
+     "note": "Curses her with Ignicrucio, captures her"
+    }
+   ]
+  },
+  {
+   "a": "helen",
+   "b": "rodolphus",
+   "stages": [
+    {
+     "ch": 101,
+     "type": "dated",
+     "note": "Rumoured lover for years; sees herself true wife"
+    }
+   ]
+  },
+  {
+   "a": "rodolphus",
+   "b": "bellatrix",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "family",
+     "note": "Married, loveless; devoted only to Voldemort"
+    }
+   ]
+  },
+  {
+   "a": "bellatrix",
+   "b": "voldemort",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "mentor",
+     "note": "Fanatical servant of the Dark Lord"
+    }
+   ]
+  },
+  {
+   "a": "rodolphus",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "family",
+     "note": "Will leaves Lestrange estate to Lyra"
+    }
+   ]
+  },
+  {
+   "a": "bellatrix",
+   "b": "narcissa",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "family",
+     "note": "Sisters; spoke French privately"
+    }
+   ]
+  },
+  {
+   "a": "aberforth",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 106,
+     "type": "friend",
+     "note": "Welcomed at Hog's Head; asked to join land plan"
+    }
+   ]
+  },
+  {
+   "a": "aberforth",
+   "b": "dumbledore",
+   "stages": [
+    {
+     "ch": 106,
+     "type": "family",
+     "note": "Brother; criticises Albus's loose ends"
+    }
+   ]
+  },
+  {
+   "a": "thaddeus",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 103,
+     "type": "hostile",
+     "note": "Protests Britain's Statute amendment"
+    },
+    {
+     "ch": 103,
+     "type": "friend",
+     "note": "Asks the young Aurors for recommendations"
+    }
+   ]
+  },
+  {
+   "a": "evelyn",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 103,
+     "type": "friend",
+     "note": "Diplomatic protest that ends in agreement"
+    }
+   ]
+  },
+  {
+   "a": "joseph",
+   "b": "harry",
+   "stages": [
+    {
+     "ch": 103,
+     "type": "friend",
+     "note": "Awed by wandless magic, urges listening"
+    }
+   ]
+  },
+  {
+   "a": "charlie",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 97,
+     "type": "friend",
+     "note": "Sends Horntail heartstring for her wands"
+    }
+   ]
+  },
+  {
+   "a": "hagrid",
+   "b": "hermione",
+   "stages": [
+    {
+     "ch": 97,
+     "type": "friend",
+     "note": "Sends Unicorn hair"
+    }
+   ]
+  },
+  {
+   "a": "dobby",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 99,
+     "type": "mentor",
+     "note": "Taught eight-year-old Lyra to cook steak"
+    }
+   ]
+  },
+  {
+   "a": "lily-child",
+   "b": "genevieve",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "friend",
+     "note": "Lily likes playing with the Elves"
+    }
+   ]
+  },
+  {
+   "a": "lily-child",
+   "b": "colette",
+   "stages": [
+    {
+     "ch": 83,
+     "type": "friend",
+     "note": "Lily likes playing with the Elves"
+    }
+   ]
+  }
  ],
  "family": [
-  {"kind": "spouse", "a": "harry", "b": "lyra", "note": "Harry is Lyra's husband", "ch": 86},
-  {"kind": "spouse", "a": "viktor", "b": "hermione", "note": "Viktor is Hermione's husband", "ch": 87},
-  {"kind": "spouse", "a": "lucius", "b": "narcissa", "note": "Lucius is Narcissa's husband", "ch": 83},
-  {"kind": "spouse", "a": "sasha", "b": "galina", "note": "Sasha and Galina are Viktor's parents, a couple", "ch": 100},
-  {"kind": "spouse", "a": "rodolphus", "b": "bellatrix", "note": "Rodolphus married Bellatrix", "ch": 83},
-  {"kind": "parent", "a": "lucius", "b": "lyra", "note": "Lucius is Lyra's father", "ch": 83},
-  {"kind": "parent", "a": "narcissa", "b": "lyra", "note": "Narcissa is Lyra's mother", "ch": 83},
-  {"kind": "parent", "a": "lyra", "b": "lily-child", "note": "Lyra is Lily's mother", "ch": 83},
-  {"kind": "parent", "a": "lyra", "b": "james-child", "note": "Lyra is James's mother", "ch": 83},
-  {"kind": "parent", "a": "harry", "b": "james-child", "note": "Harry is James's father", "ch": 84},
-  {"kind": "parent", "a": "harry", "b": "lily-child", "note": "Harry is Lily's father", "ch": 86},
-  {"kind": "parent", "a": "lyra", "b": "mira", "note": "Lyra is Mira's mother", "ch": 99},
-  {"kind": "parent", "a": "harry", "b": "mira", "note": "Harry is Mira's father", "ch": 100},
-  {"kind": "parent", "a": "hermione", "b": "albus-krum", "note": "Hermione is Albus's mother", "ch": 99},
-  {"kind": "parent", "a": "viktor", "b": "albus-krum", "note": "Viktor is Albus's father", "ch": 100},
-  {"kind": "parent", "a": "viktor", "b": "lucia", "note": "Viktor is Lucia's father", "ch": 87},
-  {"kind": "parent", "a": "viktor", "b": "igor", "note": "Viktor is Igor's father", "ch": 87},
-  {"kind": "parent", "a": "hermione", "b": "lucia", "note": "Hermione is Lucia's mother", "ch": 100},
-  {"kind": "parent", "a": "hermione", "b": "igor", "note": "Hermione is Igor's mother", "ch": 100},
-  {"kind": "parent", "a": "sasha", "b": "viktor", "note": "Sasha is Viktor's father", "ch": 100},
-  {"kind": "parent", "a": "galina", "b": "viktor", "note": "Galina is Viktor's mother", "ch": 100},
-  {"kind": "sibling", "a": "bellatrix", "b": "narcissa", "note": "Bellatrix is Narcissa's sister", "ch": 83},
-  {"kind": "sibling", "a": "lucia", "b": "igor", "note": "Lucia and Igor are siblings", "ch": 100},
-  {"kind": "sibling", "a": "lily-child", "b": "james-child", "note": "Lily and James are siblings", "ch": 83},
-  {"kind": "sibling", "a": "aberforth", "b": "dumbledore", "note": "Aberforth is Albus Dumbledore's brother", "ch": 106}
+  {
+   "kind": "spouse",
+   "a": "harry",
+   "b": "lyra",
+   "note": "Harry is Lyra's husband",
+   "ch": 86
+  },
+  {
+   "kind": "spouse",
+   "a": "viktor",
+   "b": "hermione",
+   "note": "Viktor is Hermione's husband",
+   "ch": 87
+  },
+  {
+   "kind": "spouse",
+   "a": "lucius",
+   "b": "narcissa",
+   "note": "Lucius is Narcissa's husband",
+   "ch": 83
+  },
+  {
+   "kind": "spouse",
+   "a": "sasha",
+   "b": "galina",
+   "note": "Sasha and Galina are Viktor's parents, a couple",
+   "ch": 100
+  },
+  {
+   "kind": "spouse",
+   "a": "rodolphus",
+   "b": "bellatrix",
+   "note": "Rodolphus married Bellatrix",
+   "ch": 83
+  },
+  {
+   "kind": "parent",
+   "a": "lucius",
+   "b": "lyra",
+   "note": "Lucius is Lyra's father",
+   "ch": 83
+  },
+  {
+   "kind": "parent",
+   "a": "narcissa",
+   "b": "lyra",
+   "note": "Narcissa is Lyra's mother",
+   "ch": 83
+  },
+  {
+   "kind": "parent",
+   "a": "lyra",
+   "b": "lily-child",
+   "note": "Lyra is Lily's mother",
+   "ch": 83
+  },
+  {
+   "kind": "parent",
+   "a": "lyra",
+   "b": "james-child",
+   "note": "Lyra is James's mother",
+   "ch": 83
+  },
+  {
+   "kind": "parent",
+   "a": "harry",
+   "b": "james-child",
+   "note": "Harry is James's father",
+   "ch": 84
+  },
+  {
+   "kind": "parent",
+   "a": "harry",
+   "b": "lily-child",
+   "note": "Harry is Lily's father",
+   "ch": 86
+  },
+  {
+   "kind": "parent",
+   "a": "lyra",
+   "b": "mira",
+   "note": "Lyra is Mira's mother",
+   "ch": 99
+  },
+  {
+   "kind": "parent",
+   "a": "harry",
+   "b": "mira",
+   "note": "Harry is Mira's father",
+   "ch": 100
+  },
+  {
+   "kind": "parent",
+   "a": "hermione",
+   "b": "albus-krum",
+   "note": "Hermione is Albus's mother",
+   "ch": 99
+  },
+  {
+   "kind": "parent",
+   "a": "viktor",
+   "b": "albus-krum",
+   "note": "Viktor is Albus's father",
+   "ch": 100
+  },
+  {
+   "kind": "parent",
+   "a": "viktor",
+   "b": "lucia",
+   "note": "Viktor is Lucia's father",
+   "ch": 87
+  },
+  {
+   "kind": "parent",
+   "a": "viktor",
+   "b": "igor",
+   "note": "Viktor is Igor's father",
+   "ch": 87
+  },
+  {
+   "kind": "parent",
+   "a": "hermione",
+   "b": "lucia",
+   "note": "Hermione is Lucia's mother",
+   "ch": 100
+  },
+  {
+   "kind": "parent",
+   "a": "hermione",
+   "b": "igor",
+   "note": "Hermione is Igor's mother",
+   "ch": 100
+  },
+  {
+   "kind": "parent",
+   "a": "sasha",
+   "b": "viktor",
+   "note": "Sasha is Viktor's father",
+   "ch": 100
+  },
+  {
+   "kind": "parent",
+   "a": "galina",
+   "b": "viktor",
+   "note": "Galina is Viktor's mother",
+   "ch": 100
+  },
+  {
+   "kind": "sibling",
+   "a": "bellatrix",
+   "b": "narcissa",
+   "note": "Bellatrix is Narcissa's sister",
+   "ch": 83
+  },
+  {
+   "kind": "sibling",
+   "a": "lucia",
+   "b": "igor",
+   "note": "Lucia and Igor are siblings",
+   "ch": 100
+  },
+  {
+   "kind": "sibling",
+   "a": "lily-child",
+   "b": "james-child",
+   "note": "Lily and James are siblings",
+   "ch": 83
+  },
+  {
+   "kind": "sibling",
+   "a": "aberforth",
+   "b": "dumbledore",
+   "note": "Aberforth is Albus Dumbledore's brother",
+   "ch": 106
+  }
  ],
  "story_time": [
-  {"ch": 82, "when": "years later"},
-  {"ch": 83, "when": "years later"},
-  {"ch": 84, "when": "years later"},
-  {"ch": 85, "when": "years later"},
-  {"ch": 86, "when": "years later"},
-  {"ch": 87, "when": "years later"},
-  {"ch": 88, "when": "years later"},
-  {"ch": 89, "when": "years later"},
-  {"ch": 90, "when": "years later"},
-  {"ch": 91, "when": "years later"},
-  {"ch": 92, "when": "years later"},
-  {"ch": 93, "when": "years later"},
-  {"ch": 94, "when": "years later"},
-  {"ch": 95, "when": "years later"},
-  {"ch": 96, "when": "years later"},
-  {"ch": 97, "when": "years later"},
-  {"ch": 98, "when": "years later"},
-  {"ch": 99, "when": "years later"},
-  {"ch": 100, "when": "years later"},
-  {"ch": 101, "when": "years later"},
-  {"ch": 102, "when": "years later"},
-  {"ch": 103, "when": "years later"},
-  {"ch": 104, "when": "years later"},
-  {"ch": 105, "when": "years later"},
-  {"ch": 106, "when": "years later"},
-  {"ch": 107, "when": "years later"},
-  {"ch": 108, "when": "years later"},
-  {"ch": 109, "when": "years later"}
+  {
+   "ch": 82,
+   "when": "years later"
+  },
+  {
+   "ch": 83,
+   "when": "years later"
+  },
+  {
+   "ch": 84,
+   "when": "years later"
+  },
+  {
+   "ch": 85,
+   "when": "years later"
+  },
+  {
+   "ch": 86,
+   "when": "years later"
+  },
+  {
+   "ch": 87,
+   "when": "years later"
+  },
+  {
+   "ch": 88,
+   "when": "years later"
+  },
+  {
+   "ch": 89,
+   "when": "years later"
+  },
+  {
+   "ch": 90,
+   "when": "years later"
+  },
+  {
+   "ch": 91,
+   "when": "years later"
+  },
+  {
+   "ch": 92,
+   "when": "years later"
+  },
+  {
+   "ch": 93,
+   "when": "years later"
+  },
+  {
+   "ch": 94,
+   "when": "years later"
+  },
+  {
+   "ch": 95,
+   "when": "years later"
+  },
+  {
+   "ch": 96,
+   "when": "years later"
+  },
+  {
+   "ch": 97,
+   "when": "years later"
+  },
+  {
+   "ch": 98,
+   "when": "years later"
+  },
+  {
+   "ch": 99,
+   "when": "years later"
+  },
+  {
+   "ch": 100,
+   "when": "years later"
+  },
+  {
+   "ch": 101,
+   "when": "years later"
+  },
+  {
+   "ch": 102,
+   "when": "years later"
+  },
+  {
+   "ch": 103,
+   "when": "years later"
+  },
+  {
+   "ch": 104,
+   "when": "years later"
+  },
+  {
+   "ch": 105,
+   "when": "years later"
+  },
+  {
+   "ch": 106,
+   "when": "years later"
+  },
+  {
+   "ch": 107,
+   "when": "years later"
+  },
+  {
+   "ch": 108,
+   "when": "years later"
+  },
+  {
+   "ch": 109,
+   "when": "years later"
+  }
  ]
 }

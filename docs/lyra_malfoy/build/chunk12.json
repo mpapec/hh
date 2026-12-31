@@ -553,6 +553,17 @@
      "note": "Calypso introduces Hecate as her wife"
     }
    ]
+  },
+  {
+   "a": "daphne",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 222,
+     "type": "friend",
+     "note": "Guest at Hogsmeade, admires Lyra's generosity"
+    }
+   ]
   }
  ],
  "family": [
