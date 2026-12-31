@@ -194,7 +194,7 @@ Names in coloured shapes use dark text `#0d1714`, 600 weight.
      - **This chapter** (default)
      - **Main cast**
      - **Everyone**
-   - Next to it, the checkbox **"+ family"**, **ticked by default**.
+   - Next to it, the checkbox **"+ family"**, **unticked by default** (the user asked for this on 2026-12-31; it was ticked before).
    - **Second row:** the six relationship-type filters, as toggle chips that are **smaller than the other buttons** (11px text, 30px tall). Each shows a line sample:
      - **Love / marriage:** `--accent`, 3.5px, solid
      - **Dated:** `--accent`, 1.6px, dashed "6 5"
