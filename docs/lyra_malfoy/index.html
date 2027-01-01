@@ -598,7 +598,11 @@ function drawTree(){
  frames.slice(1).forEach(fy=>lines.append("line").attr("x1",PAD).attr("x2",maxW-PAD).attr("y1",fy-14).attr("y2",fy-14).attr("stroke","var(--line)"));
  const done=new Set();
  ids.forEach(a=>sp[a].forEach(b=>{const k=[a,b].sort().join();if(done.has(k))return;done.add(k);lines.append("line").attr("x1",midX(a)).attr("x2",midX(b)).attr("y1",Y[a]+BH/2).attr("y2",Y[b]+BH/2).attr("stroke","var(--accent)").attr("stroke-width",4);}));
- ids.forEach(a=>sib[a].forEach(b=>{const k="s"+[a,b].sort().join();if(done.has(k)||par[a].length&&par[b].length)return;done.add(k);const yy=Y[a]-8;lines.append("path").attr("d",`M${midX(a)},${Y[a]}V${yy}H${midX(b)}V${Y[b]}`).attr("fill","none").attr("stroke","var(--silver)").attr("stroke-width",1.6);}));
+ // sibling groups (linked siblings without shared parents) whose bars overlap in one row get different heights, so two families never read as one line
+ const sg={},sgOf=i=>{if(sg[i]!=null)return sg[i];const st=[i],m=[i];sg[i]=i;while(st.length){const x=st.pop();sib[x].forEach(y=>{if(sg[y]==null){sg[y]=i;st.push(y);m.push(y);}});}return i;};
+ const span={};ids.forEach(i=>{if(!sib[i].length)return;const g=sgOf(i);const sp0=span[g]??={y:Y[i],lo:Infinity,hi:-Infinity};sp0.lo=Math.min(sp0.lo,midX(i));sp0.hi=Math.max(sp0.hi,midX(i));});
+ const slot={};Object.entries(span).sort((p,q)=>(q[1].hi-q[1].lo)-(p[1].hi-p[1].lo)).forEach(([g,v])=>{let k=0;while(Object.entries(span).some(([h,w])=>slot[h]===k&&w.y===v.y&&w.lo<=v.hi+4&&v.lo<=w.hi+4))k++;slot[g]=k;});
+ ids.forEach(a=>sib[a].forEach(b=>{const k="s"+[a,b].sort().join();if(done.has(k)||par[a].length&&par[b].length)return;done.add(k);const yy=Y[a]-6-7*(slot[sgOf(a)]||0);lines.append("path").attr("d",`M${midX(a)},${Y[a]}V${yy}H${midX(b)}V${Y[b]}`).attr("fill","none").attr("stroke","var(--silver)").attr("stroke-width",1.6);}));
  const fam={};ids.forEach(c=>{if(!par[c].length)return;const k=[...par[c]].sort().join("+");(fam[k]??=[]).push(c);});
  // children bars of different families must not overlap at the same height (they would read as one family)
  const bars=[];const barY=(y,a,b)=>{let yy=y;while(bars.some(r=>Math.abs(r[0]-yy)<1&&a<=r[2]+6&&b>=r[1]-6))yy-=10;bars.push([yy,a,b]);return yy;};
