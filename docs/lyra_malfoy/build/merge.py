@@ -203,7 +203,7 @@ for (a, b), st in edges.items():
     # keep every status change (no cap), so the line always shows the latest one
     out_edges.append([a, b, ded])
 SIB = {("bellatrix", "narcissa"), ("andromeda", "narcissa"), ("andromeda", "bellatrix"), ("regulus", "sirius"), ("ginny", "ron"), ("george", "ron"), ("aberforth", "dumbledore"), ("bill", "ron"), ("charlie", "ron"),
-       ("alice", "lorena"), ("louis", "victoire")}
+       ("alice", "lorena"), ("louis", "victoire"), ("antonin", "mikhail")}
 family[("sibling", "andromeda", "bellatrix")] = min(family.get(("sibling", "andromeda", "bellatrix"), 999), family.get(("sibling", "andromeda", "narcissa"), 999))
 for k in list(family):
     if k[0] == "sibling" and (k[1], k[2]) not in SIB and (k[2], k[1]) not in SIB: del family[k]

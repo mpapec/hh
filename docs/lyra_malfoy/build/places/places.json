@@ -529,7 +529,10 @@
    "chapters": [
     222,
     223,
-    225
+    225,
+    226,
+    227,
+    229
    ],
    "events": [
     [
@@ -543,6 +546,14 @@
     [
      225,
      "McGonagall meets Calypso, Hecate and the Lord here"
+    ],
+    [
+     226,
+     "Vasili's parents Andrei and Katya visit and admire Hecate's Siberian nephrite"
+    ],
+    [
+     229,
+     "Lucia and Vasili play prince and princess in the castle"
     ]
    ],
    "icon": "castle"
@@ -662,7 +673,9 @@
    ],
    "residents": [
     "sasha",
-    "galina"
+    "galina",
+    "mira",
+    "albus"
    ],
    "how": "Viktor's parents' home",
    "where_quote": "The little ones are with Sasha and Galina in Bulgaria",
@@ -673,7 +686,8 @@
     104,
     105,
     111,
-    198
+    198,
+    226
    ],
    "events": [
     [
@@ -683,6 +697,10 @@
     [
      198,
      "The little ones stay here with Calypso and Hecate"
+    ],
+    [
+     226,
+     "Mira and Albus practically live here with Sasha and Galina, learning Bulgarian and Russian"
     ]
    ],
    "icon": "house"

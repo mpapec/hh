@@ -174,7 +174,7 @@ td.num{font-variant-numeric:tabular-nums}
 <header class="band">
  <div class="wrap">
   <h1>Lyra Malfoy: who's who</h1>
-  <p>All <span id="nch">225</span> chapters of <i>Lyra Malfoy</i> by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife.</p>
+  <p>All <span id="nch">229</span> chapters of <i>Lyra Malfoy</i> by Danijel Turina, a Harry Potter fan fiction. Everything runs through Lyra and Harry: their line changes from school rivals to husband and wife.</p>
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="t-tree" aria-selected="true">Family tree</button>
    <button class="tab" role="tab" id="t-net" aria-selected="false">Network</button>
@@ -188,8 +188,8 @@ td.num{font-variant-numeric:tabular-nums}
   <div id="net">
    <div class="controls" style="margin-top:16px">
    <div class="slider" id="sb">
-    <label for="ch" id="chlab">Up to chapter <b id="chnum">225</b></label>
-    <div class="stepper"><button class="chip step" id="chprev" aria-label="Previous chapter">‹</button><input id="ch" type="range" min="1" max="225" value="225" step="1"><button class="chip step" id="chnext" aria-label="Next chapter">›</button></div>
+    <label for="ch" id="chlab">Up to chapter <b id="chnum">229</b></label>
+    <div class="stepper"><button class="chip step" id="chprev" aria-label="Previous chapter">‹</button><input id="ch" type="range" min="1" max="229" value="229" step="1"><button class="chip step" id="chnext" aria-label="Next chapter">›</button></div>
    </div>
    <div id="chname"></div>
    <p id="chsum" class="chsum"></p>
@@ -554,6 +554,12 @@ function drawTree(){
    units.forEach(u=>u.sort((a,b)=>bc(a)-bc(b)));
    units.sort((a,b)=>d3.mean(a,bc)-d3.mean(b,bc));rows[l]=units.flat();
    rows[l].forEach((i,k)=>cx[i]=k);});} // update right away, so the next row follows this one (a stale update made parents and children swap sides forever)
+  // a single person without partner or children in the row goes next to their nearest sibling (shared parents or a stated sibling link), so a family's bar does not run over another family's children
+  lv.forEach(l=>{const r=rows[l];[...r].forEach(i=>{if(!(par[i].length||sib[i].length)||kids[i].length||sp[i].some(x=>r.includes(x)))return;
+   const k=r.indexOf(i),sb=r.filter(y=>y!==i&&(sib[i].includes(y)||par[y].some(p=>par[i].includes(p))));if(!sb.length||sb.some(y=>Math.abs(r.indexOf(y)-k)===1))return;
+   const s0=sb.sort((a,b)=>Math.abs(r.indexOf(a)-k)-Math.abs(r.indexOf(b)-k))[0];r.splice(k,1);
+   const j=r.indexOf(s0),u=[j];if(j+1<r.length&&sp[s0].includes(r[j+1]))u.push(j+1);if(j>0&&sp[s0].includes(r[j-1]))u.unshift(j-1);
+   r.splice(k>j?Math.max(...u)+1:Math.min(...u),0,i);});});
   // a partner with no family of their own goes on the outer side of the couple, away from the spouse's siblings
   lv.forEach(l=>{const r=rows[l];for(let k=0;k+1<r.length;k++){const a=r[k],b=r[k+1];if(!sp[a].includes(b))continue;
    const lone=x=>!par[x].length&&!kids[x].length, sibs=x=>r.filter(y=>y!==x&&par[y].some(p=>par[x].includes(p)));
@@ -635,7 +641,7 @@ $("dl-net").onclick=()=>exportSvg($("svg"),`lyra-malfoy-network-${ord}-${N}.svg`
 $("dl-tree").onclick=()=>exportSvg($("tsvg"),`lyra-malfoy-family-${ord}-${N}.svg`,`Lyra Malfoy: family tree, ${ord==="book"?`chapters 1–${N}`:`story step ${N} of ${NCH}`}`);
 
 // ---------- Places tab: whole book, independent of the chapter slider ----------
-const PV="358551"; // version tag of places.json + mapdata.json (changes whenever they change)
+const PV="358831"; // version tag of places.json + mapdata.json (changes whenever they change)
 let PL=null, plSel=null;
 const PCAT={house:["Malfoy-Potter estate","var(--accent)"],family:["Relatives' homes","var(--g2)"],divine:["Goddesses' domains","var(--g7)"],public:["Schools and public places","var(--silver)"],story:["Story places","var(--g8)"]};
 const CERT={exact:"The book gives the place",region:"The book gives only the region",canon:"Not placed in this book; position from the original Harry Potter books",fictional:"Fictional and unplottable; drawn roughly where the story puts it"};

@@ -1,0 +1,493 @@
+{
+ "characters": [
+  {
+   "id": "andrei",
+   "name": "Andrei Dolohov",
+   "fate": "Visits Lucia and Vasili's castle; tells of his family's Siberian mine; reunites with school friend Viktor.",
+   "first_ch": 226,
+   "mentions_note": "major",
+   "aliases": [
+    "Andrei",
+    "Andrei Mikhailovich"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Dolohov family",
+   "house": "—",
+   "role": "Vasili's father, a Russian wizard from a wealthy mining family who disowned Antonin; went to Durmstrang with Viktor and Katya.",
+   "age_statements": [
+    {
+     "ch": 226,
+     "text": "the couple in their mid-thirties",
+     "age": "~35"
+    }
+   ],
+   "quote": {
+    "ch": 227,
+    "text": "the only pure blood that matters is the blood of Christ"
+   }
+  },
+  {
+   "id": "katarina",
+   "name": "Katarina Dolohova",
+   "fate": "Visits the castle; revealed to be of Romanov descent, giving up any claim to the throne.",
+   "first_ch": 226,
+   "mentions_note": "major",
+   "aliases": [
+    "Katya",
+    "Katarina Ivanova"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Dolohov family",
+   "house": "—",
+   "role": "Vasili's mother, Viktor's Durmstrang friend, a distant cousin of the Romanovs who renounced any claim to the throne.",
+   "age_statements": [
+    {
+     "ch": 226,
+     "text": "the couple in their mid-thirties",
+     "age": "~35"
+    }
+   ],
+   "quote": {
+    "ch": 228,
+    "text": "Both myself and Lady Hermione were blessed by God most abundantly with our husbands"
+   }
+  },
+  {
+   "id": "maria",
+   "name": "Masha Dolohova",
+   "fate": "Slytherin in Mira and Albus's year; quarrels with Mira, then is taught her charms.",
+   "first_ch": 226,
+   "mentions_note": "minor",
+   "aliases": [
+    "Masha",
+    "Maria"
+   ],
+   "sex": "F",
+   "species": "human",
+   "group": "Dolohov family",
+   "house": "Slytherin",
+   "role": "Vasili's little sister, a Slytherin who befriends Mira and Albus in Russian and nicknames them Balena and Beliy.",
+   "age_statements": [
+    {
+     "ch": 226,
+     "text": "the twelve-year-old girl complained to her brother",
+     "age": "12"
+    }
+   ]
+  },
+  {
+   "id": "mikhail",
+   "name": "Mikhail Dolohov",
+   "fate": "Backstory: revived a Siberian mining town and made the family rich; cursed Antonin's pureblood cult.",
+   "first_ch": 227,
+   "mentions_note": "cameo",
+   "aliases": [
+    "Mihail"
+   ],
+   "sex": "M",
+   "species": "human",
+   "group": "Dolohov family",
+   "house": "—",
+   "role": "Vasili's grandfather, Antonin's brother, who disowned him and built the family's mining fortune."
+  },
+  {
+   "id": "antonin",
+   "name": "Antonin Dolohov",
+   "fate": "Died in prison in England; disowned by his family.",
+   "first_ch": 226,
+   "mentions_note": "cameo",
+   "sex": "M",
+   "species": "human",
+   "group": "Death Eaters",
+   "house": "—",
+   "role": "Death Eater, one of Voldemort's main followers; Vasili's great-uncle, disowned by his family."
+  },
+  {
+   "id": "vasili",
+   "name": "Vasili Dolohov",
+   "fate": "Revealed as a Romanov heir through his mother; happy with Lucia in their castle.",
+   "first_ch": 226,
+   "mentions_note": "major",
+   "aliases": [
+    "Vasya",
+    "Vasili Andreyevich Romanov"
+   ],
+   "quote": {
+    "ch": 229,
+    "text": "I still married up."
+   }
+  },
+  {
+   "id": "lucia",
+   "name": "Lucia Malfoy-Potter",
+   "fate": "Hosts Vasili's parents; enjoys playing princess in their castle.",
+   "first_ch": 226,
+   "mentions_note": "major"
+  },
+  {
+   "id": "mira",
+   "name": "Mira Malfoy-Potter",
+   "fate": "Speaks Russian with Masha; reveals hidden books with Revelio and teaches Masha the concealing charm.",
+   "first_ch": 226,
+   "mentions_note": "minor",
+   "aliases": [
+    "Balena"
+   ]
+  },
+  {
+   "id": "albus",
+   "name": "Albus Krum",
+   "fate": "Masha's friend, nicknamed Beliy; speaks Russian and Bulgarian.",
+   "first_ch": 226,
+   "mentions_note": "cameo",
+   "aliases": [
+    "Beliy"
+   ]
+  },
+  {
+   "id": "alice",
+   "name": "Alice Huxley",
+   "fate": "Agrees to wait to marry until after her NEWTs; calls Lyra her real mom.",
+   "first_ch": 226,
+   "mentions_note": "minor",
+   "quote": {
+    "ch": 226,
+    "text": "You're my mom now; the actual, good, reasonable mom that cares for me"
+   }
+  },
+  {
+   "id": "lyra",
+   "name": "Lyra Malfoy-Potter",
+   "fate": "Plans a double wedding for Alice and Amy after graduation.",
+   "first_ch": 226,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "amy",
+   "name": "Amanda Nott",
+   "fate": "Bewildered by the multilingual children; wants to binge Star Trek with Michael.",
+   "first_ch": 226,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "michael",
+   "name": "Michael Weasley",
+   "fate": "Introduces Amy to Star Trek.",
+   "first_ch": 226,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "viktor",
+   "name": "Viktor Krum",
+   "fate": "Reunites with Andrei and Katya, his Durmstrang friends; stunned she is a Romanov.",
+   "first_ch": 228,
+   "mentions_note": "minor"
+  },
+  {
+   "id": "hermione",
+   "name": "Hermione Krum",
+   "fate": "Greets Katya as 'princess', knowing of her Romanov ancestry from Calypso.",
+   "first_ch": 228,
+   "mentions_note": "minor"
+  }
+ ],
+ "relationships": [
+  {
+   "a": "alice",
+   "b": "lyra",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "mentor",
+     "note": "Lyra plans her wedding: 'You're my mom now'"
+    }
+   ]
+  },
+  {
+   "a": "alice",
+   "b": "amy",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "friend",
+     "note": "Amy teases her; a double wedding is planned"
+    }
+   ]
+  },
+  {
+   "a": "maria",
+   "b": "mira",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "friend",
+     "note": "Russian-speaking classmates; Mira teaches her charms"
+    }
+   ]
+  },
+  {
+   "a": "albus",
+   "b": "maria",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "friend",
+     "note": "Classmates; she nicknames him Beliy"
+    }
+   ]
+  },
+  {
+   "a": "maria",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "family",
+     "note": "Vasili's little sister; he settles her squabble"
+    }
+   ]
+  },
+  {
+   "a": "mira",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "mentor",
+     "note": "Vasili tells Mira to teach Masha, not bully her"
+    }
+   ]
+  },
+  {
+   "a": "andrei",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "family",
+     "note": "Father visits his son's new castle"
+    }
+   ]
+  },
+  {
+   "a": "katarina",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "family",
+     "note": "Mother visits; passes on Romanov blood"
+    }
+   ]
+  },
+  {
+   "a": "andrei",
+   "b": "katarina",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "love",
+     "note": "Married since their Durmstrang days"
+    }
+   ]
+  },
+  {
+   "a": "andrei",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "family",
+     "note": "Lucia welcomes her father-in-law"
+    }
+   ]
+  },
+  {
+   "a": "katarina",
+   "b": "lucia",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "family",
+     "note": "Lucia embraces her mother-in-law"
+    }
+   ]
+  },
+  {
+   "a": "andrei",
+   "b": "antonin",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "hostile",
+     "note": "Family disowned the Death Eater decades ago"
+    }
+   ]
+  },
+  {
+   "a": "antonin",
+   "b": "mikhail",
+   "stages": [
+    {
+     "ch": 227,
+     "type": "hostile",
+     "note": "Mikhail cursed his pureblood cult"
+    }
+   ]
+  },
+  {
+   "a": "andrei",
+   "b": "mikhail",
+   "stages": [
+    {
+     "ch": 227,
+     "type": "family",
+     "note": "Father who built the family mining fortune"
+    }
+   ]
+  },
+  {
+   "a": "katarina",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "friend",
+     "note": "Great friends at Durmstrang"
+    },
+    {
+     "ch": 228,
+     "type": "friend",
+     "note": "Reunited; he learns she is a Romanov"
+    }
+   ]
+  },
+  {
+   "a": "andrei",
+   "b": "viktor",
+   "stages": [
+    {
+     "ch": 228,
+     "type": "friend",
+     "note": "School friends embrace again"
+    }
+   ]
+  },
+  {
+   "a": "hermione",
+   "b": "katarina",
+   "stages": [
+    {
+     "ch": 228,
+     "type": "friend",
+     "note": "Greet each other as princess and goddess"
+    }
+   ]
+  },
+  {
+   "a": "lucia",
+   "b": "vasili",
+   "stages": [
+    {
+     "ch": 227,
+     "type": "love",
+     "note": "'Believe it, because I'm yours'"
+    },
+    {
+     "ch": 229,
+     "type": "love",
+     "note": "Play prince and princess in their castle"
+    }
+   ]
+  },
+  {
+   "a": "amy",
+   "b": "michael",
+   "stages": [
+    {
+     "ch": 226,
+     "type": "love",
+     "note": "Married; plan to binge Star Trek"
+    }
+   ]
+  }
+ ],
+ "family": [
+  {
+   "kind": "parent",
+   "a": "andrei",
+   "b": "vasili",
+   "note": "Andrei is Vasili's father",
+   "ch": 226
+  },
+  {
+   "kind": "parent",
+   "a": "katarina",
+   "b": "vasili",
+   "note": "Katya is Vasili's mother",
+   "ch": 226
+  },
+  {
+   "kind": "parent",
+   "a": "andrei",
+   "b": "maria",
+   "note": "Masha's father",
+   "ch": 226
+  },
+  {
+   "kind": "parent",
+   "a": "katarina",
+   "b": "maria",
+   "note": "Masha's mother",
+   "ch": 226
+  },
+  {
+   "kind": "sibling",
+   "a": "vasili",
+   "b": "maria",
+   "note": "Masha is Vasili's baby sister",
+   "ch": 226
+  },
+  {
+   "kind": "spouse",
+   "a": "andrei",
+   "b": "katarina",
+   "note": "married",
+   "ch": 226
+  },
+  {
+   "kind": "parent",
+   "a": "mikhail",
+   "b": "andrei",
+   "note": "Mikhail is Andrei's father",
+   "ch": 226
+  },
+  {
+   "kind": "sibling",
+   "a": "mikhail",
+   "b": "antonin",
+   "note": "Antonin and Mikhail were brothers",
+   "ch": 226
+  }
+ ],
+ "story_time": [
+  {
+   "ch": 226,
+   "when": "years later (summer holidays)"
+  },
+  {
+   "ch": 227,
+   "when": "years later (summer holidays)"
+  },
+  {
+   "ch": 228,
+   "when": "years later (summer holidays)"
+  },
+  {
+   "ch": 229,
+   "when": "years later (summer holidays)"
+  }
+ ]
+}
