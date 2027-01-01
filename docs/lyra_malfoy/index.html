@@ -548,11 +548,24 @@ function drawTree(){
   const order=r=>{const out=[];r.sort((a,b)=>men(b,N)-men(a,N)).forEach(i=>{if(out.includes(i))return;out.push(i);sp[i].filter(s=>r.includes(s)&&!out.includes(s)).forEach(s=>out.push(s));});return out;};
   lv.forEach(l=>rows[l]=order(rows[l]));
   const cx={};const place=()=>lv.forEach(l=>rows[l].forEach((i,k)=>cx[i]=k));place();
+  // directly linked siblings without children of their own (with their partners) sit right next to a sibling who has children,
+  // on the side away from that sibling's partner (Narcissa, then Andromeda, then Bellatrix and Rodolphus)
+  const sibChain=l=>{const r=rows[l];
+   const unitOf=x=>{const k=r.indexOf(x),u=[x];if(k+1<r.length&&sp[x].includes(r[k+1]))u.push(r[k+1]);if(k>0&&sp[x].includes(r[k-1]))u.unshift(r[k-1]);return u;};
+   const hasKids=u=>u.some(x=>kids[x].length);
+   r.filter(i=>sib[i].length&&hasKids(unitOf(i))).forEach(i=>{
+    const mov=[];sib[i].filter(y=>r.includes(y)).forEach(y=>{const u=unitOf(y);if(!hasKids(u)&&!u.includes(i)&&!mov.some(m=>m.includes(y)))mov.push(u);});
+    if(!mov.length)return;
+    mov.sort((p,q)=>p.length-q.length); // singles first, couples at the outer end
+    mov.forEach(u=>u.forEach(x=>r.splice(r.indexOf(x),1)));
+    const au=unitOf(i),right=au.indexOf(i)===au.length-1;
+    const chain=mov.map(u=>{const sb=u.filter(x=>sib[i].includes(x));return right?[...sb,...u.filter(x=>!sb.includes(x))]:[...u.filter(x=>!sb.includes(x)),...sb];});
+    if(right)r.splice(r.indexOf(au[au.length-1])+1,0,...chain.flat());else r.splice(r.indexOf(au[0]),0,...chain.reverse().flat());});};
   for(let p=0;p<4;p++){lv.forEach(l=>{const bc0=i=>{const q=par[i].length?par[i]:kids[i];return q.length?d3.mean(q,x=>cx[x]):null;},bc=i=>{const v=bc0(i);if(v!=null)return v;const o=sp[i].map(bc0).filter(x=>x!=null);return o.length?d3.mean(o):cx[i];}; // married-in partners with no family of their own follow their spouse's family
    const units=[];rows[l].forEach(i=>{if(units.some(u=>u.includes(i)))return;units.push([i,...sp[i].filter(s=>rows[l].includes(s)&&!units.some(u=>u.includes(s)))]);});
    // inside a couple, each partner goes on the side of their own parents (Igor by the Krums, Lorena by her sister)
    units.forEach(u=>u.sort((a,b)=>bc(a)-bc(b)));
-   units.sort((a,b)=>d3.mean(a,bc)-d3.mean(b,bc));rows[l]=units.flat();
+   units.sort((a,b)=>d3.mean(a,bc)-d3.mean(b,bc));rows[l]=units.flat();sibChain(l);
    rows[l].forEach((i,k)=>cx[i]=k);});} // update right away, so the next row follows this one (a stale update made parents and children swap sides forever)
   // a single person without partner or children in the row goes next to their nearest sibling (shared parents or a stated sibling link), so a family's bar does not run over another family's children
   lv.forEach(l=>{const r=rows[l];[...r].forEach(i=>{if(!(par[i].length||sib[i].length)||kids[i].length||sp[i].some(x=>r.includes(x)))return;
@@ -591,6 +604,9 @@ function drawTree(){
     const restOf=(l,ids)=>{const r=[...rows[l]].sort((a,b)=>X[a]-X[b]),from=Math.min(...ids.map(i=>r.indexOf(i)));return r.slice(from);};
     if(tryMove(ps,d)||tryMove(cu,-d)||(d>0&&tryMove(restOf(gen[ps[0]],ps),d))||(d<0&&tryMove(restOf(gen[cs[0]],cu),-d)))moved=true;});
    if(!moved)break;}
+  // close stretched couples: slide one partner next to the other wherever that keeps rows and families valid
+  for(let it=0;it<3;it++)lv.forEach(l=>{const r=[...rows[l]].sort((a,b)=>X[a]-X[b]);for(let k=0;k+1<r.length;k++){const a=r[k],b=r[k+1];if(!sp[a].includes(b))continue;
+   const gap=X[b]-X[a]-(BW+GAP);if(gap<1)continue;if(!tryMove([a],gap))tryMove([b],-gap);}});
   const w=d3.max(g,i=>X[i])+BW+PAD;maxW=Math.max(maxW,w);frames.push(y0);y0+=lv.length*VG+18;
  });
  tsvg.attr("width",maxW).attr("height",y0);
